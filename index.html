@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولّد تقارير الطاقم - Barry ME</title>
+  <style>
+    :root {
+      --bg: #0f1413;
+      --panel: #17201e;
+      --emerald: #0f5c4d;
+      --gold: #d4af37;
+      --text: #f3f5f4;
+      --muted: #a6b3af;
+      --row-pad: 6px;
+      --font-size: 13px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--panel);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .toolbar input, .toolbar button, .toolbar select {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0d1211;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: var(--emerald);
+      border-color: var(--gold);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .stage-wrap {
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .sheet {
+      width: 1120px; /* وضع الكمبيوتر الافتراضي */
+      margin: 0 auto;
+      background: #121817;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    body.mobile-mode .sheet {
+      width: 100%;
+      max-width: 520px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .header h1 { margin: 0; font-size: 20px; color: var(--gold); }
+    .meta { color: var(--muted); font-size: 13px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--font-size);
+    }
+    th, td {
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: var(--row-pad) 8px;
+      text-align: center;
+    }
+    th { background: var(--emerald); color: #fff; }
+    tr.senior td:nth-child(2) { color: var(--gold); font-weight: 700; }
+    .badge-new {
+      background: var(--gold);
+      color: #111;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+    .grid-editor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #0d1211;
+      color: var(--text);
+      border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: monospace;
+    }
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media print {
+      .toolbar, .grid-editor { display: none !important; }
+      body, .stage-wrap { padding: 0; background: #fff; }
+      .sheet { width: 100%; border: none; }
+      @page { size: A4 landscape; margin: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <input id="serverName" value="Barry ME" placeholder="اسم السيرفر" />
+    <input id="teamName" value="Helper Barry" placeholder="اسم الفريق" />
+    <input id="reportDate" value="السبت 26 ديسمبر 2026" placeholder="التاريخ" />
+    <input id="modName" value="Moderator Ayob" placeholder="اسم المشرف" />
+    <button onclick="toggleMode()" id="modeBtn">وضع الموبايل</button>
+    <button onclick="applyBulk()">تحديث الجدول</button>
+    <button onclick="exportJson()">تصدير JSON</button>
+    <label style="cursor:pointer;padding:8px 10px;border:1px solid var(--gold);border-radius:6px;">
+      استيراد JSON <input type="file" accept=".json" hidden onchange="importJson(event)" />
+    </label>
+    <button onclick="window.print()">طباعة / PDF</button>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="sheet" id="sheet">
+      <div class="header">
+        <div>
+          <h1 id="titleOut">إحصائيات Helper Barry</h1>
+          <div class="meta" id="metaOut">Barry ME • السبت 26 ديسمبر 2026</div>
+        </div>
+        <div class="meta" id="statsOut">الإجمالي: 0 تذكرة</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الاسم / الرتبة</th>
+            <th>التقييم</th>
+            <th>التذاكر</th>
+            <th>Flagged</th>
+            <th>الوقت</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="footer-note">
+        <span id="modOut">Moderator Ayob • BARRY ME</span>
+        <span>Page 1 of 1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-editor">
+    <div>
+      <div class="meta" style="margin-bottom:6px;">إدخال سريع (الاسم | التقييم | التذاكر | Flagged | الوقت | جديد):</div>
+      <textarea id="bulkInput">SN.Helper Adam | 4.82 | 212 | 110 | 17h | 0
+SN.Helper Allyson | 4.80 | 210 | 75 | 14h | 0
+SN.Helper Benz | 4.71 | 42 | 82 | 8h | 0
+SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0
+Helper Alikarim | 4.93 | 288 | 16 | 8h | 0
+Helper Zeus | 4.78 | 366 | 54 | 44h | 0
+Helper Aboood | 5.00 | 5 | 0 | 2h | 1</textarea>
+    </div>
+    <div>
+      <div class="meta" style="margin-bottom:6px;">كليشة التوب (تُحدّث تلقائياً بشرط ≥ 100 تذكرة للتقييم):</div>
+      <textarea id="discordOut" readonly></textarea>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "barry_report_v1";
+
+    function parseMinutes(val) {
+      const s = String(val || "").trim().toLowerCase();
+      if (!s) return 0;
+      const h = parseFloat((s.match(/(\d+(?:\.\d+)?)\s*h/) || [])[1] || 0);
+      const m = parseFloat((s.match(/(\d+)\s*m/) || [])[1] || 0);
+      return Math.round(h * 60 + m);
+    }
+
+    function formatTime(val) {
+      const mins = parseMinutes(val);
+      if (mins > 0 && mins < 60) return `⚠️ ${mins}m`;
+      return String(val || "").trim() || "0h";
+    }
+
+    function parseRows(raw) {
+      return raw.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const [name="", rating="0", tickets="0", flagged="0", time="0h", isNew="0"] = line.split("|").map(x => x.trim());
+        const cleanName = name.replace(/\bHelper\s+SN\.Helper/i, "SN.Helper");
+        const isSenior = /^SN\.Helper/i.test(cleanName);
+        return {
+          name: cleanName,
+          isSenior,
+          rating: parseFloat(rating) || 0,
+          tickets: parseInt(tickets, 10) || 0,
+          flagged: parseInt(flagged, 10) || 0,
+          time: formatTime(time),
+          isNew: isNew === "1" || /جديد/.test(name)
+        };
+      }).sort((a, b) => {
+        if (a.isSenior !== b.isSenior) return a.isSenior ? 1 : -1;
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
+    }
+
+    function render() {
+      const server = document.getElementById("serverName").value.trim() || "Server";
+      const team = document.getElementById("teamName").value.trim() || "Team";
+      const date = document.getElementById("reportDate").value.trim();
+      const mod = document.getElementById("modName").value.trim();
+      const rows = parseRows(document.getElementById("bulkInput").value);
+
+      document.getElementById("titleOut").textContent = `إحصائيات ${team}`;
+      document.getElementById("metaOut").textContent = `${server} • ${date}`;
+      document.getElementById("modOut").textContent = `${mod} • ${server}`;
+
+      const totalTickets = rows.reduce((s, r) => s + r.tickets, 0);
+      const totalFlagged = rows.reduce((s, r) => s + r.flagged, 0);
+      const avgRating = rows.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(2) : "0.00";
+      document.getElementById("statsOut").textContent = `الأعضاء: ${rows.length} • التذاكر: ${totalTickets} • Flagged: ${totalFlagged} • متوسط التقييم: ${avgRating}`;
+
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr class="${r.isSenior ? "senior" : ""}">
+          <td>${i + 1}</td>
+          <td>${r.name}${r.isNew ? '<span class="badge-new">جديد</span>' : ""}</td>
+          <td>${r.rating.toFixed(2)}</td>
+          <td>${r.tickets}</td>
+          <td>${r.flagged}</td>
+          <td>${r.time}</td>
+        </tr>
+      `).join("");
+
+      const topRating = rows.filter(r => r.tickets >= 100).sort((a, b) => b.rating - a.rating).slice(0, 3);
+      const topTickets = [...rows].sort((a, b) => b.tickets - a.tickets).slice(0, 3);
+
+      document.getElementById("discordOut").value =
+`# إحصائيات ${team} (${date})
+## Top 3 — التقييم (≥ 100 تذكرة)
+${topRating.map((r, i) => `${i + 1}. ${r.name} | ${r.rating.toFixed(2)}`).join("\n") || "لا يوجد"}
+## Top 3 — التذاكر
+${topTickets.map((r, i) => `${i + 1}. ${r.name} | ${r.tickets}`).join("\n")}`;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        server, team, date, mod, bulk: document.getElementById("bulkInput").value
+      }));
+    }
+
+    function applyBulk() { render(); }
+
+    function toggleMode() {
+      document.body.classList.toggle("mobile-mode");
+      document.getElementById("modeBtn").textContent =
+        document.body.classList.contains("mobile-mode") ? "وضع الكمبيوتر" : "وضع الموبايل";
+    }
+
+    function exportJson() {
+      const data = localStorage.getItem(STORAGE_KEY) || "{}";
+      const blob = new Blob([data], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "staff-report.json";
+      a.click();
+    }
+
+    function importJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (d.server) serverName.value = d.server;
+          if (d.team) teamName.value = d.team;
+          if (d.date) reportDate.value = d.date;
+          if (d.mod) modName.value = d.mod;
+          if (d.bulk) bulkInput.value = d.bulk;
+          render();
+        } catch { alert("ملف JSON غير صالح"); }
+      };
+      reader.readAsText(file);
+    }
+
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved) {
+      if (saved.server) serverName.value = saved.server;
+      if (saved.team) teamName.value = saved.team;
+      if (saved.date) reportDate.value = saved.date;
+      if (saved.mod) modName.value = saved.mod;
+      if (saved.bulk) bulkInput.value = saved.bulk;
+    }
+    render();
+  </script>
+</body>
+</html>
