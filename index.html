@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد تقارير الطاقم Pro v3 — Page 1 of 1</title>
+  <title>مولّد تقارير الطاقم Pro v4 — Page 1 of 1</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -19,6 +19,10 @@
       --row-pad: 6px;
       --font-size: 13px;
       --print-scale: 1;
+      --name-shade: rgba(212, 175, 55, 0.10);
+      --stat-ok: #22c55e;
+      --stat-mid: #eab308;
+      --stat-low: #ef4444;
     }
 
     [data-theme="emerald-gold"] {
@@ -83,8 +87,8 @@
       margin-right: auto; padding: 4px 10px; border-radius: 999px; font-weight: 700;
       border: 1px solid var(--border); background: var(--panel-2);
     }
-    .fit-badge.ok { color: #34d399; border-color: #34d399; }
-    .fit-badge.warn { color: #fbbf24; border-color: #fbbf24; }
+    .fit-badge.ok { color: var(--stat-ok); border-color: var(--stat-ok); }
+    .fit-badge.warn { color: var(--stat-mid); border-color: var(--stat-mid); }
 
     .stage-wrap { padding: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .sheet {
@@ -103,9 +107,7 @@
     .sheet-meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
     .sheet-kpis { font-size: 12.5px; font-weight: 700; text-align: left; }
 
-    .podium-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
-    }
+    .podium-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .podium-box {
       background: color-mix(in srgb, var(--panel-2) 75%, transparent);
       border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 12px;
@@ -119,37 +121,47 @@
     }
     th { background: var(--primary); color: #fff; font-weight: 700; }
 
-    /* قوالب هيكلة الجداول */
-    .layout-classic-grid th, .layout-classic-grid td { border-width: 1.5px; }
+    /* أنماط الجداول المختلفة فعلياً */
     .layout-progress-bars .meter-wrap {
-      width: 100%; height: 5px; background: rgba(255,255,255,0.12);
+      width: 100%; height: 6px; background: rgba(255,255,255,0.12);
       border-radius: 999px; overflow: hidden; margin-top: 4px;
     }
-    .layout-progress-bars .meter-fill { height: 100%; background: var(--accent); }
-    .layout-progress-bars .meter-fill.time-bar { background: #34d399; }
+    .layout-progress-bars .meter-fill { height: 100%; transition: width 0.25s; }
 
-    .layout-executive-cards table { border-collapse: separate; border-spacing: 0 6px; }
+    .layout-executive-cards table { border-collapse: separate; border-spacing: 0 7px; }
     .layout-executive-cards th { border: none; border-radius: 8px; }
     .layout-executive-cards td {
       border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: color-mix(in srgb, var(--panel-2) 55%, transparent);
     }
-    .layout-executive-cards td:first-child { border-right: 1px solid var(--border); border-radius: 0 8px 8px 0; }
-    .layout-executive-cards td:last-child { border-left: 1px solid var(--border); border-radius: 8px 0 0 8px; }
+    .layout-executive-cards td:first-child { border-right: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    .layout-executive-cards td:last-child { border-left: 1px solid var(--border); border-radius: 10px 0 0 10px; }
 
     .layout-compact-audit th, .layout-compact-audit td { padding: 3px 5px; font-size: 11.5px; }
+    .layout-compact-audit th { background: #1e293b; border-bottom: 2px solid var(--accent); }
 
+    .layout-classic-grid th, .layout-classic-grid td { border: 2px solid var(--border); }
+    .layout-classic-grid th { background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--accent) 45%, var(--primary))); }
+
+    .layout-neon-ledger { border-style: dashed; }
+    .layout-neon-ledger th { background: transparent; color: var(--accent); border-bottom: 2px solid var(--accent); }
+    .layout-neon-ledger td { border-style: none none dashed none; }
+
+    .name-cell { text-align: right; font-weight: 700; }
     .rank-pill {
       display: inline-block; padding: 1px 7px; border-radius: 999px;
-      font-size: 10.5px; font-weight: 800; color: #111; margin-right: 5px;
+      font-size: 10.5px; font-weight: 800; color: #111; margin-left: 6px;
     }
     .badge-new {
       background: var(--accent); color: #111; padding: 1px 5px;
       border-radius: 5px; font-size: 10px; font-weight: 800; margin-right: 4px;
     }
-    .delta-pos { color: #34d399; font-weight: 700; font-size: 11px; }
-    .delta-neg { color: #fb7185; font-weight: 700; font-size: 11px; }
-    .audit-warn { color: #fbbf24; font-weight: 700; }
+    .st-ok { color: var(--stat-ok); font-weight: 800; }
+    .st-mid { color: var(--stat-mid); font-weight: 800; }
+    .st-low { color: var(--stat-low); font-weight: 800; }
+    .bar-ok { background: var(--stat-ok); }
+    .bar-mid { background: var(--stat-mid); }
+    .bar-low { background: var(--stat-low); }
+
     .admin-only { display: none; }
     body.show-audit .admin-only { display: table-cell; }
 
@@ -167,8 +179,15 @@
       border-radius: 12px; padding: 13px;
     }
     .card h3 { margin: 0 0 8px; font-size: 13.5px; color: var(--accent); }
+    .quick-add-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center;
+    }
+    .quick-add-row input, .quick-add-row select, .quick-add-row button {
+      padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 12px;
+    }
     textarea {
-      width: 100%; min-height: 145px; background: var(--bg); color: var(--text);
+      width: 100%; min-height: 140px; background: var(--bg); color: var(--text);
       border: 1px solid var(--border); border-radius: 8px; padding: 9px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
     }
@@ -184,18 +203,8 @@
     }
     #liveCanvas { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
-      align-items: center; justify-content: center; z-index: 90; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto;
-      background: var(--panel); border: 2px solid var(--accent); border-radius: 14px; padding: 20px;
-    }
-
     @media print {
-      .topbar, .controls-drawer, .grid-panels, .modal-backdrop { display: none !important; }
+      .topbar, .controls-drawer, .grid-panels { display: none !important; }
       body, .stage-wrap { padding: 0; background: #fff; overflow: visible; }
       .sheet { width: 100%; min-width: 0; border: none; box-shadow: none; transform: scale(var(--print-scale)); }
       @page { size: A4 landscape; margin: 6mm; }
@@ -204,17 +213,18 @@
 </head>
 <body data-theme="emerald-gold">
   <div class="topbar">
-    <span class="brand">⚡ Staff Report Pro v3</span>
+    <span class="brand">⚡ Staff Report Pro v4</span>
     <input id="serverName" value="Barry ME" placeholder="السيرفر" />
     <input id="teamName" value="Helper Barry" placeholder="الفريق" />
     <input id="reportDate" value="الأحد 27 ديسمبر 2026" placeholder="التاريخ" />
     <input id="modName" value="Moderator Ayob" placeholder="المشرف" />
 
-    <select id="layoutSelect" onchange="renderAll()" title="قالب هيكلة الجدول">
-      <option value="progress-bars">قالب: خطوط إنجاز (تذاكر + وقت)</option>
-      <option value="executive-cards">قالب: بطاقات تنفيذية</option>
-      <option value="compact-audit">قالب: تدقيق إداري مضغوط</option>
-      <option value="classic-grid">قالب: شبكة كلاسيكية</option>
+    <select id="layoutSelect" onchange="renderAll()" title="نمط الجدول">
+      <option value="progress-bars">نمط: خطوط إنجاز (تذاكر + وقت)</option>
+      <option value="executive-cards">نمط: بطاقات تنفيذية</option>
+      <option value="classic-grid">نمط: شبكة كلاسيكية</option>
+      <option value="neon-ledger">نمط: سجل متقطع فخم</option>
+      <option value="compact-audit">نمط: تدقيق إداري مضغوط</option>
     </select>
 
     <select id="themeSelect" onchange="applyTheme(this.value)" title="قالب الألوان">
@@ -226,6 +236,10 @@
     </select>
     <input type="color" id="accentPicker" value="#d4af37" onchange="setCustomAccent(this.value)" title="لون التمييز" />
     <input type="color" id="primaryPicker" value="#0f5c4d" onchange="setCustomPrimary(this.value)" title="اللون الأساسي" />
+    <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;">
+      تظليل الأسماء:
+      <input type="color" id="nameShadePicker" value="#d4af37" onchange="setNameShade(this.value)" title="لون خلفية الأسماء" />
+    </label>
 
     <select id="rankFilter" onchange="renderAll()" title="فلترة الرتبة">
       <option value="ALL">الرتب: الكل</option>
@@ -239,12 +253,9 @@
 
     <button class="primary" onclick="toggleViewMode()" id="viewModeBtn">وضع الموبايل</button>
     <button onclick="toggleAuditCols()">أعمدة التدقيق</button>
-    <button onclick="saveSnapshotNow()">حفظ لقطة</button>
-    <button onclick="undoBulk()">تراجع</button>
     <button onclick="exportJson()">تصدير JSON</button>
     <label class="file-btn">استيراد JSON <input type="file" accept=".json" hidden onchange="importJson(event)" /></label>
     <button class="accent" onclick="window.print()">PDF (1 of 1)</button>
-    <button onclick="openHelp(true)">التعليمات</button>
   </div>
 
   <div class="controls-drawer">
@@ -264,12 +275,12 @@
       <span id="scaleVal">1.00</span>
     </div>
     <div class="slider-group">
-      <span>حد التذاكر:</span>
-      <input type="number" id="minTickets" value="100" min="0" style="width:72px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" onchange="renderAll()" />
+      <span>هدف التذاكر:</span>
+      <input type="number" id="minTickets" value="100" min="1" style="width:74px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" onchange="renderAll()" />
     </div>
     <div class="slider-group">
-      <span>بحث:</span>
-      <input id="searchInput" placeholder="اسم أو رتبة..." oninput="renderAll()" style="width:130px;padding:3px 7px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" />
+      <span>هدف الوقت (ساعة):</span>
+      <input type="number" id="targetHours" value="10" min="1" style="width:68px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" onchange="renderAll()" />
     </div>
     <div class="fit-badge ok" id="fitIndicator">ملائم لصفحة A4 Landscape</div>
   </div>
@@ -292,11 +303,11 @@
             <th>#</th>
             <th>الاسم / الرتبة</th>
             <th>التقييم</th>
-            <th>التذاكر</th>
+            <th>التذاكر (الأسبوعي)</th>
             <th>Flagged</th>
             <th>الوقت</th>
+            <th class="admin-only">إجمالي Closed</th>
             <th class="admin-only">Logins</th>
-            <th class="admin-only">Level</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -304,7 +315,7 @@
 
       <div class="sheet-foot">
         <span id="footLeft">Moderator Ayob • BARRY ME</span>
-        <span id="snapInfo">بدون مقارنة لقطة</span>
+        <span>🟢 مكتمل • 🟡 متوسط • 🔴 بعيد</span>
         <span>Page 1 of 1</span>
       </div>
     </div>
@@ -312,45 +323,49 @@
 
   <div class="grid-panels">
     <div class="card">
-      <h3>إدخال سريع / جماعي (الاسم | التقييم | التذاكر | Flagged | الوقت | جديد | Logins | Level)</h3>
-      <textarea id="bulkInput" oninput="renderAll()">Helper Alikarim | 4.93 | 288 | 16 | 8h | 0 | 12 | Helper
-Helper Zeus | 4.78 | 366 | 54 | 44h | 0 | 20 | Helper
-Helper Aboood | 5.00 | 5 | 0 | 45m | 1 | 3 | Helper
-Cm Siravane | 4.88 | 410 | 12 | 26h | 0 | 16 | CmLevel
-Moderator Ayob | 4.95 | 520 | 4 | 38h | 0 | 24 | ModLevel
-Administrator Razan | 4.90 | 610 | 2 | 42h | 0 | 28 | AdminLevel1
-SN.Helper Adam | 4.82 | 212 | 110 | 17h | 0 | 11 | SNHelper
-SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
+      <h3>إضافة عضو بالرتبة (بدون كتابة الرتبة يدوياً)</h3>
+      <div class="quick-add-row">
+        <select id="addRankSelect">
+          <option value="SN.Helper">SN.Helper</option>
+          <option value="Helper">Helper</option>
+          <option value="Cm">Cm</option>
+          <option value="Moderator">Moderator</option>
+          <option value="Administrator">Administrator</option>
+        </select>
+        <input id="addNameInput" placeholder="الاسم فقط مثل: Omer" style="width:130px;" />
+        <input id="addRatingInput" placeholder="التقييم" value="4.85" style="width:66px;" />
+        <input id="addTicketsInput" placeholder="تذاكر" value="120" style="width:66px;" />
+        <input id="addFlaggedInput" placeholder="Flagged" value="10" style="width:68px;" />
+        <input id="addTimeInput" placeholder="الوقت" value="12h" style="width:68px;" />
+        <button class="primary" onclick="addMemberFromPicker()">إضافة / تحديث</button>
+      </div>
+      <textarea id="bulkInput" oninput="renderAll()">SN.Helper Omer | 4.82 | 60 | 20 | 08:27:26 | 0 | 349 | 8
+Helper Aboood | 5.00 | 120 | 5 | 14h | 1 | 120 | 10
+Cm Siravane | 4.88 | 52 | 12 | 04:30:00 | 0 | 210 | 6
+Moderator Ayob | 4.95 | 140 | 4 | 18h | 0 | 400 | 15
+Administrator Razan | 4.90 | 30 | 2 | 45m | 0 | 180 | 3</textarea>
     </div>
 
     <div class="card">
-      <h3>استخراج دفعي من الصور (OCR 50+ + قصّ ADMIN PANEL)</h3>
+      <h3>استخراج دفعي من الصور (OCR 50+ — يأخذ رقم الأقواس [...])</h3>
       <div class="ocr-bar">
         <label class="file-btn primary">
           اختيار صور (50+)
           <input type="file" id="ocrFiles" accept="image/*" multiple hidden onchange="queueImages(event)" />
         </label>
         <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;">
-          <input type="checkbox" id="cropAdminRight" checked /> قصّ النصف الأيمن للوحة
+          <input type="checkbox" id="cropAdminRight" checked /> قصّ النصف الأيمن
         </label>
         <button onclick="startOcrBatch()">بدء</button>
         <button onclick="togglePauseOcr()" id="ocrPauseBtn">إيقاف مؤقت</button>
         <button onclick="clearOcrQueue()">تفريغ</button>
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="ocrProgress"></div></div>
-      <div class="ocr-log" id="ocrLog">جاهز لتحليل صور ADMIN PANEL ودمجها حسب Player nickname...</div>
+      <div class="ocr-log" id="ocrLog">جاهز لقراءة [Weekly count] من لقطات ADMIN PANEL...</div>
     </div>
 
     <div class="card">
-      <h3>كليشات الديسكورد (موحدة + حسب الرتبة)</h3>
-      <select id="discordRankScope" onchange="renderAll()" style="margin-bottom:6px;padding:5px 8px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
-        <option value="ALL">كليشة موحدة (Top 3)</option>
-        <option value="helper">كليشة Helper</option>
-        <option value="sn_helper">كليشة SN.Helper</option>
-        <option value="cm">كليشة Cm</option>
-        <option value="moderator">كليشة Moderator</option>
-        <option value="admin">كليشة Administrator</option>
-      </select>
+      <h3>كليشة الديسكورد</h3>
       <textarea id="discordOut" readonly></textarea>
       <button class="primary" style="margin-top:8px;" onclick="copyDiscord()">نسخ الكليشة</button>
     </div>
@@ -362,23 +377,8 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this)openHelp(false)">
-    <div class="modal-box">
-      <h3 style="margin-top:0;color:var(--accent);">تعليمات النسخة v3</h3>
-      <ul>
-        <li><strong>قوالب هيكلة الجداول:</strong> اختر بين <em>خطوط إنجاز (تذاكر + وقت)</em>، <em>بطاقات تنفيذية</em>، <em>تدقيق إداري مضغوط</em>، أو <em>شبكة كلاسيكية</em> — وتنعكس مباشرة في الـ <code>Canvas</code> والـ <code>PDF</code>.</li>
-        <li><strong>نظام الرتب:</strong> يدعم <code>Helper</code>، <code>SN.Helper</code>، <code>Cm</code>، <code>Moderator</code>، <code>Administrator</code>، و<code>Other</code> مع فلترة وكليشات مستقلة.</li>
-        <li><strong>قراءة ADMIN PANEL:</strong> يقصّ الجزء الأيمن تلقائياً عند التفعيل ويستخرج <code>Player nickname</code>، <code>Flagged</code>، <code>Weekly average rating</code>، <code>Closed reports</code>، <code>Last week time</code>، <code>Logins</code>، و<code>Level rights</code>.</li>
-        <li><strong>مقارنة اللقطات:</strong> اضغط <strong>حفظ لقطة</strong> أسبوعياً لإظهار فروق التذاكر والتقييم (<code>+</code>/<code>-</code>).</li>
-      </ul>
-      <button class="primary" onclick="openHelp(false)">إغلاق</button>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "staff_report_pro_v3";
-    const SNAP_KEY = "staff_report_snaps_v3";
-    const undoStack = [];
+    const STORAGE_KEY = "staff_report_pro_v4";
     let ocrQueue = [], ocrPaused = false, ocrRunning = false;
 
     const RANKS = [
@@ -389,7 +389,6 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       { key: "admin", label: "Administrator", tier: 5, color: "#fb7185" }
     ];
 
-    function openHelp(show) { helpModal.classList.toggle("open", show); }
     function toggleViewMode() {
       document.body.classList.toggle("mobile-view");
       viewModeBtn.textContent = document.body.classList.contains("mobile-view") ? "وضع الكمبيوتر" : "وضع الموبايل";
@@ -410,6 +409,11 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
     }
     function setCustomAccent(val) { document.documentElement.style.setProperty("--accent", val); renderAll(); }
     function setCustomPrimary(val) { document.documentElement.style.setProperty("--primary", val); renderAll(); }
+    function setNameShade(hex) {
+      const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+      document.documentElement.style.setProperty("--name-shade", `rgba(${r}, ${g}, ${b}, 0.16)`);
+      renderAll();
+    }
 
     function updateLayout() {
       document.documentElement.style.setProperty("--font-size", fontSlider.value + "px");
@@ -421,17 +425,40 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       renderAll();
     }
 
-    function normalizeName(raw) {
-      return String(raw || "").replace(/جديد/g, "").replace(/\bHelper\s+SN\.Helper/i, "SN.Helper").replace(/\s+/g, " ").trim();
+    function composeRankName(rankPrefix, rawName) {
+      const cleaned = String(rawName || "")
+        .replace(/^(SN\.Helper|Helper|Cm|Moderator|Administrator)\s+/i, "")
+        .replace(/\bHelper\s+SN\.Helper/i, "SN.Helper")
+        .trim();
+      return `${rankPrefix} ${cleaned}`.trim();
     }
 
-    function detectRank(name, level = "") {
-      const n = name.toLowerCase(), l = level.toLowerCase();
-      if (n.startsWith("sn.helper") || l.includes("snhelper")) return RANKS[1];
-      if (n.startsWith("helper") || l.includes("helper")) return RANKS[0];
-      if (n.startsWith("cm ") || n === "cm" || l.includes("cm")) return RANKS[2];
-      if (n.startsWith("moderator") || l.includes("mod")) return RANKS[3];
-      if (n.startsWith("administrator") || l.includes("admin")) return RANKS[4];
+    function addMemberFromPicker() {
+      const rank = addRankSelect.value;
+      const rawName = addNameInput.value.trim();
+      if (!rawName) return;
+      const fullName = composeRankName(rank, rawName);
+      const rating = (parseFloat(addRatingInput.value) || 0).toFixed(2);
+      const tickets = parseInt(addTicketsInput.value, 10) || 0;
+      const flagged = parseInt(addFlaggedInput.value, 10) || 0;
+      const time = addTimeInput.value.trim() || "0h";
+      const line = `${fullName} | ${rating} | ${tickets} | ${flagged} | ${time} | 0 | ${tickets} | 0`;
+
+      const lines = bulkInput.value.split("\n").map(x => x.trim()).filter(Boolean);
+      const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === fullName.toLowerCase());
+      if (idx >= 0) lines[idx] = line; else lines.push(line);
+      bulkInput.value = lines.join("\n");
+      addNameInput.value = "";
+      renderAll();
+    }
+
+    function detectRank(name) {
+      const n = name.toLowerCase();
+      if (n.startsWith("sn.helper")) return RANKS[1];
+      if (n.startsWith("helper")) return RANKS[0];
+      if (n.startsWith("cm ") || n === "cm") return RANKS[2];
+      if (n.startsWith("moderator")) return RANKS[3];
+      if (n.startsWith("administrator")) return RANKS[4];
       return { key: "other", label: "Other", tier: 99, color: "#94a3b8" };
     }
 
@@ -449,34 +476,57 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       return Math.round(mins);
     }
 
-    function formatTimeCell(raw) {
-      const clean = String(raw || "").trim() || "0h";
-      const mins = parseTimeMinutes(clean);
-      return { label: mins > 0 && mins < 60 ? `⚠️ ${mins}m` : clean, mins };
+    function statTier(val, target) {
+      const ratio = val / Math.max(1, target);
+      if (ratio >= 1) return { cls: "st-ok", bar: "bar-ok", hex: "#22c55e" };
+      if (ratio >= 0.5) return { cls: "st-mid", bar: "bar-mid", hex: "#eab308" };
+      return { cls: "st-low", bar: "bar-low", hex: "#ef4444" };
     }
 
     function parseRows(raw) {
-      const snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
-      const prevMap = new Map((snaps[0]?.rows || []).map(r => [r.name.toLowerCase(), r]));
       return raw.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
         const parts = (line.includes("|") ? line.split("|") : line.split(/\t+/)).map(x => x.trim());
-        const [rawName="", rating="0", tickets="0", flagged="0", time="0h", isNew="0", logins="0", level=""] = parts;
-        const name = normalizeName(rawName);
-        const rank = detectRank(name, level);
-        const t = formatTimeCell(time);
-        const tNum = parseInt(tickets, 10) || 0;
-        const rNum = parseFloat(rating) || 0;
-        const prev = prevMap.get(name.toLowerCase());
+        const [rawName="", rating="0", tickets="0", flagged="0", time="0h", isNew="0", closedTotal="0", logins="0"] = parts;
+        const name = rawName.replace(/\bHelper\s+SN\.Helper/i, "SN.Helper").trim();
+        const rank = detectRank(name);
+        const mins = parseTimeMinutes(time);
+        const timeLabel = mins > 0 && mins < 60 ? `⚠️ ${mins}m` : (time || "0h");
         return {
-          name, rank, rating: rNum, tickets: tNum,
+          name, rank,
+          rating: parseFloat(rating) || 0,
+          tickets: parseInt(tickets, 10) || 0,
           flagged: parseInt(flagged, 10) || 0,
-          timeLabel: t.label, timeMins: t.mins,
+          timeLabel, mins,
           isNew: isNew === "1" || /جديد/.test(line),
-          logins: parseInt(logins, 10) || 0,
-          level: level || rank.label,
-          ticketDelta: prev ? tNum - prev.tickets : null
+          closedTotal: parseInt(closedTotal, 10) || parseInt(tickets, 10) || 0,
+          logins: parseInt(logins, 10) || 0
         };
       }).sort((a, b) => a.rank.tier - b.rank.tier || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+    }
+
+    /* قراءة رقم الأقواس [...] في Weekly average rating أولاً */
+    function parseAdminPanelText(text) {
+      const clean = (text || "").replace(/\r/g, "");
+      const pick = re => (clean.match(re)?.[1] || "").trim();
+      const nick = pick(/Player nickname:\s*(.+)/i);
+      if (!nick) return null;
+
+      const weekly = clean.match(/Weekly average rating:\s*([0-5]\.\d+)\s*\[(\d+)\]/i);
+      const monthly = clean.match(/Monthly average rating:\s*([0-5]\.\d+)\s*\[(\d+)\]/i);
+      const closedTotal = parseInt(pick(/Closed reports:\s*(\d+)/i) || "0", 10);
+
+      const weeklyTickets = weekly ? parseInt(weekly[2], 10) : (monthly ? parseInt(monthly[2], 10) : closedTotal);
+      const rating = weekly ? parseFloat(weekly[1]) : (monthly ? parseFloat(monthly[1]) : 0);
+
+      return {
+        name: nick.replace(/\bHelper\s+SN\.Helper/i, "SN.Helper").trim(),
+        rating,
+        weeklyTickets,
+        closedTotal,
+        flagged: parseInt(pick(/Flagged:\s*(\d+)/i) || "0", 10),
+        time: pick(/Last week time:\s*([\d:.]+)/i) || "0h",
+        logins: parseInt(pick(/Last week log in count:\s*(\d+)/i) || "0", 10)
+      };
     }
 
     async function cropRightPanelIfNeeded(file) {
@@ -490,23 +540,6 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       return await new Promise(res => c.toBlob(b => res(b || file), "image/png"));
     }
 
-    function parseAdminPanelText(text) {
-      const pick = re => (text.match(re)?.[1] || "").trim();
-      const nick = pick(/Player nickname:\s*(.+)/i);
-      if (!nick) return null;
-      const weekly = text.match(/Weekly average rating:\s*([0-5]\.\d+)/i);
-      const monthly = text.match(/Monthly average rating:\s*([0-5]\.\d+)/i);
-      return {
-        name: normalizeName(nick),
-        rating: weekly ? parseFloat(weekly[1]) : (monthly ? parseFloat(monthly[1]) : 0),
-        tickets: parseInt(pick(/Closed reports:\s*(\d+)/i) || "0", 10),
-        flagged: parseInt(pick(/Flagged:\s*(\d+)/i) || "0", 10),
-        time: pick(/Last week time:\s*([\d:.]+)/i) || "0h",
-        logins: parseInt(pick(/Last week log in count:\s*(\d+)/i) || "0", 10),
-        level: pick(/Level rights:\s*([A-Za-z0-9_]+)/i) || ""
-      };
-    }
-
     function queueImages(e) {
       const files = Array.from(e.target.files || []);
       ocrQueue.push(...files);
@@ -517,7 +550,6 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
 
     async function startOcrBatch() {
       if (ocrRunning || !ocrQueue.length || typeof Tesseract === "undefined") return;
-      undoStack.push(bulkInput.value);
       ocrRunning = true; ocrPaused = false;
       const total = ocrQueue.length; let done = 0;
 
@@ -531,38 +563,25 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
             const res = await Tesseract.recognize(payload, "eng");
             const rec = parseAdminPanelText(res.data.text || "");
             if (rec) {
-              const line = `${rec.name} | ${rec.rating.toFixed(2)} | ${rec.tickets} | ${rec.flagged} | ${rec.time} | 0 | ${rec.logins} | ${rec.level}`;
+              const line = `${rec.name} | ${rec.rating.toFixed(2)} | ${rec.weeklyTickets} | ${rec.flagged} | ${rec.time} | 0 | ${rec.closedTotal} | ${rec.logins}`;
               const lines = bulkInput.value.split("\n").map(x => x.trim()).filter(Boolean);
-              const idx = lines.findIndex(x => normalizeName(x.split("|")[0]).toLowerCase() === rec.name.toLowerCase());
+              const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === rec.name.toLowerCase());
               if (idx >= 0) lines[idx] = line; else lines.push(line);
               bulkInput.value = lines.join("\n");
               renderAll();
             }
             done++;
             ocrProgress.style.width = Math.round((done / total) * 100) + "%";
-            ocrLog.innerHTML += `<div>${rec ? "✅" : "⚠️"} ${file.name} (${done}/${total})</div>`;
+            ocrLog.innerHTML += `<div>${rec ? "✅" : "⚠️"} ${file.name} (${rec ? rec.weeklyTickets + " أسبوعي" : "لم يُقرأ"})</div>`;
           } catch {
             done++;
-            ocrLog.innerHTML += `<div>❌ ${file.name} (${done}/${total})</div>`;
+            ocrLog.innerHTML += `<div>❌ ${file.name}</div>`;
           }
           ocrLog.scrollTop = ocrLog.scrollHeight;
         }
       }
       await Promise.all(Array.from({ length: Math.min(4, total) }, worker));
       ocrRunning = false;
-    }
-
-    function saveSnapshotNow() {
-      const snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
-      snaps.unshift({ savedAt: new Date().toLocaleString("ar"), rows: parseRows(bulkInput.value) });
-      localStorage.setItem(SNAP_KEY, JSON.stringify(snaps.slice(0, 10)));
-      renderAll();
-    }
-
-    function undoBulk() {
-      if (!undoStack.length) return;
-      bulkInput.value = undoStack.pop();
-      renderAll();
     }
 
     function renderAll() {
@@ -573,92 +592,76 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       const team = teamName.value.trim() || "Team";
       const date = reportDate.value.trim();
       const mod = modName.value.trim();
-      const minTickets = parseInt(minTicketsInput().value, 10) || 100;
+      const targetTickets = Math.max(1, parseInt(minTickets.value, 10) || 100);
+      const targetMins = Math.max(1, (parseFloat(targetHours.value) || 10) * 60);
       const rankFilterVal = rankFilter.value;
-      const q = searchInput.value.trim().toLowerCase();
 
-      const allRows = parseRows(bulkInput.value);
-      const rows = allRows.filter(r =>
-        (rankFilterVal === "ALL" || r.rank.key === rankFilterVal) &&
-        (!q || r.name.toLowerCase().includes(q) || r.rank.label.toLowerCase().includes(q))
-      );
-
-      const maxTickets = Math.max(1, ...rows.map(r => r.tickets));
-      const maxMins = Math.max(1, ...rows.map(r => r.timeMins));
+      const rows = parseRows(bulkInput.value).filter(r => rankFilterVal === "ALL" || r.rank.key === rankFilterVal);
+      const maxTickets = Math.max(targetTickets, ...rows.map(r => r.tickets));
+      const maxMins = Math.max(targetMins, ...rows.map(r => r.mins));
 
       titleOut.textContent = `إحصائيات ${team}`;
       metaOut.textContent = `${server} • ${date}`;
       footLeft.textContent = `${mod} • ${server.toUpperCase()}`;
 
-      const snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
-      snapInfo.textContent = snaps[0] ? `مقارنة بلقطة: ${snaps[0].savedAt}` : "بدون مقارنة لقطة";
-
       const totalTickets = rows.reduce((s, r) => s + r.tickets, 0);
       const avgRating = rows.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(2) : "0.00";
-      kpiOut.textContent = `الأعضاء: ${rows.length} | التذاكر: ${totalTickets} | المتوسط: ${avgRating}`;
+      kpiOut.textContent = `الأعضاء: ${rows.length} | التذاكر الأسبوعية: ${totalTickets} | المتوسط: ${avgRating}`;
 
-      const topRated = [...rows].filter(r => r.tickets >= minTickets).sort((a, b) => b.rating - a.rating)[0];
+      const topRated = [...rows].filter(r => r.tickets >= targetTickets).sort((a, b) => b.rating - a.rating)[0];
       const topTickets = [...rows].sort((a, b) => b.tickets - a.tickets)[0];
-      const topTime = [...rows].sort((a, b) => b.timeMins - a.timeMins)[0];
+      const topTime = [...rows].sort((a, b) => b.mins - a.mins)[0];
       podiumStrip.innerHTML = `
-        <div class="podium-box"><strong>أعلى تقييم (≥${minTickets})</strong>${topRated ? `${topRated.name} (${topRated.rating.toFixed(2)})` : "—"}</div>
-        <div class="podium-box"><strong>أعلى تذاكر</strong>${topTickets ? `${topTickets.name} (${topTickets.tickets})` : "—"}</div>
+        <div class="podium-box"><strong>أعلى تقييم (≥${targetTickets})</strong>${topRated ? `${topRated.name} (${topRated.rating.toFixed(2)})` : "—"}</div>
+        <div class="podium-box"><strong>أعلى تذاكر أسبوعية</strong>${topTickets ? `${topTickets.name} (${topTickets.tickets})` : "—"}</div>
         <div class="podium-box"><strong>أعلى وقت</strong>${topTime ? `${topTime.name} (${topTime.timeLabel})` : "—"}</div>
       `;
 
       tbody.innerHTML = rows.map((r, i) => {
-        const tPct = Math.round((r.tickets / maxTickets) * 100);
-        const mPct = Math.round((r.timeMins / maxMins) * 100);
-        const deltaHtml = r.ticketDelta === null ? "" :
-          `<span class="${r.ticketDelta >= 0 ? "delta-pos" : "delta-neg"}"> (${r.ticketDelta >= 0 ? "+" : ""}${r.ticketDelta})</span>`;
-        const flagWarn = r.flagged > r.tickets && r.tickets > 0 ? "audit-warn" : "";
+        const tTier = statTier(r.tickets, targetTickets);
+        const mTier = statTier(r.mins, targetMins);
+        const tPct = Math.min(100, Math.round((r.tickets / maxTickets) * 100));
+        const mPct = Math.min(100, Math.round((r.mins / maxMins) * 100));
         return `
           <tr>
             <td>${i + 1}</td>
-            <td>
+            <td class="name-cell" style="background:var(--name-shade)">
               <span class="rank-pill" style="background:${r.rank.color}">${r.rank.label}</span>
               ${r.name}
               ${r.isNew ? '<span class="badge-new">جديد</span>' : ""}
             </td>
             <td>${r.rating.toFixed(2)}</td>
-            <td>
-              ${r.tickets}${deltaHtml}
-              <div class="meter-wrap"><div class="meter-fill" style="width:${tPct}%"></div></div>
+            <td class="${tTier.cls}">
+              ${r.tickets}
+              <div class="meter-wrap"><div class="meter-fill ${tTier.bar}" style="width:${tPct}%"></div></div>
             </td>
-            <td class="${flagWarn}">${r.flagged}</td>
-            <td>
+            <td>${r.flagged}</td>
+            <td class="${mTier.cls}">
               ${r.timeLabel}
-              <div class="meter-wrap"><div class="meter-fill time-bar" style="width:${mPct}%"></div></div>
+              <div class="meter-wrap"><div class="meter-fill ${mTier.bar}" style="width:${mPct}%"></div></div>
             </td>
+            <td class="admin-only">${r.closedTotal}</td>
             <td class="admin-only">${r.logins}</td>
-            <td class="admin-only">${r.level}</td>
           </tr>
         `;
       }).join("");
 
-      const scope = discordRankScope.value;
-      if (scope === "ALL") {
-        const topR = [...rows].filter(r => r.tickets >= minTickets).sort((a, b) => b.rating - a.rating).slice(0, 3);
-        const topT = [...rows].sort((a, b) => b.tickets - a.tickets).slice(0, 3);
-        discordOut.value = `# ${team} (${date})\n🏆 Top Rating: ${topR.map((r, i) => `${i+1}.${r.name} (${r.rating.toFixed(2)})`).join(" | ") || "—"}\n🎫 Top Tickets: ${topT.map((r, i) => `${i+1}.${r.name} (${r.tickets})`).join(" | ")}`;
-      } else {
-        const scoped = rows.filter(r => r.rank.key === scope);
-        discordOut.value = `# ${team} — ${scope.toUpperCase()} (${scoped.length})\n` +
-          scoped.map((r, i) => `${i+1}. ${r.name} | ${r.rating.toFixed(2)} | ${r.tickets} | ${r.timeLabel}`).join("\n");
-      }
+      const topR = [...rows].filter(r => r.tickets >= targetTickets).sort((a, b) => b.rating - a.rating).slice(0, 3);
+      const topT = [...rows].sort((a, b) => b.tickets - a.tickets).slice(0, 3);
+      discordOut.value = `# ${team} (${date})\n🏆 Top Rating: ${topR.map((r, i) => `${i+1}. ${r.name} (${r.rating.toFixed(2)})`).join(" | ") || "—"}\n🎫 Top Weekly Tickets: ${topT.map((r, i) => `${i+1}. ${r.name} (${r.tickets})`).join(" | ")}`;
 
-      drawLiveCanvas(rows, { server, team, date, layout, maxTickets, maxMins });
+      drawLiveCanvas(rows, { server, team, date, layout, targetTickets, targetMins, maxTickets, maxMins });
       checkFitIndicator();
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         server, team, date, mod, layout,
         theme: themeSelect.value, accent: accentPicker.value, primary: primaryPicker.value,
-        font: fontSlider.value, pad: padSlider.value, scale: scaleSlider.value,
-        minTickets, bulk: bulkInput.value
+        nameShade: nameShadePicker.value, font: fontSlider.value, pad: padSlider.value,
+        scale: scaleSlider.value, minTickets: targetTickets, targetHours: targetHours.value,
+        bulk: bulkInput.value
       }));
     }
 
-    function minTicketsInput() { return document.getElementById("minTickets"); }
     function checkFitIndicator() {
       const h = sheet.scrollHeight;
       fitIndicator.textContent = h <= 780 ? `ملائم لصفحة A4 Landscape (${h}px)` : `تحذير: الارتفاع ${h}px`;
@@ -667,7 +670,7 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
 
     function drawLiveCanvas(rows, meta) {
       const ctx = liveCanvas.getContext("2d");
-      const rowH = meta.layout === "compact-audit" ? 26 : 36;
+      const rowH = meta.layout === "compact-audit" ? 28 : 38;
       liveCanvas.width = 1140;
       liveCanvas.height = Math.max(240, 125 + rows.length * rowH + 35);
 
@@ -676,9 +679,11 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       const primary = st.getPropertyValue("--primary").trim() || "#0f5c4d";
       const accent = st.getPropertyValue("--accent").trim() || "#d4af37";
       const text = st.getPropertyValue("--text").trim() || "#f3f6f5";
+      const nameShade = st.getPropertyValue("--name-shade").trim() || "rgba(212,175,55,0.16)";
 
       ctx.fillStyle = sheetBg; ctx.fillRect(0, 0, liveCanvas.width, liveCanvas.height);
-      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.strokeRect(8, 8, liveCanvas.width - 16, liveCanvas.height - 16);
+      ctx.strokeStyle = accent; ctx.lineWidth = meta.layout === "neon-ledger" ? 2 : 3;
+      ctx.strokeRect(8, 8, liveCanvas.width - 16, liveCanvas.height - 16);
 
       ctx.fillStyle = accent; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "right";
       ctx.fillText(`إحصائيات ${meta.team}`, liveCanvas.width - 28, 44);
@@ -693,27 +698,34 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
 
       rows.forEach((r, i) => {
         const y = 100 + i * rowH;
-        ctx.fillStyle = i % 2 ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.05)";
-        ctx.fillRect(26, y, liveCanvas.width - 52, rowH - 2);
+        const tTier = statTier(r.tickets, meta.targetTickets);
+        const mTier = statTier(r.mins, meta.targetMins);
 
-        ctx.fillStyle = r.rank.color; ctx.font = "bold 13px sans-serif";
-        ctx.fillText(String(i + 1), cols[0] - 35, y + 18);
+        ctx.fillStyle = "rgba(255,255,255,0.03)";
+        ctx.fillRect(26, y, liveCanvas.width - 52, rowH - 3);
+        ctx.fillStyle = nameShade;
+        ctx.fillRect(670, y, 446, rowH - 3);
+
+        ctx.fillStyle = r.rank.color; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(String(i + 1), cols[0] - 35, y + 19);
 
         ctx.fillStyle = text; ctx.textAlign = "right";
-        ctx.fillText(`[${r.rank.label}] ${r.name}${r.isNew ? " [جديد]" : ""}`, cols[1] + 150, y + 18);
+        ctx.fillText(`${r.name}${r.isNew ? " [جديد]" : ""}`, cols[1] + 145, y + 19);
 
         ctx.textAlign = "center";
-        ctx.fillText(r.rating.toFixed(2), cols[2] - 35, y + 18);
-        ctx.fillText(String(r.tickets), cols[3] - 35, y + 18);
-        ctx.fillText(String(r.flagged), cols[4] - 35, y + 18);
-        ctx.fillText(r.timeLabel, cols[5] - 35, y + 18);
+        ctx.fillStyle = text;
+        ctx.fillText(r.rating.toFixed(2), cols[2] - 35, y + 19);
 
-        if (meta.layout === "progress-bars") {
-          const tW = Math.round((r.tickets / (meta.maxTickets || 1)) * 96);
-          const mW = Math.round((r.timeMins / (meta.maxMins || 1)) * 96);
-          ctx.fillStyle = accent; ctx.fillRect(cols[3] - 83, y + 24, tW, 4);
-          ctx.fillStyle = "#34d399"; ctx.fillRect(cols[5] - 83, y + 24, mW, 4);
-        }
+        ctx.fillStyle = tTier.hex;
+        ctx.fillText(String(r.tickets), cols[3] - 35, y + 19);
+        ctx.fillRect(cols[3] - 83, y + 25, Math.round((r.tickets / (meta.maxTickets || 1)) * 96), 4);
+
+        ctx.fillStyle = text;
+        ctx.fillText(String(r.flagged), cols[4] - 35, y + 19);
+
+        ctx.fillStyle = mTier.hex;
+        ctx.fillText(r.timeLabel, cols[5] - 35, y + 19);
+        ctx.fillRect(cols[5] - 83, y + 25, Math.round((r.mins / (meta.maxMins || 1)) * 96), 4);
       });
     }
 
@@ -726,7 +738,7 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
     function copyDiscord() { navigator.clipboard?.writeText(discordOut.value); }
     function exportJson() {
       const blob = new Blob([localStorage.getItem(STORAGE_KEY) || "{}"], { type: "application/json" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "staff-report-pro-v3.json"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "staff-report-pro-v4.json"; a.click();
     }
     function importJson(e) {
       const f = e.target.files[0]; if (!f) return;
@@ -744,10 +756,12 @@ SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
       if (d.theme) { themeSelect.value = d.theme; document.body.setAttribute("data-theme", d.theme); }
       if (d.accent) { accentPicker.value = d.accent; document.documentElement.style.setProperty("--accent", d.accent); }
       if (d.primary) { primaryPicker.value = d.primary; document.documentElement.style.setProperty("--primary", d.primary); }
+      if (d.nameShade) { nameShadePicker.value = d.nameShade; setNameShade(d.nameShade); }
       if (d.font) fontSlider.value = d.font;
       if (d.pad) padSlider.value = d.pad;
       if (d.scale) scaleSlider.value = d.scale;
-      if (d.minTickets) minTicketsInput().value = d.minTickets;
+      if (d.minTickets) minTickets.value = d.minTickets;
+      if (d.targetHours) targetHours.value = d.targetHours;
       if (d.bulk) bulkInput.value = d.bulk;
     }
 
