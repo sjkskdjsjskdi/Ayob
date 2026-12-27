@@ -3,215 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff Studio Pro v5 — 6 Layouts & LTR Names</title>
+  <title>Staff Studio Ultra v6 — 3 Modes & 16+ Templates</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --bg: #070b14;
       --panel: #0f172a;
-      --panel-2: #162036;
+      --panel-2: #162238;
       --text: #f8fafc;
       --muted: #94a3b8;
       --line: rgba(148, 163, 184, 0.22);
       --primary: #0ea5e9;
       --accent: #f59e0b;
-      --shade: rgba(14, 165, 233, 0.22);
+      --shade: rgba(14, 165, 233, 0.2);
+      --sheet-bg: #0b1324;
+      --banner-bg: linear-gradient(120deg, #0f172a, #0369a1);
+      --th-bg: #0f172a;
+      --th-fg: #ffffff;
+      --row-pad: 8px;
+      --font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       --ok: #22c55e;
       --mid: #eab308;
       --low: #ef4444;
     }
+
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg); color: var(--text); display: flex; min-height: 100vh;
+      margin: 0;
+      font-family: var(--font-family);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
     }
-    .sidebar {
-      width: 260px; flex-shrink: 0; background: var(--panel); border-left: 1px solid var(--line);
-      padding: 16px 12px; display: flex; flex-direction: column; gap: 7px;
-      position: sticky; top: 0; height: 100vh; z-index: 60; transition: transform 0.22s ease;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid var(--line); }
-    .brand-badge { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #070b14; font-weight: 900; padding: 8px 10px; border-radius: 10px; }
-    .nav-btn {
-      width: 100%; text-align: right; border: 1px solid transparent; background: transparent;
-      color: var(--muted); padding: 10px 12px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13.5px;
-    }
-    .nav-btn.active { background: linear-gradient(90deg, rgba(14,165,233,0.22), rgba(245,158,11,0.14)); color: #fff; border-color: rgba(14,165,233,0.45); }
 
-    .main-shell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar {
-      position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; gap: 8px;
-      align-items: center; justify-content: space-between; padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    /* Sidebar */
+    .sidebar {
+      width: 255px; flex-shrink: 0; background: var(--panel);
+      border-left: 1px solid var(--line); padding: 14px 10px;
+      display: flex; flex-direction: column; gap: 6px;
+      position: sticky; top: 0; height: 100vh; z-index: 60;
+      transition: transform 0.22s ease;
     }
-    .quick-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .quick-meta input { width: 155px; padding: 6px 9px; font-size: 12.5px; }
-    .mode-pills { display: flex; gap: 5px; background: var(--panel-2); padding: 4px; border-radius: 10px; }
-    .mode-pill { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; }
-    .mode-pill.active { background: var(--primary); color: #fff; }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px 14px; border-bottom: 1px solid var(--line);
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #070b14; font-weight: 900; padding: 8px 10px; border-radius: 10px;
+    }
+    .nav-btn {
+      width: 100%; text-align: right; border: 1px solid transparent;
+      background: transparent; color: var(--muted); padding: 10px 12px;
+      border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .nav-btn:hover { background: var(--panel-2); color: var(--text); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(14,165,233,0.22), rgba(245,158,11,0.14));
+      color: #fff; border-color: rgba(14,165,233,0.45);
+    }
+
+    /* Shell */
+    .shell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    .fixed-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .fixed-bar input { width: 145px; padding: 6px 9px; font-size: 12.5px; }
+
+    .page-switch { display: flex; gap: 5px; background: var(--panel-2); padding: 4px; border-radius: 10px; }
+    .page-pill {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 12px;
+    }
+    .page-pill.active { background: var(--primary); color: #fff; }
 
     .btn {
       border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-      padding: 7px 12px; border-radius: 9px; cursor: pointer; font-size: 12.5px; font-weight: 700;
+      padding: 7px 11px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700;
     }
     .btn.primary { background: var(--primary); border-color: transparent; color: #fff; }
     .btn.accent { background: var(--accent); border-color: transparent; color: #070b14; }
 
-    .view-section { display: none; padding: 16px; gap: 14px; flex-direction: column; }
-    .view-section.active { display: flex; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px; }
-    .card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .view { display: none; padding: 14px; gap: 14px; flex-direction: column; }
+    .view.active { display: flex; }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 14.5px; color: var(--accent); }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
     input, select, textarea {
       width: 100%; background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+      border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 12.5px;
     }
-    textarea { min-height: 140px; font-family: ui-monospace, monospace; }
+    textarea { min-height: 150px; font-family: ui-monospace, monospace; }
 
-    /* معرض قوالب الجداول مع رسم مصغّر لشكلها */
-    .layout-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .layout-tile {
-      border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+    /* Template gallery */
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+    .tpl-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 9px;
       background: var(--panel-2); cursor: pointer; text-align: right; transition: 0.15s;
     }
-    .layout-tile.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
-    .layout-tile svg { width: 100%; height: 64px; display: block; margin-bottom: 8px; border-radius: 7px; background: #070b14; }
-    .layout-tile strong { display: block; font-size: 13px; color: #fff; }
-    .layout-tile span { font-size: 11.5px; color: var(--muted); }
+    .tpl-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
+    .tpl-card svg { width: 100%; height: 54px; border-radius: 7px; background: #070b14; display: block; margin-bottom: 6px; }
+    .tpl-card strong { display: block; font-size: 12.5px; color: #fff; }
+    .tpl-card span { font-size: 11px; color: var(--muted); }
 
-    .stage-scroll { overflow-x: auto; padding-bottom: 6px; }
-    .sheet { width: 1240px; margin: 0 auto; border-radius: 16px; padding: 20px; background: #0b1324; border: 2px solid var(--primary); }
-    body.mobile-preview .sheet { width: 100%; min-width: 840px; }
-
-    /* هياكل القوالب الـ 6 */
-    .sheet.tpl-aurora .banner { background: linear-gradient(120deg, #4c1d95, #be185d); }
-    .sheet.tpl-aurora table { border-collapse: separate; border-spacing: 0 8px; }
-    .sheet.tpl-aurora tbody tr { background: rgba(255,255,255,0.06); }
-    .sheet.tpl-aurora td:first-child { border-radius: 0 10px 10px 0; }
-    .sheet.tpl-aurora td:last-child { border-radius: 10px 0 0 10px; }
-
-    .sheet.tpl-ledger { background: #081a17; border-color: #10b981; }
-    .sheet.tpl-ledger .banner { background: linear-gradient(120deg, #064e3b, #0284c7); }
-    .sheet.tpl-ledger th, .sheet.tpl-ledger td { border: 1px solid rgba(16,185,129,0.28); }
-
-    .sheet.tpl-matrix { background: #f8fafc; color: #0f172a; border-color: #0f172a; }
-    .sheet.tpl-matrix .banner { background: linear-gradient(120deg, #0f172a, #334155); }
-    .sheet.tpl-matrix th { background: #0f172a; color: #fff; }
-    .sheet.tpl-matrix td { color: #0f172a; border-bottom-color: rgba(15,23,42,0.16); }
-
-    .sheet.tpl-split .split-wrap { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
-    .sheet.tpl-split .side-summary { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-    .sheet:not(.tpl-split) .side-summary { display: none; }
-
-    .sheet.tpl-compact th, .sheet.tpl-compact td { padding: 4px 7px; font-size: 11.5px; }
+    /* Report sheet */
+    .stage { overflow-x: auto; padding-bottom: 6px; }
+    .sheet {
+      width: 1320px; margin: 0 auto; border-radius: 16px; padding: 18px;
+      background: var(--sheet-bg); border: 2px solid var(--primary); color: var(--text);
+    }
+    body.mobile-sheet .sheet { width: 100%; min-width: 920px; }
 
     .banner {
       display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
       padding: 14px 18px; border-radius: 12px; margin-bottom: 12px;
-      background: linear-gradient(120deg, #0f172a, #0369a1);
+      background: var(--banner-bg); color: #fff;
     }
-    .banner h2 { margin: 0; font-size: 22px; color: #fff; }
-    .kpis { display: flex; gap: 8px; flex-wrap: wrap; }
+    .banner h2 { margin: 0; font-size: 21px; }
+    .kpi-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .kpi { background: rgba(7,11,20,0.58); padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; }
 
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 8px 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 13px; }
-    th { background: rgba(15,23,42,0.92); color: #fff; }
-
-    /* الاسم والرتبة من اليسار إلى اليمين بشكل معزول */
-    .name-col {
-      direction: ltr; unicode-bidi: isolate; text-align: left;
-      font-weight: 800; background: var(--shade); border-radius: 7px; padding-left: 12px;
+    th, td {
+      padding: var(--row-pad) 7px; text-align: center;
+      border-bottom: 1px solid rgba(148,163,184,0.2); font-size: 12.5px; white-space: nowrap;
     }
-    .bar-bg { height: 6px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    th { background: var(--th-bg); color: var(--th-fg); font-weight: 800; }
+
+    .ltr-cell { direction: ltr; unicode-bidi: isolate; text-align: left; font-weight: 800; }
+    .name-shade { background: var(--shade); border-radius: 6px; }
+    .tag { display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 800; margin-right: 4px; color: #070b14; background: var(--accent); }
+    .tag.hlp { background: #38bdf8; }
+    .tag.sn { background: #f59e0b; }
+    .tag.adm { background: #fb7185; }
+
+    .bar-bg { height: 5px; background: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden; margin-top: 3px; }
     .bar-fg { height: 100%; }
     .c-ok { color: var(--ok); font-weight: 800; }
     .c-mid { color: var(--mid); font-weight: 800; }
     .c-low { color: var(--low); font-weight: 800; }
     .bg-ok { background: var(--ok); } .bg-mid { background: var(--mid); } .bg-low { background: var(--low); }
 
+    .pct-badge { padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
+    .pct-perfect { background: #16a34a; }
+    .pct-good { background: #0284c7; }
+    .pct-warn { background: #d97706; }
+    .pct-dismiss { background: #dc2626; }
+    .pct-vac { background: #7c3aed; }
+
+    .total-row td { font-weight: 900; background: rgba(148,163,184,0.14); border-top: 2px solid var(--accent); }
+
     .progress { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent)); }
     .log { max-height: 180px; overflow: auto; background: var(--bg); padding: 10px; border-radius: 9px; font-size: 12px; color: var(--muted); }
-    #canvasPreview { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #0b1324; }
+    #canvasOut { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--sheet-bg); }
 
-    .mobile-menu-btn { display: none; }
-    @media (max-width: 900px) {
-      .mobile-menu-btn { display: inline-flex; }
+    .menu-btn { display: none; }
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
       .sidebar { position: fixed; right: 0; transform: translateX(100%); }
       .sidebar.open { transform: translateX(0); }
     }
     @media print {
       .sidebar, .topbar { display: none !important; }
-      .view-section { display: none !important; }
+      .view { display: none !important; }
       #view-report { display: flex !important; padding: 0; }
-      .sheet { width: 100%; }
-      @page { size: A4 landscape; margin: 6mm; }
+      .sheet { width: 100%; border: none; }
+      @page { size: A4 landscape; margin: 5mm; }
     }
   </style>
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-badge">PRO</div>
+      <div class="brand-badge">v6</div>
       <div>
-        <strong>Staff Studio v5</strong>
-        <div style="font-size:11.5px;color:var(--muted)">6 هياكل + OCR دقيق</div>
+        <strong>Staff Studio</strong>
+        <div style="font-size:11px;color:var(--muted)">3 صفحات • 16 قالب</div>
       </div>
     </div>
-    <button class="nav-btn active" data-view="report">📊 لوحة التقرير</button>
-    <button class="nav-btn" data-view="themes">🎨 القوالب (معاينة الشكل)</button>
-    <button class="nav-btn" data-view="ocr">🖼️ استخراج OCR (50+)</button>
-    <button class="nav-btn" data-view="roster">👥 الرتب والطاقم</button>
+    <button class="nav-btn active" data-view="report">📊 صفحة التقرير النشطة</button>
+    <button class="nav-btn" data-view="templates">🎨 القوالب (16+) والخطوط</button>
+    <button class="nav-btn" data-view="ocr">🖼️ استخراج OCR (ADMIN PANEL)</button>
+    <button class="nav-btn" data-view="roster">👥 إضافة وتعديل الأعضاء</button>
     <button class="nav-btn" data-view="discord">💬 كليشات الديسكورد</button>
-    <button class="nav-btn" data-view="snapshots">💾 السيرفرات واللقطات</button>
+    <button class="nav-btn" data-view="backup">💾 السيرفرات وJSON</button>
   </aside>
 
-  <div class="main-shell">
+  <div class="shell">
     <header class="topbar">
-      <div class="quick-meta">
-        <button class="btn mobile-menu-btn" id="btnMenu">☰ القائمة</button>
-        <input id="serverName" value="Barry ME" placeholder="السيرفر" title="السيرفر" />
-        <input id="reportDate" value="الأحد 27 ديسمبر 2026" placeholder="التاريخ" title="التاريخ" />
-        <div class="mode-pills">
-          <button class="mode-pill active" data-mode="moderator">Moderator</button>
-          <button class="mode-pill" data-mode="administrator">Administrator</button>
+      <div class="fixed-bar">
+        <button class="btn menu-btn" id="btnMenu">☰</button>
+        <input id="serverFixed" value="Barry ME" placeholder="Server" title="Server ثابت" />
+        <input id="dateFixed" value="27/12/2026" placeholder="Date" title="Date ثابت" />
+        <div class="page-switch">
+          <button class="page-pill active" data-page="moderator">Moderator</button>
+          <button class="page-pill" data-page="administrator">Administrator</button>
+          <button class="page-pill" data-page="weekly">Responsible Weekly</button>
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn" id="btnMobileView">وضع الموبايل</button>
-        <button class="btn primary" id="btnPng">تحميل PNG</button>
+        <button class="btn" id="btnMobile">موبايل</button>
+        <button class="btn primary" id="btnPng">PNG</button>
         <button class="btn accent" id="btnPrint">PDF (1/1)</button>
       </div>
     </header>
 
-    <section class="view-section active" id="view-report">
-      <div class="card grid-2">
-        <label>الفريق <input id="teamName" value="Helper Barry" /></label>
-        <label>المشرف <input id="modName" value="Moderator Ayob" /></label>
+    <!-- الصفحة الرئيسية للتقرير -->
+    <section class="view active" id="view-report">
+      <div class="card grid-auto">
+        <label>عنوان الفريق / القسم <input id="teamTitle" value="Helper Barry" /></label>
+        <label>المشرف <input id="modAuthor" value="Moderator Ayob" /></label>
         <label>هدف التذاكر الأسبوعية <input id="targetWeekly" type="number" value="100" min="1" /></label>
         <label>هدف الساعات الأسبوعية <input id="targetHours" type="number" value="10" min="1" /></label>
       </div>
 
-      <div class="stage-scroll">
-        <article class="sheet tpl-executive" id="sheet">
+      <div class="stage">
+        <article class="sheet" id="sheet">
           <div class="banner">
             <div>
-              <h2 id="sheetTitle">إحصائيات Helper Barry</h2>
-              <div id="sheetMeta" style="font-size:13px;color:#e2e8f0">Barry ME • الأحد 27 ديسمبر 2026</div>
+              <h2 id="sheetHeading">إحصائيات Helper Barry</h2>
+              <div id="sheetSub" style="font-size:12.5px;opacity:0.9">Server: Barry ME • Date: 27/12/2026</div>
             </div>
-            <div class="kpis" id="kpiBox"></div>
+            <div class="kpi-row" id="kpiRow"></div>
           </div>
-          <div class="split-wrap">
+
+          <div class="table-wrap">
             <table>
               <thead id="thead"></thead>
               <tbody id="tbody"></tbody>
+              <tfoot id="tfoot"></tfoot>
             </table>
-            <aside class="side-summary" id="sideSummary"></aside>
           </div>
-          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)">
-            <span id="footAuthor">Moderator Ayob</span>
+
+          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;opacity:0.8">
+            <span id="footAuthor">Moderator Ayob • BARRY ME</span>
             <span>🟢 مكتمل • 🟡 متوسط • 🔴 بعيد</span>
             <span>Page 1 of 1</span>
           </div>
@@ -220,50 +256,62 @@
 
       <div class="card">
         <h3>معاينة الصورة المباشرة (Canvas — الأسماء LTR)</h3>
-        <canvas id="canvasPreview" width="1240" height="460"></canvas>
+        <canvas id="canvasOut" width="1320" height="460"></canvas>
       </div>
     </section>
 
-    <section class="view-section" id="view-themes">
+    <!-- القوالب الـ 16 والخطوط -->
+    <section class="view" id="view-templates">
       <div class="card">
-        <h3>اختر شكل وهيكلة الجدول (معاينة بصرية حقيقية)</h3>
-        <div class="layout-gallery" id="layoutGallery"></div>
-        <div class="grid-2">
-          <label>تظليل خلفية الأسماء <input type="color" id="shadePicker" value="#0ea5e9" /></label>
-          <label>اللون الأساسي <input type="color" id="primaryPicker" value="#0ea5e9" /></label>
-          <label>لون التمييز <input type="color" id="accentPicker" value="#f59e0b" /></label>
+        <h3>الخطوط والألوان وتظليل الأسماء</h3>
+        <div class="grid-auto" style="margin-bottom:12px;">
+          <label>نوع الخط
+            <select id="fontSelect">
+              <option value='system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif'>System Clean</option>
+              <option value='"Cairo", "Tajawal", Tahoma, sans-serif'>Cairo / Tajawal</option>
+              <option value='Georgia, "Times New Roman", serif'>Editorial Serif</option>
+              <option value='ui-monospace, SFMono-Regular, Menlo, monospace'>Telemetry Mono</option>
+              <option value='"Trebuchet MS", "Segoe UI", sans-serif'>Modern Sans</option>
+            </select>
+          </label>
+          <label>تظليل خلفية الأسماء <input type="color" id="shadeColor" value="#0ea5e9" /></label>
+          <label>اللون الأساسي <input type="color" id="primaryColor" value="#0ea5e9" /></label>
+          <label>لون التمييز <input type="color" id="accentColor" value="#f59e0b" /></label>
         </div>
+        <h3>اختر من بين 16 قالباً (معاينة شكل الجدول)</h3>
+        <div class="tpl-grid" id="tplGrid"></div>
       </div>
     </section>
 
-    <section class="view-section" id="view-ocr">
+    <!-- OCR -->
+    <section class="view" id="view-ocr">
       <div class="card">
-        <h3>استخراج دفعي من الصور (50+ — يسحب [العدد الأسبوعي] بجانب التقييم فقط)</h3>
+        <h3>استخراج دفعي من صور ADMIN PANEL (يسحب [60] من Weekly average rating فقط)</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <label class="btn primary">اختيار صور <input type="file" id="ocrFiles" accept="image/*" multiple hidden /></label>
-          <button class="btn accent" id="btnOcrStart">بدء الاستخراج</button>
+          <button class="btn accent" id="btnOcrStart">بدء</button>
           <button class="btn" id="btnOcrPause">إيقاف مؤقت</button>
           <button class="btn" id="btnOcrClear">تفريغ</button>
-          <button class="btn" id="btnOcrRetry">إعادة فحص الفاشل</button>
           <label style="flex-direction:row;align-items:center;gap:6px;"><input type="checkbox" id="cropRight" checked /> قصّ النصف الأيمن</label>
         </div>
         <div class="progress"><div id="ocrBar"></div></div>
-        <div class="log" id="ocrLog">جاهز لقراءة Weekly average rating: ... [60] فقط.</div>
+        <div class="log" id="ocrLog">جاهز لقراءة Weekly average rating: 4.75 [60] ودمجها حسب الصفحة النشطة.</div>
       </div>
       <div class="card">
-        <h3>اختبار نص OCR سريع (Debug)</h3>
-        <textarea id="ocrDebugText" placeholder="الصق نص لقطة هنا لاختبار استخراج الاسم والتقييم و[الأسبوعي]..."></textarea>
-        <button class="btn primary" id="btnTestDebug" style="margin-top:8px;">اختبار الاستخراج</button>
-        <div class="log" id="ocrDebugResult" style="margin-top:8px;">النتيجة ستظهر هنا.</div>
+        <h3>اختبار نص OCR فوري</h3>
+        <textarea id="ocrDebug"></textarea>
+        <button class="btn primary" id="btnDebug" style="margin-top:8px;">فحص النص</button>
+        <div class="log" id="ocrDebugOut" style="margin-top:8px;">النتيجة هنا.</div>
       </div>
     </section>
 
-    <section class="view-section" id="view-roster">
+    <!-- إضافة وتعديل -->
+    <section class="view" id="view-roster">
       <div class="card">
-        <h3>إضافة / تحديث عضو (اختيار الرتبة بدون كتابتها)</h3>
-        <div class="grid-2">
+        <h3>إضافة / تحديث عضو (الرتبة من قائمة + الاسم فقط)</h3>
+        <div class="grid-auto">
           <label>الرتبة
-            <select id="rankPicker">
+            <select id="rankPick">
               <option value="SN.Helper">SN.Helper</option>
               <option value="Helper">Helper</option>
               <option value="Cm">Cm</option>
@@ -271,126 +319,113 @@
               <option value="Administrator">Administrator</option>
             </select>
           </label>
-          <label>الاسم فقط (مثل: Omer) <input id="nameInput" placeholder="Omer" /></label>
-          <label>التقييم <input id="ratingInput" type="number" step="0.01" value="4.85" /></label>
-          <label>تذاكر الأسبوع <input id="weeklyInput" type="number" value="60" /></label>
-          <label>مغلقة اليوم <input id="todayInput" type="number" value="12" /></label>
-          <label>Flagged <input id="flaggedInput" type="number" value="10" /></label>
-          <label>الوقت <input id="timeInput" value="08:27:26" /></label>
-          <label>المجموع Total <input id="totalInput" type="number" value="349" /></label>
+          <label>الاسم فقط <input id="nameOnly" placeholder="Omer" /></label>
+          <label>Rating / Total Rating <input id="inRating" type="number" step="0.01" value="4.85" /></label>
+          <label>Weekly Rating <input id="inWRating" type="number" step="0.01" value="4.90" /></label>
+          <label>Weekly Tickets [..] <input id="inWeekly" type="number" value="60" /></label>
+          <label>Closed Today <input id="inToday" type="number" value="12" /></label>
+          <label>Total Calls / Closed <input id="inTotalCalls" type="number" value="349" /></label>
+          <label>Flagged <input id="inFlagged" type="number" value="20" /></label>
+          <label>Week Flags <input id="inWFlags" type="number" value="3" /></label>
+          <label>Time (hh:mm:ss أو h) <input id="inTime" value="08:27:26" /></label>
+          <label>Logins / Discord Tix <input id="inLogins" type="number" value="8" /></label>
+          <label>Status / Percentage <input id="inStatus" value="Very Good" /></label>
         </div>
-        <button class="btn primary" id="btnAdd" style="margin-top:10px;">إضافة / تحديث</button>
+        <button class="btn primary" id="btnAddRow" style="margin-top:10px;">إضافة / تحديث للصفحة النشطة</button>
       </div>
+
       <div class="card">
-        <h3>البيانات الخام (الاسم | التقييم | الأسبوعي | اليوم | Flagged | الوقت | Total)</h3>
-        <textarea id="rawBox"></textarea>
+        <h3>بيانات Moderator / Administrator (Name | Rating | Weekly | Today | Flagged | Time | Total | Logins | Level)</h3>
+        <textarea id="dailyRaw"></textarea>
+      </div>
+
+      <div class="card">
+        <h3>بيانات Responsible Weekly (Admin | TotalAvg | WeeklyAvg | TotalCalls | WeekCalls | Flags | WeekFlags | TimeH | Meeting | DiscordTix | Percentage)</h3>
+        <textarea id="weeklyRaw"></textarea>
       </div>
     </section>
 
-    <section class="view-section" id="view-discord">
+    <!-- Discord -->
+    <section class="view" id="view-discord">
       <div class="card">
-        <h3>كليشة الديسكورد</h3>
-        <select id="discordScope" style="max-width:260px;margin-bottom:8px;">
-          <option value="ALL">الكل</option>
-          <option value="SN.Helper">SN.Helper</option>
-          <option value="Helper">Helper</option>
-          <option value="Cm">Cm</option>
-          <option value="Moderator">Moderator</option>
-          <option value="Administrator">Administrator</option>
-        </select>
-        <textarea id="discordBox" readonly></textarea>
+        <h3>كليشة الديسكورد (حسب الصفحة النشطة)</h3>
+        <textarea id="discordRaw" readonly></textarea>
         <button class="btn primary" id="btnCopyDiscord" style="margin-top:8px;">نسخ الكليشة</button>
       </div>
     </section>
 
-    <section class="view-section" id="view-snapshots">
+    <!-- Backup -->
+    <section class="view" id="view-backup">
       <div class="card">
-        <h3>إعدادات السيرفرات السريعة واللقطات</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn" data-preset="Barry ME">Barry ME</button>
-          <button class="btn" data-preset="Laguna">Laguna</button>
-          <button class="btn" data-preset="Lomita">Lomita</button>
-          <button class="btn primary" id="btnSaveSnap">حفظ لقطة</button>
-          <button class="btn" id="btnExportJson">تصدير JSON</button>
-          <label class="btn">استيراد JSON <input type="file" id="importJson" accept=".json" hidden /></label>
+        <h3>إعدادات السيرفرات وJSON</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" data-srv="Barry ME">Barry ME</button>
+          <button class="btn" data-srv="Laguna">Laguna</button>
+          <button class="btn" data-srv="Lomita">Lomita</button>
+          <button class="btn primary" id="btnExport">تصدير JSON</button>
+          <label class="btn">استيراد JSON <input type="file" id="inJson" accept=".json" hidden /></label>
         </div>
-        <div class="log" id="snapLog">لا توجد لقطات محفوظة بعد.</div>
       </div>
     </section>
   </div>
+
   <script>
-    const KEY = "staff_studio_v5_store";
-    const SNAP_KEY = "staff_studio_v5_snaps";
+    const STORE_KEY = "staff_studio_v6_store";
     const TIER = { "Helper": 1, "SN.Helper": 2, "Cm": 3, "Moderator": 4, "Administrator": 5, "Other": 99 };
 
-    const LAYOUTS = [
-      {
-        id: "executive",
-        title: "Executive Grid",
-        desc: "جدول رسمي بأشرطة إنجاز",
-        svg: `<rect x="8" y="8" width="184" height="14" rx="3" fill="#0ea5e9"/><rect x="8" y="27" width="184" height="8" rx="2" fill="#1e293b"/><rect x="8" y="39" width="184" height="8" rx="2" fill="#1e293b"/><rect x="8" y="51" width="184" height="8" rx="2" fill="#1e293b"/>`
-      },
-      {
-        id: "aurora",
-        title: "Aurora Cards",
-        desc: "صفوف بطاقات منفصلة بتدرج",
-        svg: `<rect x="8" y="8" width="184" height="13" rx="6" fill="#a855f7"/><rect x="8" y="27" width="184" height="10" rx="5" fill="#3b0764"/><rect x="8" y="42" width="184" height="10" rx="5" fill="#4c1d95"/>`
-      },
-      {
-        id: "ledger",
-        title: "Progress Ledger",
-        desc: "حدود زمردية وتدقيق واضح",
-        svg: `<rect x="8" y="8" width="184" height="50" rx="4" fill="none" stroke="#10b981" stroke-width="2"/><line x1="8" y1="24" x2="192" y2="24" stroke="#10b981"/><line x1="70" y1="8" x2="70" y2="58" stroke="#10b981" stroke-dasharray="3 2"/>`
-      },
-      {
-        id: "matrix",
-        title: "Command Matrix",
-        desc: "ورقة فاتحة عالية التباين",
-        svg: `<rect x="8" y="8" width="184" height="50" rx="4" fill="#e2e8f0"/><rect x="8" y="8" width="184" height="14" rx="3" fill="#0f172a"/><rect x="16" y="28" width="90" height="6" rx="2" fill="#0f172a"/><rect x="16" y="40" width="60" height="6" rx="2" fill="#22c55e"/>`
-      },
-      {
-        id: "split",
-        title: "Split Telemetry",
-        desc: "جدول + لوحة ملخص جانبية",
-        svg: `<rect x="8" y="8" width="122" height="50" rx="4" fill="#1e293b"/><rect x="136" y="8" width="56" height="50" rx="4" fill="#0f172a" stroke="#f59e0b"/>`
-      },
-      {
-        id: "compact",
-        title: "Compact Audit",
-        desc: "كثافة عالية لـ 30+ عضو",
-        svg: `<rect x="8" y="8" width="184" height="8" rx="2" fill="#0ea5e9"/><rect x="8" y="20" width="184" height="6" rx="1" fill="#334155"/><rect x="8" y="30" width="184" height="6" rx="1" fill="#334155"/><rect x="8" y="40" width="184" height="6" rx="1" fill="#334155"/><rect x="8" y="50" width="184" height="6" rx="1" fill="#334155"/>`
-      }
+    const TEMPLATES = [
+      { id: "t1", name: "01. Emerald Gold", desc: "رسمي زمردي ذهبي", sheet: "#0b1815", banner: "linear-gradient(120deg,#064e3b,#b45309)", th: "#065f46", fg: "#fff", pad: "8px" },
+      { id: "t2", name: "02. Royal Cobalt", desc: "أزرق ملكي كلاسيكي", sheet: "#0b1324", banner: "linear-gradient(120deg,#0f172a,#1d4ed8)", th: "#1e3a8a", fg: "#fff", pad: "8px" },
+      { id: "t3", name: "03. Aurora Violet", desc: "تدرج بنفسجي حديث", sheet: "#150d26", banner: "linear-gradient(120deg,#4c1d95,#be185d)", th: "#581c87", fg: "#fff", pad: "9px" },
+      { id: "t4", name: "04. Ivory Sheet", desc: "ورقة فاتحة للطباعة", sheet: "#f8fafc", banner: "linear-gradient(120deg,#0f172a,#334155)", th: "#0f172a", fg: "#fff", pad: "8px", light: true },
+      { id: "t5", name: "05. Crimson Ops", desc: "قرمزي داكن للتدقيق", sheet: "#1b0d12", banner: "linear-gradient(120deg,#4c0519,#be123c)", th: "#881337", fg: "#fff", pad: "7px" },
+      { id: "t6", name: "06. Cyan Telemetry", desc: "سماوي تقني واضح", sheet: "#081822", banner: "linear-gradient(120deg,#0c4a6e,#0d9488)", th: "#0e7490", fg: "#fff", pad: "8px" },
+      { id: "t7", name: "07. Compact Audit", desc: "كثافة عالية لـ 30+ صف", sheet: "#0c1220", banner: "linear-gradient(120deg,#1e293b,#0f172a)", th: "#334155", fg: "#fff", pad: "4px" },
+      { id: "t8", name: "08. Amber Ledger", desc: "سجل ذهبي دافئ", sheet: "#17130a", banner: "linear-gradient(120deg,#78350f,#d97706)", th: "#92400e", fg: "#fff", pad: "8px" },
+      { id: "t9", name: "09. Mint Paper", desc: "أبيض نعناعي هادئ", sheet: "#f0fdf4", banner: "linear-gradient(120deg,#14532d,#0f766e)", th: "#166534", fg: "#fff", pad: "8px", light: true },
+      { id: "t10", name: "10. Slate Matrix", desc: "رمادي فولاذي منظم", sheet: "#111827", banner: "linear-gradient(120deg,#1f2937,#4b5563)", th: "#374151", fg: "#fff", pad: "7px" },
+      { id: "t11", name: "11. Sunset Command", desc: "غروب برتقالي/وردي", sheet: "#1d1016", banner: "linear-gradient(120deg,#9a3412,#db2777)", th: "#9d174d", fg: "#fff", pad: "8px" },
+      { id: "t12", name: "12. Indigo Glass", desc: "نيلي عميق متوازن", sheet: "#0d1026", banner: "linear-gradient(120deg,#312e81,#0284c7)", th: "#3730a3", fg: "#fff", pad: "8px" },
+      { id: "t13", name: "13. Sand Executive", desc: "رملي رسمي للـ PDF", sheet: "#faf7f2", banner: "linear-gradient(120deg,#44403c,#92400e)", th: "#57534e", fg: "#fff", pad: "8px", light: true },
+      { id: "t14", name: "14. Neon Carbon", desc: "كربوني بإطار أخضر", sheet: "#090d0c", banner: "linear-gradient(120deg,#052e16,#15803d)", th: "#14532d", fg: "#bbf7d0", pad: "7px" },
+      { id: "t15", name: "15. Plum Royale", desc: "أرجواني ملكي فخم", sheet: "#190d1f", banner: "linear-gradient(120deg,#581c87,#9333ea)", th: "#6b21a8", fg: "#fff", pad: "8px" },
+      { id: "t16", name: "16. Arctic Minimal", desc: "حد أدنى ناصع", sheet: "#ffffff", banner: "linear-gradient(120deg,#0369a1,#0f172a)", th: "#0284c7", fg: "#fff", pad: "7px", light: true }
     ];
 
-    let mode = "moderator", currentLayout = "executive";
-    let queue = [], failedFiles = [], paused = false, running = false;
+    let activePage = "moderator";
+    let activeTpl = "t1";
+    let ocrQueue = [], ocrPaused = false, ocrRunning = false;
 
-    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("view-" + btn.dataset.view).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("view-" + b.dataset.view).classList.add("active");
       sidebar.classList.remove("open");
     }));
     btnMenu.addEventListener("click", () => sidebar.classList.toggle("open"));
 
-    document.querySelectorAll(".mode-pill").forEach(p => p.addEventListener("click", () => {
-      mode = p.dataset.mode;
-      document.querySelectorAll(".mode-pill").forEach(x => x.classList.toggle("active", x === p));
+    document.querySelectorAll(".page-pill").forEach(p => p.addEventListener("click", () => {
+      activePage = p.dataset.page;
+      document.querySelectorAll(".page-pill").forEach(x => x.classList.toggle("active", x === p));
       render();
     }));
 
-    function buildLayoutGallery() {
-      layoutGallery.innerHTML = LAYOUTS.map(l => `
-        <button type="button" class="layout-tile ${l.id === currentLayout ? "active" : ""}" data-layout="${l.id}">
-          <svg viewBox="0 0 200 66">${l.svg}</svg>
-          <strong>${l.title}</strong>
-          <span>${l.desc}</span>
+    function buildTemplates() {
+      tplGrid.innerHTML = TEMPLATES.map(t => `
+        <button type="button" class="tpl-card ${t.id === activeTpl ? "active" : ""}" data-tpl="${t.id}">
+          <svg viewBox="0 0 180 54">
+            <rect x="4" y="4" width="172" height="14" rx="3" fill="${t.th}"/>
+            <rect x="4" y="22" width="172" height="8" rx="2" fill="${t.light ? "#cbd5e1" : "#1e293b"}"/>
+            <rect x="4" y="33" width="172" height="8" rx="2" fill="${t.light ? "#e2e8f0" : "#334155"}"/>
+            <rect x="4" y="44" width="120" height="6" rx="2" fill="#22c55e"/>
+          </svg>
+          <strong>${t.name}</strong><span>${t.desc}</span>
         </button>
       `).join("");
-      layoutGallery.querySelectorAll(".layout-tile").forEach(tile => tile.addEventListener("click", () => {
-        currentLayout = tile.dataset.layout;
-        buildLayoutGallery();
+      tplGrid.querySelectorAll(".tpl-card").forEach(el => el.addEventListener("click", () => {
+        activeTpl = el.dataset.tpl;
+        buildTemplates();
         render();
       }));
     }
@@ -408,69 +443,49 @@
       return "Other";
     };
 
-    const hoursFromTime = raw => {
+    const parseHours = raw => {
       const s = String(raw || "").trim();
       const dhm = s.match(/^(\d+)\.(\d{1,2}):(\d{2}):(\d{2})$/);
       if (dhm) return (+dhm[1]) * 24 + (+dhm[2]) + (+dhm[3]) / 60;
       const hms = s.match(/^(\d{1,3}):(\d{2}):(\d{2})$/);
       if (hms) return (+hms[1]) + (+hms[2]) / 60;
-      const h = s.match(/(\d+(?:\.\d+)?)\s*h/i);
-      if (h) return parseFloat(h[1]);
-      const m = s.match(/(\d+)\s*m/i);
-      return m ? (+m[1]) / 60 : 0;
+      const num = parseFloat(s.replace(",", "."));
+      return Number.isFinite(num) ? num : 0;
     };
 
-    const tone = (v, target) => {
-      const r = v / Math.max(1, target);
+    const tone = (val, target) => {
+      const r = val / Math.max(1, target);
       if (r >= 1) return { cls: "c-ok", bar: "bg-ok", hex: "#22c55e" };
       if (r >= 0.5) return { cls: "c-mid", bar: "bg-mid", hex: "#eab308" };
       return { cls: "c-low", bar: "bg-low", hex: "#ef4444" };
     };
 
-    function cleanOcrText(raw) {
-      return String(raw || "")
-        .replace(/\r/g, "\n")
-        .replace(/[|]/g, "I")
-        .replace(/[—–]/g, "-")
-        .replace(/\s*\n\s*/g, "\n")
-        .trim();
-    }
-
-    // يسحب الرقم داخل الأقواس [...] بجانب Weekly average rating فقط ولا يستبدله بـ Closed reports
-    function parseAdminWeeklyOnly(text) {
-      const clean = cleanOcrText(text);
-      const flat = clean.replace(/\n+/g, " ");
-
-      let nick = (flat.match(/Player\s*nickname\s*[:\-]?\s*([A-Za-z0-9_.\- ]{3,45}?)(?=\s+(?:Flagged|Weekly|Monthly|Total|Closed|Last|Level|Player\s*uuid|$))/i)?.[1] || "").trim();
-      if (!nick) {
-        nick = (clean.match(/\b(?:SN\.?Helper|Helper|Cm|Moderator|Administrator)\s+[A-Za-z0-9_.-]+\b/i)?.[0] || "").trim();
-      }
+    // يقرأ [60] من Weekly average rating فقط ولا يستبدلها بـ Closed reports[span_9](start_span)[span_9](end_span)
+    function parseAdminPanel(text) {
+      const flat = String(text || "").replace(/\r/g, " ").replace(/\n+/g, " ");
+      let nick = (flat.match(/Player\s*nickname\s*[:\-]?\s*([A-Za-z0-9_.\- ]{3,40}?)(?=\s+(?:Flagged|Weekly|Monthly|Total|Closed|Last|Level|Player\s*uuid|$))/i)?.[1] || "").trim();
+      if (!nick) nick = (flat.match(/\b(?:SN\.?Helper|Helper|Cm|Moderator|Administrator)\s+[A-Za-z0-9_.-]+\b/i)?.[0] || "").trim();
       if (!nick) return null;
 
-      const weeklyMatch = flat.match(/Weekly\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*\[\s*(\d+)\s*\]/i);
-      const rating = weeklyMatch ? parseFloat(weeklyMatch[1].replace(",", ".")) : 0;
-      const weekly = weeklyMatch ? parseInt(weeklyMatch[2], 10) : 0;
-
-      const today = parseInt((flat.match(/Closed\s*today\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-      const flagged = parseInt((flat.match(/Flagged\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-      const time = (flat.match(/Last\s*week\s*time\s*[:\-]?\s*([\d.:]+)/i)?.[1] || "00:00:00").trim();
-      const total = parseInt((flat.match(/Closed\s*reports\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-
+      const wMatch = flat.match(/Weekly\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*\[\s*(\d+)\s*\]/i);
+      const tMatch = flat.match(/Total\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*\[\s*(\d+)\s*\]/i);
       return {
         name: composeName(detectRank(nick), nick),
-        rating,
-        weekly,
-        today,
-        flagged,
-        time,
-        total,
-        hasWeeklyBracket: Boolean(weeklyMatch)
+        rating: wMatch ? parseFloat(wMatch[1].replace(",", ".")) : 0,
+        totalRating: tMatch ? parseFloat(tMatch[1].replace(",", ".")) : 0,
+        weeklyTickets: wMatch ? parseInt(wMatch[2], 10) : 0,
+        today: parseInt((flat.match(/Closed\s*today\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10),
+        flagged: parseInt((flat.match(/Flagged\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10),
+        time: (flat.match(/Last\s*week\s*time\s*[:\-]?\s*([\d.:]+)/i)?.[1] || "00:00:00").trim(),
+        total: parseInt((flat.match(/Closed\s*reports\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10),
+        logins: parseInt((flat.match(/Last\s*week\s*log\s*in\s*count\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10),
+        level: (flat.match(/Level\s*rights\s*[:\-]?\s*([A-Za-z0-9_]+)/i)?.[1] || "Helper").trim()
       };
     }
 
-    function parseRows() {
-      return rawBox.value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const [name = "", rating = "0", weekly = "0", today = "0", flagged = "0", time = "0h", total = "0"] =
+    function parseDailyRows() {
+      return dailyRaw.value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const [name="", rating="0", weekly="0", today="0", flagged="0", time="0h", total="0", logins="0", level=""] =
           line.split("|").map(x => x.trim());
         const rank = detectRank(name);
         return {
@@ -480,143 +495,220 @@
           today: parseInt(today, 10) || 0,
           flagged: parseInt(flagged, 10) || 0,
           time: time || "0h",
-          hours: hoursFromTime(time),
-          total: parseInt(total, 10) || 0
+          hours: parseHours(time),
+          total: parseInt(total, 10) || 0,
+          logins: parseInt(logins, 10) || 0,
+          level: level || rank
         };
       }).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
     }
 
+    function parseWeeklyRows() {
+      return weeklyRaw.value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const [admin="", tAvg="0", wAvg="0", tCalls="0", wCalls="0", flags="0", wFlags="0", timeH="0", meeting="true", dTix="0", pct="Good"] =
+          line.split("|").map(x => x.trim());
+        return {
+          admin,
+          tAvg: parseFloat(String(tAvg).replace(",", ".")) || 0,
+          wAvg: parseFloat(String(wAvg).replace(",", ".")) || 0,
+          tCalls: parseInt(tCalls, 10) || 0,
+          wCalls: parseInt(wCalls, 10) || 0,
+          flags: parseInt(flags, 10) || 0,
+          wFlags: parseInt(wFlags, 10) || 0,
+          flagPct: (parseInt(tCalls, 10) > 0) ? ((parseInt(wFlags, 10) || 0) / parseInt(tCalls, 10) * 100).toFixed(2) : "0.00",
+          timeH: parseFloat(String(timeH).replace(",", ".")) || 0,
+          meeting: /^(1|true|yes|✓)$/i.test(meeting),
+          dTix: parseInt(dTix, 10) || 0,
+          pct: pct || "Good"
+        };
+      });
+    }
+
+    function pctClass(label) {
+      const s = String(label).toLowerCase();
+      if (s.includes("perfect")) return "pct-perfect";
+      if (s.includes("very") || s.includes("good") || s.includes("admin")) return "pct-good";
+      if (s.includes("vac")) return "pct-vac";
+      if (s.includes("dismiss")) return "pct-dismiss";
+      return "pct-warn";
+    }
+
     function hexRgba(hex, a = 0.24) {
       const n = parseInt(hex.replace("#", ""), 16);
-      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+    }
+
+    function applyTplStyle() {
+      const t = TEMPLATES.find(x => x.id === activeTpl) || TEMPLATES[0];
+      document.documentElement.style.setProperty("--font-family", fontSelect.value);
+      document.documentElement.style.setProperty("--primary", primaryColor.value);
+      document.documentElement.style.setProperty("--accent", accentColor.value);
+      document.documentElement.style.setProperty("--shade", hexRgba(shadeColor.value, 0.26));
+      document.documentElement.style.setProperty("--sheet-bg", t.sheet);
+      document.documentElement.style.setProperty("--banner-bg", t.banner);
+      document.documentElement.style.setProperty("--th-bg", t.th);
+      document.documentElement.style.setProperty("--th-fg", t.fg);
+      document.documentElement.style.setProperty("--row-pad", t.pad);
+      sheet.style.color = t.light ? "#0f172a" : "#f8fafc";
     }
 
     function render() {
-      document.documentElement.style.setProperty("--primary", primaryPicker.value);
-      document.documentElement.style.setProperty("--accent", accentPicker.value);
-      document.documentElement.style.setProperty("--shade", hexRgba(shadePicker.value));
-      sheet.className = `sheet tpl-${currentLayout}`;
-
-      const rows = parseRows();
+      applyTplStyle();
+      const srv = serverFixed.value.trim() || "Barry ME";
+      const dt = dateFixed.value.trim() || "27/12/2026";
+      const team = teamTitle.value.trim() || "Team";
       const tW = Math.max(1, parseInt(targetWeekly.value, 10) || 100);
       const tH = Math.max(1, parseFloat(targetHours.value) || 10);
+
+      sheetSub.textContent = `Server: ${srv} • Date: ${dt} • Mode: ${activePage.toUpperCase()}`;
+      footAuthor.textContent = `${modAuthor.value} • ${srv.toUpperCase()}`;
+      tfoot.innerHTML = "";
+
+      if (activePage === "weekly") {
+        const rows = parseWeeklyRows();
+        sheetHeading.textContent = `Performance Weekly — ${team}`;
+        const sumCalls = rows.reduce((s, r) => s + r.tCalls, 0);
+        const sumFlags = rows.reduce((s, r) => s + r.flags, 0);
+        const sumHours = rows.reduce((s, r) => s + r.timeH, 0);
+        const sumDTix = rows.reduce((s, r) => s + r.dTix, 0);
+        kpiRow.innerHTML = `<div class="kpi">Admins: ${rows.length}</div><div class="kpi">Total Calls: ${sumCalls}</div><div class="kpi">Flags: ${sumFlags}</div><div class="kpi">Hours: ${sumHours}h</div>`;
+
+        thead.innerHTML = `<tr>
+          <th>#</th><th>Date</th><th>Admin</th><th>Server</th><th>Total Avg</th><th>Weekly Avg</th>
+          <th>TOTAL CALLS</th><th>Week CALLS</th><th>FLAGS</th><th>Week FLAGS</th><th>flag %</th>
+          <th>LAST WEEK TIME (h)</th><th>Meeting</th><th>Discord Tickets</th><th>Percentage</th>
+        </tr>`;
+        tbody.innerHTML = rows.map((r, i) => `<tr>
+          <td>${i + 1}</td><td>${dt}</td><td class="ltr-cell name-shade">${r.admin}</td><td>${srv}</td>
+          <td>${r.tAvg.toFixed(2)}</td><td>${r.wAvg.toFixed(2)}</td><td>${r.tCalls}</td><td>${r.wCalls}</td>
+          <td>${r.flags}</td><td>${r.wFlags}</td><td>${r.flagPct}%</td><td>${r.timeH}</td>
+          <td>${r.meeting ? "✓" : "No"}</td><td>${r.dTix}</td>
+          <td><span class="pct-badge ${pctClass(r.pct)}">${r.pct}</span></td>
+        </tr>`).join("");
+        tfoot.innerHTML = `<tr class="total-row"><td colspan="6">TOTAL</td><td>${sumCalls}</td><td></td><td>${sumFlags}</td><td></td><td></td><td>${sumHours}</td><td></td><td>${sumDTix}</td><td></td></tr>`;
+        discordRaw.value = rows.map((r, i) => `${i+1}. [${srv}] ${r.admin} | WAvg:${r.wAvg} | Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.pct}`).join("\n");
+        drawCanvas(rows, "weekly");
+        saveState();
+        return;
+      }
+
+      const rows = parseDailyRows();
       const maxW = Math.max(tW, ...rows.map(r => r.weekly), 1);
       const maxH = Math.max(tH, ...rows.map(r => r.hours), 1);
 
-      sheetTitle.textContent = `إحصائيات ${teamName.value || "Team"}`;
-      sheetMeta.textContent = `${serverName.value || "Server"} • ${reportDate.value}`;
-      footAuthor.textContent = `${modName.value} • ${mode.toUpperCase()}`;
+      if (activePage === "administrator") {
+        sheetHeading.textContent = `Administrator Audit — ${team}`;
+        kpiRow.innerHTML = `<div class="kpi">Staff: ${rows.length}</div><div class="kpi">Weekly [..]: ${rows.reduce((s,r)=>s+r.weekly,0)}</div><div class="kpi">Closed Total: ${rows.reduce((s,r)=>s+r.total,0)}</div>`;
+        thead.innerHTML = `<tr>
+          <th>#</th><th>Date</th><th>Server</th><th>Admin / Rank</th><th>Rating</th>
+          <th>Weekly [..]</th><th>Closed Today</th><th>Flagged</th><th>Last Week Time</th><th>Logins</th><th>Closed Total</th><th>Level</th>
+        </tr>`;
+        tbody.innerHTML = rows.map((r, i) => {
+          const wT = tone(r.weekly, tW), hT = tone(r.hours, tH);
+          const tagCls = r.rank === "Administrator" ? "adm" : (r.rank === "SN.Helper" ? "sn" : "hlp");
+          return `<tr>
+            <td>${i + 1}</td><td>${dt}</td><td>${srv}</td>
+            <td class="ltr-cell name-shade"><span class="tag ${tagCls}">${r.rank}</span>${r.name}</td>
+            <td>${r.rating.toFixed(2)}</td>
+            <td class="${wT.cls}">${r.weekly}<div class="bar-bg"><div class="bar-fg ${wT.bar}" style="width:${Math.min(100,Math.round(r.weekly/maxW*100))}%"></div></div></td>
+            <td>${r.today}</td><td>${r.flagged}</td>
+            <td class="${hT.cls}">${r.time}<div class="bar-bg"><div class="bar-fg ${hT.bar}" style="width:${Math.min(100,Math.round(r.hours/maxH*100))}%"></div></div></td>
+            <td>${r.logins}</td><td><strong>${r.total}</strong></td><td>${r.level}</td>
+          </tr>`;
+        }).join("");
+        discordRaw.value = rows.map((r, i) => `${i+1}. [${srv} | ${dt}] ${r.name} | W:${r.weekly} | Today:${r.today} | ★${r.rating.toFixed(2)} | ${r.time} | Total:${r.total}`).join("\n");
+      } else {
+        sheetHeading.textContent = `إحصائيات ${team}`;
+        const totalTix = rows.reduce((s, r) => s + r.weekly, 0);
+        const avgR = rows.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(2) : "0.00";
+        kpiRow.innerHTML = `<div class="kpi">الأعضاء: ${rows.length}</div><div class="kpi">التذاكر: ${totalTix}</div><div class="kpi">المتوسط: ${avgR}</div>`;
+        thead.innerHTML = `<tr>
+          <th>#</th><th>Date</th><th>Server</th><th>Admins (Nickname)</th>
+          <th>Rating</th><th>Tickets</th><th>Flagged</th><th>Last Week Time</th><th>مستوى الإداري</th>
+        </tr>`;
+        tbody.innerHTML = rows.map((r, i) => {
+          const wT = tone(r.weekly, tW), hT = tone(r.hours, tH);
+          const tagCls = r.rank === "SN.Helper" ? "sn" : "hlp";
+          const warn = r.hours > 0 && r.hours < 1 ? " ⚠️" : "";
+          const lvl = r.weekly >= tW ? "جيد" : (r.weekly >= tW * 0.5 ? "متوسط" : "ضعيف");
+          return `<tr>
+            <td>${i + 1}</td><td>${dt}</td><td>${srv}</td>
+            <td class="ltr-cell name-shade"><span class="tag ${tagCls}">${r.rank === "SN.Helper" ? "SN" : "HLP"}</span>${r.name}</td>
+            <td>${r.rating.toFixed(2)}</td>
+            <td class="${wT.cls}">${r.weekly}<div class="bar-bg"><div class="bar-fg ${wT.bar}" style="width:${Math.min(100,Math.round(r.weekly/maxW*100))}%"></div></div></td>
+            <td>${r.flagged}</td>
+            <td class="${hT.cls}">${r.time}${warn}<div class="bar-bg"><div class="bar-fg ${hT.bar}" style="width:${Math.min(100,Math.round(r.hours/maxH*100))}%"></div></div></td>
+            <td class="${wT.cls}">${lvl}</td>
+          </tr>`;
+        }).join("");
+        discordRaw.value = rows.map((r, i) => `${i+1}. [${srv} | ${dt}] ${r.name} | ★${r.rating.toFixed(2)} | T:${r.weekly} | Flag:${r.flagged} | ${r.time}`).join("\n");
+      }
 
-      kpiBox.innerHTML = mode === "administrator"
-        ? `<div class="kpi">الأعضاء: ${rows.length}</div><div class="kpi">الأسبوعي: ${rows.reduce((s, r) => s + r.weekly, 0)}</div><div class="kpi">المجموع: ${rows.reduce((s, r) => s + r.total, 0)}</div>`
-        : `<div class="kpi">الأعضاء: ${rows.length}</div><div class="kpi">الأسبوعي: ${rows.reduce((s, r) => s + r.weekly, 0)}</div>`;
-
-      thead.innerHTML = mode === "administrator"
-        ? `<tr><th>#</th><th>العضو</th><th>التقييم</th><th>تذاكر الأسبوع</th><th>اليوم</th><th>Flagged</th><th>الساعات</th><th>Total</th></tr>`
-        : `<tr><th>#</th><th>العضو</th><th>التقييم</th><th>تذاكر الأسبوع</th><th>Flagged</th><th>الوقت</th></tr>`;
-
-      tbody.innerHTML = rows.map((r, i) => {
-        const wT = tone(r.weekly, tW), hT = tone(r.hours, tH);
-        const wBar = `<div class="bar-bg"><div class="bar-fg ${wT.bar}" style="width:${Math.min(100, Math.round(r.weekly / maxW * 100))}%"></div></div>`;
-        const hBar = `<div class="bar-bg"><div class="bar-fg ${hT.bar}" style="width:${Math.min(100, Math.round(r.hours / maxH * 100))}%"></div></div>`;
-        if (mode === "administrator") {
-          return `<tr><td>${i + 1}</td><td class="name-col">${r.name}</td><td>${r.rating.toFixed(2)}</td><td class="${wT.cls}">${r.weekly}${wBar}</td><td>${r.today}</td><td>${r.flagged}</td><td class="${hT.cls}">${r.time}${hBar}</td><td><strong>${r.total}</strong></td></tr>`;
-        }
-        return `<tr><td>${i + 1}</td><td class="name-col">${r.name}</td><td>${r.rating.toFixed(2)}</td><td class="${wT.cls}">${r.weekly}${wBar}</td><td>${r.flagged}</td><td class="${hT.cls}">${r.time}${hBar}</td></tr>`;
-      }).join("");
-
-      const topW = [...rows].sort((a, b) => b.weekly - a.weekly).slice(0, 3);
-      sideSummary.innerHTML = `<strong>أعلى 3 أسبوعياً</strong>` + topW.map((r, i) =>
-        `<div style="margin-top:8px;direction:ltr;text-align:left;">${i + 1}. ${r.name} — <b>${r.weekly}</b></div>`
-      ).join("");
-
-      const scoped = rows.filter(r => discordScope.value === "ALL" || r.rank === discordScope.value);
-      discordBox.value = scoped.map((r, i) => mode === "administrator"
-        ? `${i + 1}. ${r.name} | W:${r.weekly} | Today:${r.today} | ★${r.rating.toFixed(2)} | ${r.time} | Flag:${r.flagged} | Total:${r.total}`
-        : `${i + 1}. ${r.name} | ★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`
-      ).join("\n");
-
-      drawCanvas(rows, tW, tH);
-      localStorage.setItem(KEY, JSON.stringify({
-        server: serverName.value, team: teamName.value, date: reportDate.value, mod: modName.value,
-        mode, layout: currentLayout, shade: shadePicker.value, primary: primaryPicker.value,
-        accent: accentPicker.value, tW, tH, raw: rawBox.value
-      }));
+      drawCanvas(rows, activePage);
+      saveState();
     }
 
-    function drawCanvas(rows, tW, tH) {
-      const ctx = canvasPreview.getContext("2d");
-      const isLight = currentLayout === "matrix";
-      canvasPreview.width = 1240;
-      canvasPreview.height = Math.max(240, 96 + rows.length * 38);
+    function drawCanvas(rows, mode) {
+      const ctx = canvasOut.getContext("2d");
+      const t = TEMPLATES.find(x => x.id === activeTpl) || TEMPLATES[0];
+      canvasOut.width = 1320;
+      canvasOut.height = Math.max(220, 88 + rows.length * 36);
+      ctx.fillStyle = t.sheet;
+      ctx.fillRect(0, 0, canvasOut.width, canvasOut.height);
 
-      ctx.fillStyle = isLight ? "#f8fafc" : "#0b1324";
-      ctx.fillRect(0, 0, canvasPreview.width, canvasPreview.height);
-
-      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
-      ctx.font = "bold 20px sans-serif";
+      ctx.fillStyle = t.light ? "#0f172a" : "#ffffff";
+      ctx.font = "bold 19px sans-serif";
       ctx.textAlign = "right";
-      ctx.fillText(`${serverName.value} • ${teamName.value} • ${reportDate.value}`, 1210, 38);
+      ctx.fillText(`${serverFixed.value} • ${dateFixed.value} • ${mode.toUpperCase()}`, 1292, 36);
 
       rows.forEach((r, i) => {
-        const y = 68 + i * 38;
-        const wT = tone(r.weekly, tW), hT = tone(r.hours, tH);
-
-        ctx.fillStyle = hexRgba(shadePicker.value, 0.28);
-        ctx.fillRect(30, y, 540, 30);
-
-        ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+        const y = 64 + i * 36;
+        ctx.fillStyle = hexRgba(shadeColor.value, 0.25);
+        ctx.fillRect(28, y, 520, 28);
+        ctx.fillStyle = t.light ? "#0f172a" : "#ffffff";
         ctx.font = "bold 14px sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(`${i + 1}. ${r.name}`, 44, y + 20);
+        const label = mode === "weekly" ? r.admin : r.name;
+        ctx.fillText(`${i + 1}. ${label}`, 40, y + 19);
 
         ctx.textAlign = "center";
-        ctx.fillStyle = wT.hex;
-        ctx.fillText(`W:${r.weekly}`, 680, y + 20);
-        ctx.fillStyle = hT.hex;
-        ctx.fillText(`T:${r.time}`, 840, y + 20);
-
-        if (mode === "administrator") {
-          ctx.fillStyle = "#0284c7";
-          ctx.fillText(`Today:${r.today} | Total:${r.total}`, 1060, y + 20);
+        if (mode === "weekly") {
+          ctx.fillText(`Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.pct}`, 920, y + 19);
+        } else {
+          ctx.fillText(`★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`, 920, y + 19);
         }
       });
     }
 
-    btnAdd.addEventListener("click", () => {
-      if (!nameInput.value.trim()) return;
-      const full = composeName(rankPicker.value, nameInput.value);
-      const line = `${full} | ${(parseFloat(ratingInput.value) || 0).toFixed(2)} | ${+weeklyInput.value || 0} | ${+todayInput.value || 0} | ${+flaggedInput.value || 0} | ${timeInput.value.trim() || "0h"} | ${+totalInput.value || 0}`;
-      const lines = rawBox.value.split("\n").map(x => x.trim()).filter(Boolean);
-      const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
-      if (idx >= 0) lines[idx] = line; else lines.push(line);
-      rawBox.value = lines.join("\n");
-      nameInput.value = "";
+    btnAddRow.addEventListener("click", () => {
+      const rawN = nameOnly.value.trim();
+      if (!rawN) return;
+      const full = composeName(rankPick.value, rawN);
+      if (activePage === "weekly") {
+        const line = `${full} | ${inRating.value} | ${inWRating.value} | ${inTotalCalls.value} | ${inWeekly.value} | ${inFlagged.value} | ${inWFlags.value} | ${inTime.value} | true | ${inLogins.value} | ${inStatus.value}`;
+        const lines = weeklyRaw.value.split("\n").map(x => x.trim()).filter(Boolean);
+        const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
+        if (idx >= 0) lines[idx] = line; else lines.push(line);
+        weeklyRaw.value = lines.join("\n");
+      } else {
+        const line = `${full} | ${inRating.value} | ${inWeekly.value} | ${inToday.value} | ${inFlagged.value} | ${inTime.value} | ${inTotalCalls.value} | ${inLogins.value} | ${rankPick.value}`;
+        const lines = dailyRaw.value.split("\n").map(x => x.trim()).filter(Boolean);
+        const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
+        if (idx >= 0) lines[idx] = line; else lines.push(line);
+        dailyRaw.value = lines.join("\n");
+      }
+      nameOnly.value = "";
       render();
     });
 
-    btnTestDebug.addEventListener("click", () => {
-      const rec = parseAdminWeeklyOnly(ocrDebugText.value);
-      ocrDebugResult.innerHTML = rec
-        ? `<div>✅ الاسم: <b>${rec.name}</b> | التقييم: <b>${rec.rating.toFixed(2)}</b> | الأسبوعي [..]: <b>${rec.weekly}</b> | اليوم: ${rec.today} | Flag: ${rec.flagged} | الوقت: ${rec.time} | Total: ${rec.total}</div>`
-        : `<div>⚠️ لم يتم التقاط بيانات واضحة من النص.</div>`;
+    btnDebug.addEventListener("click", () => {
+      const r = parseAdminPanel(ocrDebug.value);
+      ocrDebugOut.innerHTML = r
+        ? `✅ ${r.name} | Rating: ${r.rating} | Weekly [..]: <b>${r.weeklyTickets}</b> | Today: ${r.today} | Flagged: ${r.flagged} | Time: ${r.time} | Closed Total: ${r.total}`
+        : `⚠️ تعذر استخراج بيانات ADMIN PANEL من النص.`;
     });
 
-    ocrFiles.addEventListener("change", e => {
-      const files = Array.from(e.target.files || []);
-      queue.push(...files);
-      ocrLog.innerHTML += `<div>+${files.length} صورة (الطابور: ${queue.length})</div>`;
-    });
-    btnOcrPause.addEventListener("click", () => { paused = !paused; btnOcrPause.textContent = paused ? "استئناف" : "إيقاف مؤقت"; });
-    btnOcrClear.addEventListener("click", () => { queue = []; failedFiles = []; ocrBar.style.width = "0%"; ocrLog.innerHTML = "تم التفريغ."; });
-    btnOcrRetry.addEventListener("click", () => {
-      if (!failedFiles.length) return;
-      queue.push(...failedFiles);
-      failedFiles = [];
-      btnOcrStart.click();
-    });
-
-    async function cropRightImg(file) {
+    async function cropRight(file) {
       if (!cropRight.checked) return file;
       const img = await createImageBitmap(file);
       const sx = Math.floor(img.width * 0.44);
@@ -626,117 +718,119 @@
       return new Promise(res => c.toBlob(b => res(b || file), "image/png"));
     }
 
-    btnOcrStart.addEventListener("click", async () => {
-      if (running || !queue.length || typeof Tesseract === "undefined") return;
-      running = true; paused = false;
-      const total = queue.length; let done = 0;
+    ocrFiles.addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      ocrQueue.push(...files);
+      ocrLog.innerHTML += `<div>+${files.length} صورة (الطابور: ${ocrQueue.length})</div>`;
+    });
+    btnOcrPause.addEventListener("click", () => { ocrPaused = !ocrPaused; btnOcrPause.textContent = ocrPaused ? "استئناف" : "إيقاف مؤقت"; });
+    btnOcrClear.addEventListener("click", () => { ocrQueue = []; ocrBar.style.width = "0%"; ocrLog.innerHTML = "تم التفريغ."; });
 
+    btnOcrStart.addEventListener("click", async () => {
+      if (ocrRunning || !ocrQueue.length || typeof Tesseract === "undefined") return;
+      ocrRunning = true; ocrPaused = false;
+      const total = ocrQueue.length; let done = 0;
       async function worker() {
-        while (queue.length) {
-          while (paused) await new Promise(r => setTimeout(r, 250));
-          const file = queue.shift(); if (!file) break;
+        while (ocrQueue.length) {
+          while (ocrPaused) await new Promise(r => setTimeout(r, 250));
+          const file = ocrQueue.shift(); if (!file) break;
           try {
-            const res = await Tesseract.recognize(await cropRightImg(file), "eng");
-            const rec = parseAdminWeeklyOnly(res.data.text || "");
+            const res = await Tesseract.recognize(await cropRight(file), "eng");
+            const rec = parseAdminPanel(res.data.text || "");
             if (rec) {
-              const line = `${rec.name} | ${rec.rating.toFixed(2)} | ${rec.weekly} | ${rec.today} | ${rec.flagged} | ${rec.time} | ${rec.total}`;
-              const lines = rawBox.value.split("\n").map(x => x.trim()).filter(Boolean);
+              const line = `${rec.name} | ${rec.rating.toFixed(2)} | ${rec.weeklyTickets} | ${rec.today} | ${rec.flagged} | ${rec.time} | ${rec.total} | ${rec.logins} | ${rec.level}`;
+              const lines = dailyRaw.value.split("\n").map(x => x.trim()).filter(Boolean);
               const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === rec.name.toLowerCase());
               if (idx >= 0) lines[idx] = line; else lines.push(line);
-              rawBox.value = lines.join("\n");
+              dailyRaw.value = lines.join("\n");
               render();
-            } else {
-              failedFiles.push(file);
             }
-            done++;
-            ocrBar.style.width = `${Math.round(done / total * 100)}%`;
-            ocrLog.innerHTML += `<div>${rec ? "✅" : "⚠️"} ${file.name} (${rec ? rec.weekly + " أسبوعي" : "فشل"})</div>`;
-          } catch {
-            failedFiles.push(file);
-            done++;
-            ocrLog.innerHTML += `<div>❌ ${file.name}</div>`;
-          }
+            done++; ocrBar.style.width = `${Math.round(done / total * 100)}%`;
+            ocrLog.innerHTML += `<div>${rec ? "✅" : "⚠️"} ${file.name} (${rec ? rec.weeklyTickets + " [Weekly]" : "فشل"})</div>`;
+          } catch { done++; ocrLog.innerHTML += `<div>❌ ${file.name}</div>`; }
           ocrLog.scrollTop = ocrLog.scrollHeight;
         }
       }
       await Promise.all(Array.from({ length: Math.min(4, total) }, worker));
-      running = false;
+      ocrRunning = false;
     });
 
-    document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
-      serverName.value = btn.dataset.preset;
-      teamName.value = `Helper ${btn.dataset.preset.split(" ")[0]}`;
+    document.querySelectorAll("[data-srv]").forEach(b => b.addEventListener("click", () => {
+      serverFixed.value = b.dataset.srv;
+      teamTitle.value = `Helper ${b.dataset.srv.split(" ")[0]}`;
       render();
     }));
 
-    function refreshSnapLog() {
-      const list = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
-      snapLog.innerHTML = list.length ? list.map(x => `<div>• ${x.server} — ${x.at} (${x.count} عضو)</div>`).join("") : "لا توجد لقطات محفوظة بعد.";
-    }
-
-    btnSaveSnap.addEventListener("click", () => {
-      const list = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
-      list.unshift({ server: serverName.value, at: new Date().toLocaleString("ar"), count: parseRows().length });
-      localStorage.setItem(SNAP_KEY, JSON.stringify(list.slice(0, 20)));
-      refreshSnapLog();
-    });
-
-    btnMobileView.addEventListener("click", () => document.body.classList.toggle("mobile-preview"));
+    btnMobile.addEventListener("click", () => document.body.classList.toggle("mobile-sheet"));
     btnPrint.addEventListener("click", () => window.print());
     btnPng.addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = canvasPreview.toDataURL("image/png");
-      a.download = `${serverName.value || "report"}_${mode}.png`;
+      a.href = canvasOut.toDataURL("image/png");
+      a.download = `${serverFixed.value}_${activePage}.png`;
       a.click();
     });
-    btnCopyDiscord.addEventListener("click", () => navigator.clipboard?.writeText(discordBox.value));
-    btnExportJson.addEventListener("click", () => {
+    btnCopyDiscord.addEventListener("click", () => navigator.clipboard?.writeText(discordRaw.value));
+    btnExport.addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([localStorage.getItem(KEY) || "{}"], { type: "application/json" }));
-      a.download = "staff-studio-v5.json";
+      a.href = URL.createObjectURL(new Blob([localStorage.getItem(STORE_KEY) || "{}"], { type: "application/json" }));
+      a.download = "staff-studio-v6.json";
       a.click();
     });
-    importJson.addEventListener("change", e => {
+    inJson.addEventListener("change", e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
-        const d = JSON.parse(r.result);
-        if (d.raw) rawBox.value = d.raw;
-        if (d.layout) { currentLayout = d.layout; buildLayoutGallery(); }
-        render();
-      };
+      r.onload = () => { loadState(JSON.parse(r.result)); render(); };
       r.readAsText(f);
     });
 
-    [serverName, teamName, reportDate, modName, shadePicker, primaryPicker, accentPicker, targetWeekly, targetHours, rawBox, discordScope]
+    [serverFixed, dateFixed, teamTitle, modAuthor, targetWeekly, targetHours, fontSelect, shadeColor, primaryColor, accentColor, dailyRaw, weeklyRaw]
       .forEach(el => el.addEventListener("input", render));
 
-    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    rawBox.value = saved?.raw || [
-      "SN.Helper Omer | 4.75 | 60 | 14 | 20 | 08:27:26 | 349",
-      "Helper Aboood | 4.92 | 120 | 25 | 8 | 14:10:00 | 490",
-      "Moderator Ayob | 4.95 | 145 | 30 | 4 | 18:00:00 | 820",
-      "Administrator Razan | 4.88 | 55 | 11 | 2 | 05:20:00 | 1240"
-    ].join("\n");
-    if (saved) {
-      serverName.value = saved.server || serverName.value;
-      teamName.value = saved.team || teamName.value;
-      reportDate.value = saved.date || reportDate.value;
-      modName.value = saved.mod || modName.value;
-      mode = saved.mode || mode;
-      currentLayout = saved.layout || currentLayout;
-      shadePicker.value = saved.shade || shadePicker.value;
-      primaryPicker.value = saved.primary || primaryPicker.value;
-      accentPicker.value = saved.accent || accentPicker.value;
-      targetWeekly.value = saved.tW || targetWeekly.value;
-      targetHours.value = saved.tH || targetHours.value;
-      document.querySelectorAll(".mode-pill").forEach(x => x.classList.toggle("active", x.dataset.mode === mode));
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        srv: serverFixed.value, dt: dateFixed.value, team: teamTitle.value, mod: modAuthor.value,
+        activePage, activeTpl, font: fontSelect.value, shade: shadeColor.value, primary: primaryColor.value,
+        accent: accentColor.value, tW: targetWeekly.value, tH: targetHours.value,
+        dailyRaw: dailyRaw.value, weeklyRaw: weeklyRaw.value
+      }));
     }
 
-    buildLayoutGallery();
-    refreshSnapLog();
+    function loadState(s) {
+      if (!s) return;
+      serverFixed.value = s.srv || serverFixed.value;
+      dateFixed.value = s.dt || dateFixed.value;
+      teamTitle.value = s.team || teamTitle.value;
+      modAuthor.value = s.mod || modAuthor.value;
+      activePage = s.activePage || activePage;
+      activeTpl = s.activeTpl || activeTpl;
+      fontSelect.value = s.font || fontSelect.value;
+      shadeColor.value = s.shade || shadeColor.value;
+      primaryColor.value = s.primary || primaryColor.value;
+      accentColor.value = s.accent || accentColor.value;
+      targetWeekly.value = s.tW || targetWeekly.value;
+      targetHours.value = s.tH || targetHours.value;
+      dailyRaw.value = s.dailyRaw || dailyRaw.value;
+      weeklyRaw.value = s.weeklyRaw || weeklyRaw.value;
+      document.querySelectorAll(".page-pill").forEach(x => x.classList.toggle("active", x.dataset.page === activePage));
+    }
+
+    dailyRaw.value = [
+      "Helper Aboood | 5.00 | 5 | 2 | 0 | 2h | 120 | 4 | Helper",
+      "SN.Helper Adam | 4.82 | 212 | 45 | 110 | 17h | 640 | 12 | SN.Helper",
+      "Helper Abuha | 4.75 | 60 | 14 | 20 | 08:27:26 | 349 | 8 | AdminLevel1",
+      "Administrator Razan | 4.89 | 75 | 18 | 7 | 13h | 1200 | 19 | AdminLevel2"
+    ].join("\n");
+
+    weeklyRaw.value = [
+      "Kiko | 4.82 | 5.00 | 1300 | 1 | 58 | 0 | 3 | true | 46 | Admin",
+      "Ayob | 4.86 | 4.91 | 3809 | 159 | 128 | 3 | 21 | true | 38 | Perfect",
+      "Razan | 4.89 | 4.81 | 247 | 86 | 7 | 5 | 13 | true | 75 | Admin",
+      "Omer | 4.81 | 4.75 | 2905 | 223 | 137 | 14 | 15 | false | 15 | Warning"
+    ].join("\n");
+
+    loadState(JSON.parse(localStorage.getItem(STORE_KEY) || "null"));
+    buildTemplates();
     render();
   </script>
 </body>
 </html>
-
