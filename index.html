@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد تقارير الطاقم Pro — Page 1 of 1</title>
+  <title>مولّد تقارير الطاقم Pro v3 — Page 1 of 1</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -21,7 +21,6 @@
       --print-scale: 1;
     }
 
-    /* قوالب جاهزة */
     [data-theme="emerald-gold"] {
       --bg: #0b100f; --panel: #131c1a; --panel-2: #192522;
       --primary: #0f5c4d; --accent: #d4af37; --sheet-bg: #111816;
@@ -58,209 +57,142 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+      padding: 10px 14px;
       background: color-mix(in srgb, var(--panel) 92%, black);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .brand {
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--accent);
-      margin-left: 8px;
-      white-space: nowrap;
-    }
+    .brand { font-weight: 800; font-size: 15px; color: var(--accent); margin-left: 6px; }
     .topbar input, .topbar select, .topbar button, .file-btn {
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 12.5px;
-      cursor: pointer;
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-size: 12px; cursor: pointer;
     }
-    .topbar input[type="color"] { padding: 2px; width: 38px; height: 32px; }
-    .topbar button.primary, .file-btn.primary {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-    }
-    .topbar button.accent {
-      background: var(--accent);
-      color: #111;
-      font-weight: 800;
-    }
+    .topbar input[type="color"] { padding: 2px; width: 34px; height: 30px; }
+    .topbar button.primary, .file-btn.primary { background: var(--primary); color: #fff; font-weight: 700; }
+    .topbar button.accent { background: var(--accent); color: #111; font-weight: 800; }
 
     .controls-drawer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 10px 16px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      align-items: center;
+      display: flex; flex-wrap: wrap; gap: 12px; padding: 9px 14px;
+      background: var(--panel); border-bottom: 1px solid var(--border);
+      font-size: 12px; align-items: center;
     }
-    .slider-group { display: flex; align-items: center; gap: 6px; }
+    .slider-group { display: flex; align-items: center; gap: 5px; }
     .fit-badge {
-      margin-right: auto;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
+      margin-right: auto; padding: 4px 10px; border-radius: 999px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--panel-2);
     }
-    .fit-badge.warn { color: #fbbf24; border-color: #fbbf24; }
     .fit-badge.ok { color: #34d399; border-color: #34d399; }
+    .fit-badge.warn { color: #fbbf24; border-color: #fbbf24; }
 
-    /* وضع الكمبيوتر الافتراضي + زر تبديل للموبايل */
-    .stage-wrap {
-      padding: 18px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .stage-wrap { padding: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .sheet {
-      width: 1140px;
-      margin: 0 auto;
-      background: var(--sheet-bg);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 20px 22px;
+      width: 1140px; margin: 0 auto; background: var(--sheet-bg);
+      border: 2px solid var(--accent); border-radius: 14px; padding: 18px 20px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      transform: scale(var(--print-scale));
-      transform-origin: top center;
+      transform: scale(var(--print-scale)); transform-origin: top center;
     }
-    body.mobile-view .sheet {
-      width: 100%;
-      min-width: 680px;
-      max-width: 100%;
-    }
+    body.mobile-view .sheet { width: 100%; min-width: 720px; max-width: 100%; }
 
     .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 12px; gap: 12px;
     }
-    .sheet-head h1 { margin: 0; font-size: 22px; color: var(--accent); }
-    .sheet-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .sheet-kpis { font-size: 13px; font-weight: 700; text-align: left; }
+    .sheet-head h1 { margin: 0; font-size: 21px; color: var(--accent); }
+    .sheet-meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .sheet-kpis { font-size: 12.5px; font-weight: 700; text-align: left; }
+
+    .podium-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .podium-box {
+      background: color-mix(in srgb, var(--panel-2) 75%, transparent);
+      border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 12px;
+    }
+    .podium-box strong { color: var(--accent); display: block; margin-bottom: 2px; }
 
     table { width: 100%; border-collapse: collapse; font-size: var(--font-size); }
     th, td {
       border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-      padding: var(--row-pad) 8px;
-      text-align: center;
+      padding: var(--row-pad) 7px; text-align: center; vertical-align: middle;
     }
     th { background: var(--primary); color: #fff; font-weight: 700; }
-    tr.senior td:nth-child(2) { color: var(--accent); font-weight: 800; }
-    .badge-new {
-      background: var(--accent);
-      color: #111;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 10.5px;
-      font-weight: 800;
-      margin-right: 5px;
+
+    /* قوالب هيكلة الجداول */
+    .layout-classic-grid th, .layout-classic-grid td { border-width: 1.5px; }
+    .layout-progress-bars .meter-wrap {
+      width: 100%; height: 5px; background: rgba(255,255,255,0.12);
+      border-radius: 999px; overflow: hidden; margin-top: 4px;
     }
+    .layout-progress-bars .meter-fill { height: 100%; background: var(--accent); }
+    .layout-progress-bars .meter-fill.time-bar { background: #34d399; }
+
+    .layout-executive-cards table { border-collapse: separate; border-spacing: 0 6px; }
+    .layout-executive-cards th { border: none; border-radius: 8px; }
+    .layout-executive-cards td {
+      border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel-2) 55%, transparent);
+    }
+    .layout-executive-cards td:first-child { border-right: 1px solid var(--border); border-radius: 0 8px 8px 0; }
+    .layout-executive-cards td:last-child { border-left: 1px solid var(--border); border-radius: 8px 0 0 8px; }
+
+    .layout-compact-audit th, .layout-compact-audit td { padding: 3px 5px; font-size: 11.5px; }
+
+    .rank-pill {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; color: #111; margin-right: 5px;
+    }
+    .badge-new {
+      background: var(--accent); color: #111; padding: 1px 5px;
+      border-radius: 5px; font-size: 10px; font-weight: 800; margin-right: 4px;
+    }
+    .delta-pos { color: #34d399; font-weight: 700; font-size: 11px; }
+    .delta-neg { color: #fb7185; font-weight: 700; font-size: 11px; }
+    .audit-warn { color: #fbbf24; font-weight: 700; }
+    .admin-only { display: none; }
+    body.show-audit .admin-only { display: table-cell; }
+
     .sheet-foot {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; justify-content: space-between; margin-top: 10px;
+      font-size: 12px; color: var(--muted);
     }
 
     .grid-panels {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 14px;
-      padding: 0 18px 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px; padding: 0 16px 18px;
     }
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px;
     }
-    .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--accent); }
+    .card h3 { margin: 0 0 8px; font-size: 13.5px; color: var(--accent); }
     textarea {
-      width: 100%;
-      min-height: 140px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+      width: 100%; min-height: 145px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
     }
-
-    /* دفعة الصور OCR */
-    .ocr-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .ocr-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
     .progress-wrap {
-      width: 100%;
-      height: 10px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
+      width: 100%; height: 10px; background: var(--bg); border-radius: 999px;
+      overflow: hidden; border: 1px solid var(--border); margin-bottom: 8px;
     }
     .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s; }
     .ocr-log {
-      max-height: 130px;
-      overflow-y: auto;
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--bg);
-      border-radius: 8px;
-      padding: 8px;
-      border: 1px solid var(--border);
+      max-height: 125px; overflow-y: auto; font-size: 11.5px; color: var(--muted);
+      background: var(--bg); border-radius: 8px; padding: 8px; border: 1px solid var(--border);
     }
+    #liveCanvas { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
 
-    /* معاينة الصورة المباشرة */
-    .live-img-wrap { display: flex; flex-direction: column; gap: 8px; }
-    #liveCanvas {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    /* نافذة التعليمات */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 90;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
+      align-items: center; justify-content: center; z-index: 90; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      max-width: 680px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: var(--panel);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 20px;
+      max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto;
+      background: var(--panel); border: 2px solid var(--accent); border-radius: 14px; padding: 20px;
     }
-    .modal-box li { margin-bottom: 8px; line-height: 1.6; }
 
     @media print {
       .topbar, .controls-drawer, .grid-panels, .modal-backdrop { display: none !important; }
@@ -272,24 +204,43 @@
 </head>
 <body data-theme="emerald-gold">
   <div class="topbar">
-    <span class="brand">⚡ Staff Report Pro</span>
-    <input id="serverName" value="Barry ME" placeholder="اسم السيرفر" />
-    <input id="teamName" value="Helper Barry" placeholder="اسم الفريق" />
+    <span class="brand">⚡ Staff Report Pro v3</span>
+    <input id="serverName" value="Barry ME" placeholder="السيرفر" />
+    <input id="teamName" value="Helper Barry" placeholder="الفريق" />
     <input id="reportDate" value="الأحد 27 ديسمبر 2026" placeholder="التاريخ" />
-    <input id="modName" value="Moderator Ayob" placeholder="اسم المشرف" />
+    <input id="modName" value="Moderator Ayob" placeholder="المشرف" />
 
-    <select id="themeSelect" onchange="applyTheme(this.value)" title="قالب جاهز">
+    <select id="layoutSelect" onchange="renderAll()" title="قالب هيكلة الجدول">
+      <option value="progress-bars">قالب: خطوط إنجاز (تذاكر + وقت)</option>
+      <option value="executive-cards">قالب: بطاقات تنفيذية</option>
+      <option value="compact-audit">قالب: تدقيق إداري مضغوط</option>
+      <option value="classic-grid">قالب: شبكة كلاسيكية</option>
+    </select>
+
+    <select id="themeSelect" onchange="applyTheme(this.value)" title="قالب الألوان">
       <option value="emerald-gold">فحمي • زمردي • ذهبي</option>
       <option value="royal-sapphire">أزرق ملكي • سماوي</option>
       <option value="crimson-obsidian">قرمزي داكن • وردي</option>
       <option value="amethyst-noir">بنفسجي • نيون</option>
       <option value="ivory-executive">أبيض رسمي • زمردي</option>
     </select>
-    <input type="color" id="accentPicker" value="#d4af37" onchange="setCustomAccent(this.value)" title="تخصيص لون التمييز" />
-    <input type="color" id="primaryPicker" value="#0f5c4d" onchange="setCustomPrimary(this.value)" title="تخصيص اللون الأساسي" />
+    <input type="color" id="accentPicker" value="#d4af37" onchange="setCustomAccent(this.value)" title="لون التمييز" />
+    <input type="color" id="primaryPicker" value="#0f5c4d" onchange="setCustomPrimary(this.value)" title="اللون الأساسي" />
 
-    <button class="primary" onclick="toggleViewMode()" id="viewModeBtn">تبديل: وضع الموبايل</button>
-    <button onclick="renderAll()">تحديث</button>
+    <select id="rankFilter" onchange="renderAll()" title="فلترة الرتبة">
+      <option value="ALL">الرتب: الكل</option>
+      <option value="helper">Helper</option>
+      <option value="sn_helper">SN.Helper</option>
+      <option value="cm">Cm</option>
+      <option value="moderator">Moderator</option>
+      <option value="admin">Administrator</option>
+      <option value="other">Other</option>
+    </select>
+
+    <button class="primary" onclick="toggleViewMode()" id="viewModeBtn">وضع الموبايل</button>
+    <button onclick="toggleAuditCols()">أعمدة التدقيق</button>
+    <button onclick="saveSnapshotNow()">حفظ لقطة</button>
+    <button onclick="undoBulk()">تراجع</button>
     <button onclick="exportJson()">تصدير JSON</button>
     <label class="file-btn">استيراد JSON <input type="file" accept=".json" hidden onchange="importJson(event)" /></label>
     <button class="accent" onclick="window.print()">PDF (1 of 1)</button>
@@ -298,29 +249,33 @@
 
   <div class="controls-drawer">
     <div class="slider-group">
-      <span>حجم الخط:</span>
+      <span>الخط:</span>
       <input type="range" min="10" max="17" step="0.5" value="13" id="fontSlider" oninput="updateLayout()" />
       <span id="fontVal">13px</span>
     </div>
     <div class="slider-group">
-      <span>تباعد الصفوف:</span>
-      <input type="range" min="3" max="14" step="1" value="6" id="padSlider" oninput="updateLayout()" />
+      <span>التباعد:</span>
+      <input type="range" min="3" max="13" step="1" value="6" id="padSlider" oninput="updateLayout()" />
       <span id="padVal">6px</span>
     </div>
     <div class="slider-group">
-      <span>مقياس الطباعة:</span>
+      <span>المقياس:</span>
       <input type="range" min="0.7" max="1.15" step="0.02" value="1" id="scaleSlider" oninput="updateLayout()" />
       <span id="scaleVal">1.00</span>
     </div>
     <div class="slider-group">
-      <span>شرط التقييم (تذاكر):</span>
-      <input type="number" id="minTickets" value="100" min="0" style="width:74px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" onchange="renderAll()" />
+      <span>حد التذاكر:</span>
+      <input type="number" id="minTickets" value="100" min="0" style="width:72px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" onchange="renderAll()" />
+    </div>
+    <div class="slider-group">
+      <span>بحث:</span>
+      <input id="searchInput" placeholder="اسم أو رتبة..." oninput="renderAll()" style="width:130px;padding:3px 7px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" />
     </div>
     <div class="fit-badge ok" id="fitIndicator">ملائم لصفحة A4 Landscape</div>
   </div>
 
   <div class="stage-wrap">
-    <div class="sheet" id="sheet">
+    <div class="sheet layout-progress-bars" id="sheet">
       <div class="sheet-head">
         <div>
           <h1 id="titleOut">إحصائيات Helper Barry</h1>
@@ -328,6 +283,9 @@
         </div>
         <div class="sheet-kpis" id="kpiOut"></div>
       </div>
+
+      <div class="podium-strip" id="podiumStrip"></div>
+
       <table>
         <thead>
           <tr>
@@ -337,12 +295,16 @@
             <th>التذاكر</th>
             <th>Flagged</th>
             <th>الوقت</th>
+            <th class="admin-only">Logins</th>
+            <th class="admin-only">Level</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
       </table>
+
       <div class="sheet-foot">
         <span id="footLeft">Moderator Ayob • BARRY ME</span>
+        <span id="snapInfo">بدون مقارنة لقطة</span>
         <span>Page 1 of 1</span>
       </div>
     </div>
@@ -350,71 +312,89 @@
 
   <div class="grid-panels">
     <div class="card">
-      <h3>إدخال سريع / جماعي (الاسم | التقييم | التذاكر | Flagged | الوقت | جديد)</h3>
-      <textarea id="bulkInput" oninput="renderAll()">SN.Helper Adam | 4.82 | 212 | 110 | 17h | 0
-SN.Helper Allyson | 4.80 | 210 | 75 | 14h | 0
-SN.Helper Benz | 4.71 | 42 | 82 | 8h | 0
-SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0
-Helper Alikarim | 4.93 | 288 | 16 | 8h | 0
-Helper Zeus | 4.78 | 366 | 54 | 44h | 0
-Helper Aboood | 5.00 | 5 | 0 | 45m | 1</textarea>
+      <h3>إدخال سريع / جماعي (الاسم | التقييم | التذاكر | Flagged | الوقت | جديد | Logins | Level)</h3>
+      <textarea id="bulkInput" oninput="renderAll()">Helper Alikarim | 4.93 | 288 | 16 | 8h | 0 | 12 | Helper
+Helper Zeus | 4.78 | 366 | 54 | 44h | 0 | 20 | Helper
+Helper Aboood | 5.00 | 5 | 0 | 45m | 1 | 3 | Helper
+Cm Siravane | 4.88 | 410 | 12 | 26h | 0 | 16 | CmLevel
+Moderator Ayob | 4.95 | 520 | 4 | 38h | 0 | 24 | ModLevel
+Administrator Razan | 4.90 | 610 | 2 | 42h | 0 | 28 | AdminLevel1
+SN.Helper Adam | 4.82 | 212 | 110 | 17h | 0 | 11 | SNHelper
+SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0 | 14 | SNHelper</textarea>
     </div>
 
     <div class="card">
-      <h3>استخراج دفعي من الصور (OCR — يدعم 50+ صورة)</h3>
+      <h3>استخراج دفعي من الصور (OCR 50+ + قصّ ADMIN PANEL)</h3>
       <div class="ocr-bar">
         <label class="file-btn primary">
           اختيار صور (50+)
           <input type="file" id="ocrFiles" accept="image/*" multiple hidden onchange="queueImages(event)" />
         </label>
-        <button onclick="startOcrBatch()" id="ocrStartBtn">بدء الاستخراج</button>
+        <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="cropAdminRight" checked /> قصّ النصف الأيمن للوحة
+        </label>
+        <button onclick="startOcrBatch()">بدء</button>
         <button onclick="togglePauseOcr()" id="ocrPauseBtn">إيقاف مؤقت</button>
         <button onclick="clearOcrQueue()">تفريغ</button>
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="ocrProgress"></div></div>
-      <div class="ocr-log" id="ocrLog">جاهز لاستقبال الصور... (يتم التحليل محلياً داخل المتصفح).</div>
+      <div class="ocr-log" id="ocrLog">جاهز لتحليل صور ADMIN PANEL ودمجها حسب Player nickname...</div>
     </div>
 
     <div class="card">
-      <h3>كليشة الديسكورد (Top 3)</h3>
+      <h3>كليشات الديسكورد (موحدة + حسب الرتبة)</h3>
+      <select id="discordRankScope" onchange="renderAll()" style="margin-bottom:6px;padding:5px 8px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
+        <option value="ALL">كليشة موحدة (Top 3)</option>
+        <option value="helper">كليشة Helper</option>
+        <option value="sn_helper">كليشة SN.Helper</option>
+        <option value="cm">كليشة Cm</option>
+        <option value="moderator">كليشة Moderator</option>
+        <option value="admin">كليشة Administrator</option>
+      </select>
       <textarea id="discordOut" readonly></textarea>
-      <div style="margin-top:8px;display:flex;gap:8px;">
-        <button class="primary" onclick="copyDiscord()">نسخ الكليشة</button>
-      </div>
+      <button class="primary" style="margin-top:8px;" onclick="copyDiscord()">نسخ الكليشة</button>
     </div>
 
-    <div class="card live-img-wrap">
-      <h3>عرض الجدول كصورة مباشرة (يتحدث تلقائياً)</h3>
-      <canvas id="liveCanvas" width="1140" height="520"></canvas>
-      <div style="display:flex;gap:8px;">
-        <button class="accent" onclick="downloadLivePng()">تحميل الصورة PNG</button>
-      </div>
+    <div class="card">
+      <h3>عرض الجدول كصورة مباشرة (يتحدث فوراً)</h3>
+      <canvas id="liveCanvas" width="1140" height="540"></canvas>
+      <button class="accent" style="margin-top:8px;" onclick="downloadLivePng()">تحميل PNG</button>
     </div>
   </div>
 
   <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this)openHelp(false)">
     <div class="modal-box">
-      <h3 style="margin-top:0;color:var(--accent);">تعليمات الاستخدام السريع</h3>
+      <h3 style="margin-top:0;color:var(--accent);">تعليمات النسخة v3</h3>
       <ul>
-        <li><strong>الفرز والرتب:</strong> يُرتّب الجدول أبجدياً (A–Z) مع إبقاء <code>SN.Helper</code> في النهاية كفئة عليا ومنع تكرار <code>Helper SN.Helper</code>.</li>
-        <li><strong>تنبيه الوقت:</strong> أي وقت أقل من ساعة يظهر مسبوقاً بـ <code>⚠️</code>، والعضو الجديد يحصل على شارة <code>جديد</code>.</li>
-        <li><strong>دفعات الصور (50+):</strong> ارفع عشرات اللقطات دفعة واحدة، وسيعالجها المتصفح بـ 4 مسارات متوازية مع إمكانية الإيقاف المؤقت والدمج التلقائي.</li>
-        <li><strong>الاستقلالية:</strong> كل البيانات محفوظة في <code>localStorage</code> لكل متصفح، ويمكن نقلها عبر <strong>تصدير/استيراد JSON</strong>.</li>
-        <li><strong>الصورة والـ PDF:</strong> تتحدث صورة الـ Canvas تلقائياً مع كل تعديل، وللطباعة اختر <strong>A4 Landscape</strong>.</li>
+        <li><strong>قوالب هيكلة الجداول:</strong> اختر بين <em>خطوط إنجاز (تذاكر + وقت)</em>، <em>بطاقات تنفيذية</em>، <em>تدقيق إداري مضغوط</em>، أو <em>شبكة كلاسيكية</em> — وتنعكس مباشرة في الـ <code>Canvas</code> والـ <code>PDF</code>.</li>
+        <li><strong>نظام الرتب:</strong> يدعم <code>Helper</code>، <code>SN.Helper</code>، <code>Cm</code>، <code>Moderator</code>، <code>Administrator</code>، و<code>Other</code> مع فلترة وكليشات مستقلة.</li>
+        <li><strong>قراءة ADMIN PANEL:</strong> يقصّ الجزء الأيمن تلقائياً عند التفعيل ويستخرج <code>Player nickname</code>، <code>Flagged</code>، <code>Weekly average rating</code>، <code>Closed reports</code>، <code>Last week time</code>، <code>Logins</code>، و<code>Level rights</code>.</li>
+        <li><strong>مقارنة اللقطات:</strong> اضغط <strong>حفظ لقطة</strong> أسبوعياً لإظهار فروق التذاكر والتقييم (<code>+</code>/<code>-</code>).</li>
       </ul>
       <button class="primary" onclick="openHelp(false)">إغلاق</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "staff_report_pro_v2";
-    let ocrQueue = [];
-    let ocrPaused = false;
-    let ocrRunning = false;
+    const STORAGE_KEY = "staff_report_pro_v3";
+    const SNAP_KEY = "staff_report_snaps_v3";
+    const undoStack = [];
+    let ocrQueue = [], ocrPaused = false, ocrRunning = false;
 
-    function openHelp(show) {
-      document.getElementById("helpModal").classList.toggle("open", show);
+    const RANKS = [
+      { key: "helper", label: "Helper", tier: 1, color: "#38bdf8" },
+      { key: "sn_helper", label: "SN.Helper", tier: 2, color: "#d4af37" },
+      { key: "cm", label: "Cm", tier: 3, color: "#a78bfa" },
+      { key: "moderator", label: "Moderator", tier: 4, color: "#34d399" },
+      { key: "admin", label: "Administrator", tier: 5, color: "#fb7185" }
+    ];
+
+    function openHelp(show) { helpModal.classList.toggle("open", show); }
+    function toggleViewMode() {
+      document.body.classList.toggle("mobile-view");
+      viewModeBtn.textContent = document.body.classList.contains("mobile-view") ? "وضع الكمبيوتر" : "وضع الموبايل";
     }
+    function toggleAuditCols() { document.body.classList.toggle("show-audit"); renderAll(); }
 
     function applyTheme(theme) {
       document.body.setAttribute("data-theme", theme);
@@ -425,331 +405,342 @@ Helper Aboood | 5.00 | 5 | 0 | 45m | 1</textarea>
         "amethyst-noir": ["#c084fc", "#5b21b6"],
         "ivory-executive": ["#b45309", "#0f5c4d"]
       };
-      if (map[theme]) {
-        accentPicker.value = map[theme][0];
-        primaryPicker.value = map[theme][1];
-      }
+      if (map[theme]) { accentPicker.value = map[theme][0]; primaryPicker.value = map[theme][1]; }
       renderAll();
     }
-
-    function setCustomAccent(val) {
-      document.documentElement.style.setProperty("--accent", val);
-      renderAll();
-    }
-
-    function setCustomPrimary(val) {
-      document.documentElement.style.setProperty("--primary", val);
-      renderAll();
-    }
-
-    function toggleViewMode() {
-      document.body.classList.toggle("mobile-view");
-      viewModeBtn.textContent = document.body.classList.contains("mobile-view")
-        ? "تبديل: وضع الكمبيوتر"
-        : "تبديل: وضع الموبايل";
-    }
+    function setCustomAccent(val) { document.documentElement.style.setProperty("--accent", val); renderAll(); }
+    function setCustomPrimary(val) { document.documentElement.style.setProperty("--primary", val); renderAll(); }
 
     function updateLayout() {
-      const f = fontSlider.value;
-      const p = padSlider.value;
-      const s = scaleSlider.value;
-      document.documentElement.style.setProperty("--font-size", f + "px");
-      document.documentElement.style.setProperty("--row-pad", p + "px");
-      document.documentElement.style.setProperty("--print-scale", s);
-      fontVal.textContent = f + "px";
-      padVal.textContent = p + "px";
-      scaleVal.textContent = Number(s).toFixed(2);
-      checkFitIndicator();
-      drawLiveCanvas(parseRows(bulkInput.value));
-    }
-
-    function checkFitIndicator() {
-      const h = sheet.scrollHeight;
-      const ok = h <= 760;
-      fitIndicator.textContent = ok
-        ? `ملائم لصفحة A4 Landscape (${h}px)`
-        : `تحذير: الارتفاع ${h}px — خفّض الخط أو التباعد`;
-      fitIndicator.className = "fit-badge " + (ok ? "ok" : "warn");
-    }
-
-    function parseDurationToMinutes(raw) {
-      const s = String(raw || "").trim().toLowerCase();
-      if (!s) return 0;
-      let mins = 0;
-      const d = s.match(/(\d+)\s*d/);
-      const h = s.match(/(\d+(?:\.\d+)?)\s*h/);
-      const m = s.match(/(\d+)\s*m/);
-      if (d) mins += parseInt(d[1], 10) * 1440;
-      if (h) mins += parseFloat(h[1]) * 60;
-      if (m) mins += parseInt(m[1], 10);
-      if (!d && !h && !m && /^\d+$/.test(s)) mins = parseInt(s, 10);
-      return Math.round(mins);
-    }
-
-    function formatTimeLabel(raw) {
-      const clean = String(raw || "").trim();
-      const mins = parseDurationToMinutes(clean);
-      if (mins > 0 && mins < 60) return `⚠️ ${mins}m`;
-      return clean || "0h";
+      document.documentElement.style.setProperty("--font-size", fontSlider.value + "px");
+      document.documentElement.style.setProperty("--row-pad", padSlider.value + "px");
+      document.documentElement.style.setProperty("--print-scale", scaleSlider.value);
+      fontVal.textContent = fontSlider.value + "px";
+      padVal.textContent = padSlider.value + "px";
+      scaleVal.textContent = Number(scaleSlider.value).toFixed(2);
+      renderAll();
     }
 
     function normalizeName(raw) {
-      return String(raw || "")
-        .replace(/جديد/g, "")
-        .replace(/\bHelper\s+SN\.Helper/i, "SN.Helper")
-        .replace(/\s+/g, " ")
-        .trim();
+      return String(raw || "").replace(/جديد/g, "").replace(/\bHelper\s+SN\.Helper/i, "SN.Helper").replace(/\s+/g, " ").trim();
+    }
+
+    function detectRank(name, level = "") {
+      const n = name.toLowerCase(), l = level.toLowerCase();
+      if (n.startsWith("sn.helper") || l.includes("snhelper")) return RANKS[1];
+      if (n.startsWith("helper") || l.includes("helper")) return RANKS[0];
+      if (n.startsWith("cm ") || n === "cm" || l.includes("cm")) return RANKS[2];
+      if (n.startsWith("moderator") || l.includes("mod")) return RANKS[3];
+      if (n.startsWith("administrator") || l.includes("admin")) return RANKS[4];
+      return { key: "other", label: "Other", tier: 99, color: "#94a3b8" };
+    }
+
+    function parseTimeMinutes(raw) {
+      const s = String(raw || "").trim();
+      const dhm = s.match(/^(\d+)\.(\d{1,2}):(\d{2}):(\d{2})$/);
+      if (dhm) return (+dhm[1]) * 1440 + (+dhm[2]) * 60 + (+dhm[3]);
+      const hms = s.match(/^(\d{1,3}):(\d{2}):(\d{2})$/);
+      if (hms) return (+hms[1]) * 60 + (+hms[2]);
+      let mins = 0;
+      const d = s.match(/(\d+)\s*d/i), h = s.match(/(\d+(?:\.\d+)?)\s*h/i), m = s.match(/(\d+)\s*m/i);
+      if (d) mins += (+d[1]) * 1440;
+      if (h) mins += parseFloat(h[1]) * 60;
+      if (m) mins += (+m[1]);
+      return Math.round(mins);
+    }
+
+    function formatTimeCell(raw) {
+      const clean = String(raw || "").trim() || "0h";
+      const mins = parseTimeMinutes(clean);
+      return { label: mins > 0 && mins < 60 ? `⚠️ ${mins}m` : clean, mins };
     }
 
     function parseRows(raw) {
+      const snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
+      const prevMap = new Map((snaps[0]?.rows || []).map(r => [r.name.toLowerCase(), r]));
       return raw.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const parts = line.includes("|") ? line.split("|") : line.split(/\t+/);
-        const [name="", rating="0", tickets="0", flagged="0", time="0h", isNew="0"] = parts.map(x => x.trim());
-        const cleanName = normalizeName(name);
-        const isSenior = /^SN\.Helper/i.test(cleanName);
+        const parts = (line.includes("|") ? line.split("|") : line.split(/\t+/)).map(x => x.trim());
+        const [rawName="", rating="0", tickets="0", flagged="0", time="0h", isNew="0", logins="0", level=""] = parts;
+        const name = normalizeName(rawName);
+        const rank = detectRank(name, level);
+        const t = formatTimeCell(time);
+        const tNum = parseInt(tickets, 10) || 0;
+        const rNum = parseFloat(rating) || 0;
+        const prev = prevMap.get(name.toLowerCase());
         return {
-          name: cleanName,
-          isSenior,
-          rating: parseFloat(rating) || 0,
-          tickets: parseInt(tickets, 10) || 0,
+          name, rank, rating: rNum, tickets: tNum,
           flagged: parseInt(flagged, 10) || 0,
-          time: formatTimeLabel(time),
-          isNew: isNew === "1" || /جديد/.test(line)
+          timeLabel: t.label, timeMins: t.mins,
+          isNew: isNew === "1" || /جديد/.test(line),
+          logins: parseInt(logins, 10) || 0,
+          level: level || rank.label,
+          ticketDelta: prev ? tNum - prev.tickets : null
         };
-      }).sort((a, b) => {
-        if (a.isSenior !== b.isSenior) return a.isSenior ? 1 : -1;
-        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
-      });
+      }).sort((a, b) => a.rank.tier - b.rank.tier || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
     }
 
-    function extractRowsFromOcrText(text) {
-      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      for (const line of lines) {
-        const ratingMatch = line.match(/([0-5]\.\d{1,2})/);
-        const timeMatch = line.match(/(\d+\s*d\s*)?(\d+(?:\.\d+)?\s*h)?\s*(\d+\s*m)?/i);
-        const nums = line.match(/\b\d+\b/g) || [];
-        const namePart = line.split(/[0-5]\.\d{1,2}/)[0].trim();
-        if (namePart && ratingMatch && nums.length >= 2) {
-          const cleanName = normalizeName(namePart);
-          const tickets = parseInt(nums[nums.length - 2] || "0", 10);
-          const flagged = parseInt(nums[nums.length - 1] || "0", 10);
-          const timeStr = (timeMatch && timeMatch[0].trim()) || "0h";
-          parsed.push(`${cleanName} | ${parseFloat(ratingMatch[1]).toFixed(2)} | ${tickets} | ${flagged} | ${timeStr} | 0`);
-        }
-      }
-      return parsed;
+    async function cropRightPanelIfNeeded(file) {
+      if (!cropAdminRight.checked) return file;
+      const img = await createImageBitmap(file);
+      const sx = Math.floor(img.width * 0.46);
+      const sw = Math.max(1, img.width - sx);
+      const c = document.createElement("canvas");
+      c.width = sw; c.height = img.height;
+      c.getContext("2d").drawImage(img, sx, 0, sw, img.height, 0, 0, sw, img.height);
+      return await new Promise(res => c.toBlob(b => res(b || file), "image/png"));
+    }
+
+    function parseAdminPanelText(text) {
+      const pick = re => (text.match(re)?.[1] || "").trim();
+      const nick = pick(/Player nickname:\s*(.+)/i);
+      if (!nick) return null;
+      const weekly = text.match(/Weekly average rating:\s*([0-5]\.\d+)/i);
+      const monthly = text.match(/Monthly average rating:\s*([0-5]\.\d+)/i);
+      return {
+        name: normalizeName(nick),
+        rating: weekly ? parseFloat(weekly[1]) : (monthly ? parseFloat(monthly[1]) : 0),
+        tickets: parseInt(pick(/Closed reports:\s*(\d+)/i) || "0", 10),
+        flagged: parseInt(pick(/Flagged:\s*(\d+)/i) || "0", 10),
+        time: pick(/Last week time:\s*([\d:.]+)/i) || "0h",
+        logins: parseInt(pick(/Last week log in count:\s*(\d+)/i) || "0", 10),
+        level: pick(/Level rights:\s*([A-Za-z0-9_]+)/i) || ""
+      };
     }
 
     function queueImages(e) {
       const files = Array.from(e.target.files || []);
       ocrQueue.push(...files);
-      ocrLog.innerHTML += `<div>تمت إضافة ${files.length} صورة (الإجمالي في الطابور: ${ocrQueue.length}).</div>`;
-      ocrLog.scrollTop = ocrLog.scrollHeight;
+      ocrLog.innerHTML += `<div>+${files.length} صورة (الطابور: ${ocrQueue.length})</div>`;
     }
-
-    function togglePauseOcr() {
-      ocrPaused = !ocrPaused;
-      ocrPauseBtn.textContent = ocrPaused ? "استئناف" : "إيقاف مؤقت";
-    }
-
-    function clearOcrQueue() {
-      ocrQueue = [];
-      ocrProgress.style.width = "0%";
-      ocrLog.innerHTML = "تم تفريغ الطابور.";
-    }
+    function togglePauseOcr() { ocrPaused = !ocrPaused; ocrPauseBtn.textContent = ocrPaused ? "استئناف" : "إيقاف مؤقت"; }
+    function clearOcrQueue() { ocrQueue = []; ocrProgress.style.width = "0%"; ocrLog.innerHTML = "تم التفريغ."; }
 
     async function startOcrBatch() {
-      if (ocrRunning || !ocrQueue.length) return;
-      if (typeof Tesseract === "undefined") {
-        ocrLog.innerHTML += `<div>تعذر تحميل Tesseract.js (تحقق من الاتصال).</div>`;
-        return;
-      }
-      ocrRunning = true;
-      ocrPaused = false;
-      const total = ocrQueue.length;
-      let done = 0;
-      const concurrency = 4;
+      if (ocrRunning || !ocrQueue.length || typeof Tesseract === "undefined") return;
+      undoStack.push(bulkInput.value);
+      ocrRunning = true; ocrPaused = false;
+      const total = ocrQueue.length; let done = 0;
 
       async function worker() {
         while (ocrQueue.length) {
-          while (ocrPaused) await new Promise(r => setTimeout(r, 300));
+          while (ocrPaused) await new Promise(r => setTimeout(r, 250));
           const file = ocrQueue.shift();
           if (!file) break;
           try {
-            const res = await Tesseract.recognize(file, "eng");
-            const lines = extractRowsFromOcrText(res.data.text || "");
-            if (lines.length) {
-              bulkInput.value = (bulkInput.value.trim() + "\n" + lines.join("\n")).trim();
+            const payload = await cropRightPanelIfNeeded(file);
+            const res = await Tesseract.recognize(payload, "eng");
+            const rec = parseAdminPanelText(res.data.text || "");
+            if (rec) {
+              const line = `${rec.name} | ${rec.rating.toFixed(2)} | ${rec.tickets} | ${rec.flagged} | ${rec.time} | 0 | ${rec.logins} | ${rec.level}`;
+              const lines = bulkInput.value.split("\n").map(x => x.trim()).filter(Boolean);
+              const idx = lines.findIndex(x => normalizeName(x.split("|")[0]).toLowerCase() === rec.name.toLowerCase());
+              if (idx >= 0) lines[idx] = line; else lines.push(line);
+              bulkInput.value = lines.join("\n");
               renderAll();
             }
             done++;
             ocrProgress.style.width = Math.round((done / total) * 100) + "%";
-            ocrLog.innerHTML += `<div>✅ ${file.name}: استُخرج ${lines.length} سطر (${done}/${total})</div>`;
-          } catch (err) {
+            ocrLog.innerHTML += `<div>${rec ? "✅" : "⚠️"} ${file.name} (${done}/${total})</div>`;
+          } catch {
             done++;
-            ocrLog.innerHTML += `<div>⚠️ فشل ${file.name}</div>`;
+            ocrLog.innerHTML += `<div>❌ ${file.name} (${done}/${total})</div>`;
           }
           ocrLog.scrollTop = ocrLog.scrollHeight;
         }
       }
-
-      await Promise.all(Array.from({ length: Math.min(concurrency, total) }, worker));
+      await Promise.all(Array.from({ length: Math.min(4, total) }, worker));
       ocrRunning = false;
     }
 
+    function saveSnapshotNow() {
+      const snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
+      snaps.unshift({ savedAt: new Date().toLocaleString("ar"), rows: parseRows(bulkInput.value) });
+      localStorage.setItem(SNAP_KEY, JSON.stringify(snaps.slice(0, 10)));
+      renderAll();
+    }
+
+    function undoBulk() {
+      if (!undoStack.length) return;
+      bulkInput.value = undoStack.pop();
+      renderAll();
+    }
+
     function renderAll() {
+      const layout = layoutSelect.value;
+      sheet.className = `sheet layout-${layout}`;
+
       const server = serverName.value.trim() || "Server";
       const team = teamName.value.trim() || "Team";
       const date = reportDate.value.trim();
       const mod = modName.value.trim();
       const minTickets = parseInt(minTicketsInput().value, 10) || 100;
-      const rows = parseRows(bulkInput.value);
+      const rankFilterVal = rankFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      const allRows = parseRows(bulkInput.value);
+      const rows = allRows.filter(r =>
+        (rankFilterVal === "ALL" || r.rank.key === rankFilterVal) &&
+        (!q || r.name.toLowerCase().includes(q) || r.rank.label.toLowerCase().includes(q))
+      );
+
+      const maxTickets = Math.max(1, ...rows.map(r => r.tickets));
+      const maxMins = Math.max(1, ...rows.map(r => r.timeMins));
 
       titleOut.textContent = `إحصائيات ${team}`;
       metaOut.textContent = `${server} • ${date}`;
       footLeft.textContent = `${mod} • ${server.toUpperCase()}`;
 
+      const snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
+      snapInfo.textContent = snaps[0] ? `مقارنة بلقطة: ${snaps[0].savedAt}` : "بدون مقارنة لقطة";
+
       const totalTickets = rows.reduce((s, r) => s + r.tickets, 0);
-      const totalFlagged = rows.reduce((s, r) => s + r.flagged, 0);
       const avgRating = rows.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(2) : "0.00";
-      kpiOut.textContent = `الأعضاء: ${rows.length} | التذاكر: ${totalTickets} | Flagged: ${totalFlagged} | المتوسط: ${avgRating}`;
+      kpiOut.textContent = `الأعضاء: ${rows.length} | التذاكر: ${totalTickets} | المتوسط: ${avgRating}`;
 
-      tbody.innerHTML = rows.map((r, i) => `
-        <tr class="${r.isSenior ? "senior" : ""}">
-          <td>${i + 1}</td>
-          <td>${r.name}${r.isNew ? '<span class="badge-new">جديد</span>' : ""}</td>
-          <td>${r.rating.toFixed(2)}</td>
-          <td>${r.tickets}</td>
-          <td>${r.flagged}</td>
-          <td>${r.time}</td>
-        </tr>
-      `).join("");
+      const topRated = [...rows].filter(r => r.tickets >= minTickets).sort((a, b) => b.rating - a.rating)[0];
+      const topTickets = [...rows].sort((a, b) => b.tickets - a.tickets)[0];
+      const topTime = [...rows].sort((a, b) => b.timeMins - a.timeMins)[0];
+      podiumStrip.innerHTML = `
+        <div class="podium-box"><strong>أعلى تقييم (≥${minTickets})</strong>${topRated ? `${topRated.name} (${topRated.rating.toFixed(2)})` : "—"}</div>
+        <div class="podium-box"><strong>أعلى تذاكر</strong>${topTickets ? `${topTickets.name} (${topTickets.tickets})` : "—"}</div>
+        <div class="podium-box"><strong>أعلى وقت</strong>${topTime ? `${topTime.name} (${topTime.timeLabel})` : "—"}</div>
+      `;
 
-      const topRating = rows.filter(r => r.tickets >= minTickets).sort((a, b) => b.rating - a.rating).slice(0, 3);
-      const topTickets = [...rows].sort((a, b) => b.tickets - a.tickets).slice(0, 3);
+      tbody.innerHTML = rows.map((r, i) => {
+        const tPct = Math.round((r.tickets / maxTickets) * 100);
+        const mPct = Math.round((r.timeMins / maxMins) * 100);
+        const deltaHtml = r.ticketDelta === null ? "" :
+          `<span class="${r.ticketDelta >= 0 ? "delta-pos" : "delta-neg"}"> (${r.ticketDelta >= 0 ? "+" : ""}${r.ticketDelta})</span>`;
+        const flagWarn = r.flagged > r.tickets && r.tickets > 0 ? "audit-warn" : "";
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>
+              <span class="rank-pill" style="background:${r.rank.color}">${r.rank.label}</span>
+              ${r.name}
+              ${r.isNew ? '<span class="badge-new">جديد</span>' : ""}
+            </td>
+            <td>${r.rating.toFixed(2)}</td>
+            <td>
+              ${r.tickets}${deltaHtml}
+              <div class="meter-wrap"><div class="meter-fill" style="width:${tPct}%"></div></div>
+            </td>
+            <td class="${flagWarn}">${r.flagged}</td>
+            <td>
+              ${r.timeLabel}
+              <div class="meter-wrap"><div class="meter-fill time-bar" style="width:${mPct}%"></div></div>
+            </td>
+            <td class="admin-only">${r.logins}</td>
+            <td class="admin-only">${r.level}</td>
+          </tr>
+        `;
+      }).join("");
 
-      discordOut.value =
-`# إحصائيات ${team} (${date})
-## 🏆 Top 3 — التقييم (≥ ${minTickets} تذكرة)
-${topRating.map((r, i) => `${i + 1}. ${r.name} — ${r.rating.toFixed(2)}`).join("\n") || "لا يوجد"}
-## 🎫 Top 3 — التذاكر
-${topTickets.map((r, i) => `${i + 1}. ${r.name} — ${r.tickets}`).join("\n")}`;
+      const scope = discordRankScope.value;
+      if (scope === "ALL") {
+        const topR = [...rows].filter(r => r.tickets >= minTickets).sort((a, b) => b.rating - a.rating).slice(0, 3);
+        const topT = [...rows].sort((a, b) => b.tickets - a.tickets).slice(0, 3);
+        discordOut.value = `# ${team} (${date})\n🏆 Top Rating: ${topR.map((r, i) => `${i+1}.${r.name} (${r.rating.toFixed(2)})`).join(" | ") || "—"}\n🎫 Top Tickets: ${topT.map((r, i) => `${i+1}.${r.name} (${r.tickets})`).join(" | ")}`;
+      } else {
+        const scoped = rows.filter(r => r.rank.key === scope);
+        discordOut.value = `# ${team} — ${scope.toUpperCase()} (${scoped.length})\n` +
+          scoped.map((r, i) => `${i+1}. ${r.name} | ${r.rating.toFixed(2)} | ${r.tickets} | ${r.timeLabel}`).join("\n");
+      }
 
+      drawLiveCanvas(rows, { server, team, date, layout, maxTickets, maxMins });
       checkFitIndicator();
-      drawLiveCanvas(rows, { server, team, date, mod, totalTickets, totalFlagged, avgRating });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        server, team, date, mod,
-        theme: themeSelect.value,
-        accent: accentPicker.value,
-        primary: primaryPicker.value,
-        font: fontSlider.value,
-        pad: padSlider.value,
-        scale: scaleSlider.value,
-        minTickets,
-        bulk: bulkInput.value
+        server, team, date, mod, layout,
+        theme: themeSelect.value, accent: accentPicker.value, primary: primaryPicker.value,
+        font: fontSlider.value, pad: padSlider.value, scale: scaleSlider.value,
+        minTickets, bulk: bulkInput.value
       }));
     }
 
     function minTicketsInput() { return document.getElementById("minTickets"); }
+    function checkFitIndicator() {
+      const h = sheet.scrollHeight;
+      fitIndicator.textContent = h <= 780 ? `ملائم لصفحة A4 Landscape (${h}px)` : `تحذير: الارتفاع ${h}px`;
+      fitIndicator.className = "fit-badge " + (h <= 780 ? "ok" : "warn");
+    }
 
-    function drawLiveCanvas(rows, meta = {}) {
-      const canvas = liveCanvas;
-      const ctx = canvas.getContext("2d");
-      const rowH = 30;
-      const h = Math.max(240, 130 + rows.length * rowH + 40);
-      canvas.width = 1140;
-      canvas.height = h;
+    function drawLiveCanvas(rows, meta) {
+      const ctx = liveCanvas.getContext("2d");
+      const rowH = meta.layout === "compact-audit" ? 26 : 36;
+      liveCanvas.width = 1140;
+      liveCanvas.height = Math.max(240, 125 + rows.length * rowH + 35);
 
-      const styles = getComputedStyle(document.documentElement);
-      const sheetBg = styles.getPropertyValue("--sheet-bg").trim() || "#111816";
-      const primary = styles.getPropertyValue("--primary").trim() || "#0f5c4d";
-      const accent = styles.getPropertyValue("--accent").trim() || "#d4af37";
-      const text = styles.getPropertyValue("--text").trim() || "#f3f6f5";
+      const st = getComputedStyle(document.documentElement);
+      const sheetBg = st.getPropertyValue("--sheet-bg").trim() || "#111816";
+      const primary = st.getPropertyValue("--primary").trim() || "#0f5c4d";
+      const accent = st.getPropertyValue("--accent").trim() || "#d4af37";
+      const text = st.getPropertyValue("--text").trim() || "#f3f6f5";
 
-      ctx.fillStyle = sheetBg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+      ctx.fillStyle = sheetBg; ctx.fillRect(0, 0, liveCanvas.width, liveCanvas.height);
+      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.strokeRect(8, 8, liveCanvas.width - 16, liveCanvas.height - 16);
 
-      ctx.fillStyle = accent;
-      ctx.font = "bold 24px sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(`إحصائيات ${meta.team || teamName.value}`, canvas.width - 30, 48);
+      ctx.fillStyle = accent; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`إحصائيات ${meta.team}`, liveCanvas.width - 28, 44);
+      ctx.fillStyle = text; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(`${meta.server} • ${meta.date} • ${meta.layout}`, 28, 42);
 
-      ctx.fillStyle = text;
-      ctx.font = "15px sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(`${meta.server || serverName.value} • ${meta.date || reportDate.value}`, 30, 46);
-
-      const cols = [1100, 960, 560, 440, 320, 200];
+      const cols = [1085, 960, 620, 480, 350, 210];
       const headers = ["#", "الاسم / الرتبة", "التقييم", "التذاكر", "Flagged", "الوقت"];
-      ctx.fillStyle = primary;
-      ctx.fillRect(28, 72, canvas.width - 56, 34);
-
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 14px sans-serif";
-      headers.forEach((hd, idx) => {
-        ctx.textAlign = "center";
-        ctx.fillText(hd, cols[idx] - 25, 94);
-      });
+      ctx.fillStyle = primary; ctx.fillRect(26, 68, liveCanvas.width - 52, 32);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+      headers.forEach((h, i) => ctx.fillText(h, cols[i] - 35, 89));
 
       rows.forEach((r, i) => {
-        const y = 106 + i * rowH;
-        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.01)";
-        ctx.fillRect(28, y, canvas.width - 56, rowH);
-        ctx.strokeStyle = "rgba(255,255,255,0.1)";
-        ctx.strokeRect(28, y, canvas.width - 56, rowH);
+        const y = 100 + i * rowH;
+        ctx.fillStyle = i % 2 ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.05)";
+        ctx.fillRect(26, y, liveCanvas.width - 52, rowH - 2);
 
-        ctx.fillStyle = r.isSenior ? accent : text;
-        ctx.font = r.isSenior ? "bold 14px sans-serif" : "14px sans-serif";
+        ctx.fillStyle = r.rank.color; ctx.font = "bold 13px sans-serif";
+        ctx.fillText(String(i + 1), cols[0] - 35, y + 18);
+
+        ctx.fillStyle = text; ctx.textAlign = "right";
+        ctx.fillText(`[${r.rank.label}] ${r.name}${r.isNew ? " [جديد]" : ""}`, cols[1] + 150, y + 18);
+
         ctx.textAlign = "center";
-        const vals = [i + 1, r.name + (r.isNew ? " [جديد]" : ""), r.rating.toFixed(2), r.tickets, r.flagged, r.time];
-        vals.forEach((v, idx) => ctx.fillText(String(v), cols[idx] - 25, y + 20));
+        ctx.fillText(r.rating.toFixed(2), cols[2] - 35, y + 18);
+        ctx.fillText(String(r.tickets), cols[3] - 35, y + 18);
+        ctx.fillText(String(r.flagged), cols[4] - 35, y + 18);
+        ctx.fillText(r.timeLabel, cols[5] - 35, y + 18);
+
+        if (meta.layout === "progress-bars") {
+          const tW = Math.round((r.tickets / (meta.maxTickets || 1)) * 96);
+          const mW = Math.round((r.timeMins / (meta.maxMins || 1)) * 96);
+          ctx.fillStyle = accent; ctx.fillRect(cols[3] - 83, y + 24, tW, 4);
+          ctx.fillStyle = "#34d399"; ctx.fillRect(cols[5] - 83, y + 24, mW, 4);
+        }
       });
     }
 
     function downloadLivePng() {
       const a = document.createElement("a");
       a.href = liveCanvas.toDataURL("image/png");
-      a.download = `${(teamName.value || "report").replace(/\s+/g, "_")}_page_1_of_1.png`;
+      a.download = `${(teamName.value || "report").replace(/\s+/g, "_")}_${layoutSelect.value}.png`;
       a.click();
     }
-
-    function copyDiscord() {
-      navigator.clipboard?.writeText(discordOut.value);
-    }
-
+    function copyDiscord() { navigator.clipboard?.writeText(discordOut.value); }
     function exportJson() {
       const blob = new Blob([localStorage.getItem(STORAGE_KEY) || "{}"], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "staff-report-pro.json";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "staff-report-pro-v3.json"; a.click();
     }
-
     function importJson(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const d = JSON.parse(reader.result);
-          applySavedData(d);
-          renderAll();
-        } catch { alert("ملف JSON غير صالح"); }
-      };
-      reader.readAsText(file);
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { applySavedData(JSON.parse(r.result)); renderAll(); } catch { alert("JSON غير صالح"); } };
+      r.readAsText(f);
     }
-
     function applySavedData(d) {
       if (!d) return;
       if (d.server) serverName.value = d.server;
       if (d.team) teamName.value = d.team;
       if (d.date) reportDate.value = d.date;
       if (d.mod) modName.value = d.mod;
+      if (d.layout) layoutSelect.value = d.layout;
       if (d.theme) { themeSelect.value = d.theme; document.body.setAttribute("data-theme", d.theme); }
       if (d.accent) { accentPicker.value = d.accent; document.documentElement.style.setProperty("--accent", d.accent); }
       if (d.primary) { primaryPicker.value = d.primary; document.documentElement.style.setProperty("--primary", d.primary); }
@@ -760,10 +751,8 @@ ${topTickets.map((r, i) => `${i + 1}. ${r.name} — ${r.tickets}`).join("\n")}`;
       if (d.bulk) bulkInput.value = d.bulk;
     }
 
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    applySavedData(saved);
+    applySavedData(JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"));
     updateLayout();
-    renderAll();
   </script>
 </body>
 </html>
