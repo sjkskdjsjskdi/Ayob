@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff Studio — Performance Weekly</title>
+  <title>Staff Studio — Performance Weekly (LTR)</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
@@ -39,7 +39,7 @@
       padding: 7px 12px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px;
     }
     .tab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .wrap { max-width: 1380px; margin: 0 auto; padding: 16px 12px 44px; }
+    .wrap { max-width: 1420px; margin: 0 auto; padding: 16px 12px 44px; }
     .view { display: none; }
     .view.active { display: block; }
     .card {
@@ -53,6 +53,12 @@
       border: 1px solid #94a3b8; border-radius: 8px; padding: 7px 9px; font-size: 12.5px;
     }
     .btns { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .role-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .role-chip {
+      border: 1px solid #94a3b8; background: #f8fafc; color: #0f172a;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 800; font-size: 12px;
+    }
+    .role-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .btn {
       border: 1px solid #94a3b8; background: #fff; color: #0f172a;
       padding: 8px 13px; border-radius: 9px; cursor: pointer; font-weight: 800; font-size: 12.5px;
@@ -61,16 +67,17 @@
     .btn.gold { background: #b45309; color: #fff; border-color: #b45309; }
     .status-msg { font-size: 12.5px; font-weight: 800; color: #15803d; }
 
+    /* الجدول بالكامل LTR */
     .table-outer {
       width: 100%; overflow-x: auto; border-radius: 14px;
       background: var(--panel); border: var(--frame-border); box-shadow: var(--frame-shadow);
-      padding: 10px;
+      padding: 10px; direction: ltr;
     }
     .sheet-heading {
       text-align: center; font-size: 20px; font-weight: 900; padding: 8px 12px 10px;
-      margin-bottom: 8px; border-bottom: var(--underline-task);
+      margin-bottom: 8px; border-bottom: var(--underline-task); direction: ltr;
     }
-    table.pw-table { width: 100%; border-collapse: collapse; min-width: 1180px; background: #fff; color: #0f172a; }
+    table.pw-table { width: 100%; border-collapse: collapse; min-width: 1240px; background: #fff; color: #0f172a; direction: ltr; }
     .pw-table th, .pw-table td {
       border: 1px solid #94a3b8; padding: 6px 7px; font-size: 12px; text-align: center; white-space: nowrap;
     }
@@ -93,10 +100,15 @@
     .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; }
     .tpl-card { border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; background: #fff; cursor: pointer; text-align: right; }
     .tpl-card.active { border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(37,99,235,0.22); }
-    .tpl-mini { border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; margin-bottom: 8px; font-size: 10.5px; }
+    .tpl-mini { border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; margin-bottom: 8px; font-size: 10.5px; direction: ltr; }
     .tpl-mini-head { padding: 5px 7px; font-weight: 800; }
     .tpl-mini-row { display: flex; justify-content: space-between; padding: 4px 7px; background: #fff; color: #0f172a; }
-    .log { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px; font-size: 12px; max-height: 220px; overflow: auto; margin-top: 10px; }
+    .log { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px; font-size: 12px; max-height: 220px; overflow: auto; margin-top: 10px; direction: ltr; text-align: left; }
+
+    .edit-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;
+      padding: 10px; border: 1px solid #94a3b8; border-radius: 10px; background: #f8fafc; margin-top: 8px; direction: ltr;
+    }
 
     @media print {
       .topbar, .no-print { display: none !important; }
@@ -125,14 +137,6 @@
         <div class="grid">
           <label>فلترة السيرفر <input id="filterServer" placeholder="الكل (مثال: Barry ME)" /></label>
           <label>فلترة التاريخ <input id="filterDate" placeholder="الكل (مثال: 14/12/2026)" /></label>
-          <label>الرتبة
-            <select id="filterRole">
-              <option value="ALL">الكل</option>
-              <option value="Responsible">Responsible</option>
-              <option value="Administrator">Administrator</option>
-              <option value="Moderator">Moderator</option>
-            </select>
-          </label>
           <label>بحث بالاسم <input id="searchName" placeholder="Ayob / Razan / Adam" /></label>
           <label>الفرز
             <select id="sortBy">
@@ -143,6 +147,15 @@
             </select>
           </label>
         </div>
+
+        <!-- أزرار عرض الجدول حسب الرتبة -->
+        <div class="role-bar" id="roleChips">
+          <button type="button" class="role-chip active" data-role="ALL">All Ranks</button>
+          <button type="button" class="role-chip" data-role="Moderator">Moderator</button>
+          <button type="button" class="role-chip" data-role="Administrator">Administrator</button>
+          <button type="button" class="role-chip" data-role="Responsible">Responsible</button>
+        </div>
+
         <div class="btns">
           <button class="btn primary" id="btnShowAll">عرض الكل</button>
           <button class="btn" id="btnPrintPdf">طباعة / PDF</button>
@@ -160,7 +173,7 @@
               <th>Date</th><th>Admin</th><th>Server</th><th>Total average rating</th>
               <th>Weekly average rating</th><th>TOTAL CALLS</th><th>This week CALLS</th>
               <th>FLAGS</th><th>This week FLAGS</th><th>flag %</th>
-              <th>LAST WEEK TIME (hours)</th><th>Meeting</th><th>Discord Tickets</th><th>Percentage</th>
+              <th>LAST WEEK TIME (hours)</th><th>Meeting</th><th>Discord Tickets</th><th>Percentage</th><th>Edit</th>
             </tr>
           </thead>
           <tbody id="pwBody"></tbody>
@@ -208,16 +221,23 @@
 
     <section class="view" id="view-ocr">
       <div class="card">
-        <strong>استخراج من الصور (OCR)</strong>
+        <strong>استخراج من الصور (OCR) + تعديل الإحصائيات</strong>
         <div class="grid" style="margin-top:8px;">
-          <label>الرتبة <select id="ocrRole"><option>Responsible</option><option>Administrator</option><option>Moderator</option></select></label>
+          <label>الرتبة
+            <select id="ocrRole">
+              <option value="Responsible">Responsible (يعبّئ Total Tickets + Total Rating)</option>
+              <option value="Administrator">Administrator</option>
+              <option value="Moderator">Moderator</option>
+            </select>
+          </label>
           <label>القص <select id="ocrCrop"><option value="full">كامل</option><option value="bottom">النصف السفلي</option><option value="center">المنتصف</option></select></label>
         </div>
         <div class="btns">
           <label class="btn primary">اختيار صور <input type="file" id="ocrInput" accept="image/*" multiple hidden /></label>
           <button class="btn gold" id="btnRunOcr">بدء الاستخراج</button>
         </div>
-        <div class="log" id="ocrLog">جاهز...</div>
+        <div id="ocrEditList"></div>
+        <div class="log" id="ocrLog">Ready...</div>
       </div>
     </section>
 
@@ -230,13 +250,13 @@
           <button class="btn" id="btnJsonExport">تصدير JSON</button>
           <label class="btn">استيراد JSON <input type="file" id="jsonImport" accept=".json" hidden /></label>
         </div>
-        <div class="log" id="xlsLog">جاهز...</div>
+        <div class="log" id="xlsLog">Ready...</div>
       </div>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "staff_studio_pw_fixed_v1";
+    const STORAGE_KEY = "staff_studio_pw_ltr_v1";
     const $ = id => document.getElementById(id);
 
     const TEMPLATES = [
@@ -276,15 +296,24 @@
     ];
 
     let rows = [...DEMO_ROWS];
+    let activeRoleFilter = "ALL";
     let tplIndex = 0;
     let editIndex = -1;
     let ocrFiles = [];
+    let ocrDrafts = [];
 
     document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       btn.classList.add("active");
       $("view-" + btn.dataset.v).classList.add("active");
+    }));
+
+    document.querySelectorAll(".role-chip").forEach(chip => chip.addEventListener("click", () => {
+      activeRoleFilter = chip.dataset.role;
+      document.querySelectorAll(".role-chip").forEach(c => c.classList.toggle("active", c === chip));
+      $("sheetTitle").textContent = activeRoleFilter === "ALL" ? "Performance Weekly" : `Performance Weekly — ${activeRoleFilter}`;
+      renderTable();
     }));
 
     function renderRoleFields(role, d = {}) {
@@ -298,7 +327,7 @@
           <label>FLAGS <input id="rFlags" type="number" value="${d.flags ?? 50}" /></label>
           <label>This week FLAGS <input id="rWFlags" type="number" value="${d.wFlags ?? 3}" /></label>
           <label>Time (h) <input id="rTime" type="number" step="0.1" value="${d.timeH ?? 16}" /></label>
-          <label>Tickets <input id="rTickets" type="number" value="${d.tickets ?? 40}" /></label>
+          <label>Discord Tickets <input id="rTickets" type="number" value="${d.tickets ?? 40}" /></label>
           <label>Meeting <select id="rMeet"><option value="1" ${d.meeting!==false?"selected":""}>✓</option><option value="0" ${d.meeting===false?"selected":""}>No</option></select></label>
           <label>Percentage <select id="rPct">${["Perfect","Very Good","Good","Warning","vacation","Dismiss","Admin"].map(x=>`<option ${d.pct===x?"selected":""}>${x}</option>`).join("")}</select></label>
         `;
@@ -308,7 +337,7 @@
           <label>Weekly Avg <input id="rWAvg" type="number" step="0.01" value="${d.wAvg ?? 4.85}" /></label>
           <label>TOTAL CALLS <input id="rTCalls" type="number" value="${d.tCalls ?? 900}" /></label>
           <label>This week CALLS <input id="rWCalls" type="number" value="${d.wCalls ?? 95}" /></label>
-          <label>Tickets <input id="rTickets" type="number" value="${d.tickets ?? 65}" /></label>
+          <label>Discord Tickets <input id="rTickets" type="number" value="${d.tickets ?? 65}" /></label>
           <label>Time (h) <input id="rTime" type="number" step="0.1" value="${d.timeH ?? 14}" /></label>
         `;
       } else {
@@ -317,7 +346,7 @@
           <label>This week CALLS <input id="rWCalls" type="number" value="${d.wCalls ?? 180}" /></label>
           <label>This week FLAGS <input id="rWFlags" type="number" value="${d.wFlags ?? 6}" /></label>
           <label>Time (h) <input id="rTime" type="number" step="0.1" value="${d.timeH ?? 12}" /></label>
-          <label>Tickets <input id="rTickets" type="number" value="${d.tickets ?? 25}" /></label>
+          <label>Discord Tickets <input id="rTickets" type="number" value="${d.tickets ?? 25}" /></label>
           <label>Percentage <select id="rPct">${["Very Good","Good","Warning","Perfect"].map(x=>`<option ${d.pct===x?"selected":""}>${x}</option>`).join("")}</select></label>
         `;
       }
@@ -349,9 +378,7 @@
       else rows.push(entry);
       $("fName").value = "";
       $("addStatus").textContent = `تم حفظ ${entry.admin}`;
-      saveOnly();
-      renderTable();
-      renderRoster();
+      saveOnly(); renderTable(); renderRoster();
     });
 
     $("btnClearForm").addEventListener("click", () => { editIndex = -1; $("fName").value = ""; renderRoleFields($("roleSelect").value); });
@@ -380,35 +407,32 @@
       `).join("");
       $("tplGrid").querySelectorAll(".tpl-card").forEach(el => el.addEventListener("click", () => {
         tplIndex = Number(el.dataset.i);
-        applyTemplate();
-        buildTemplatePreviews();
-        saveOnly();
+        applyTemplate(); buildTemplatePreviews(); saveOnly();
       }));
     }
 
     function getFiltered() {
       const srv = ($("filterServer").value || "").trim().toLowerCase();
       const dt = ($("filterDate").value || "").trim();
-      const role = $("filterRole").value;
       const q = ($("searchName").value || "").trim().toLowerCase();
       const sortBy = $("sortBy").value;
-      return rows.filter(r =>
+      return rows.map((r, realIdx) => ({ r, realIdx })).filter(({ r }) =>
         (!srv || String(r.server).toLowerCase().includes(srv)) &&
         (!dt || String(r.date).includes(dt)) &&
-        (role === "ALL" || r.role === role) &&
+        (activeRoleFilter === "ALL" || r.role === activeRoleFilter) &&
         (!q || String(r.admin).toLowerCase().includes(q))
       ).sort((a, b) => {
-        if (sortBy === "weekCalls") return (b.wCalls || 0) - (a.wCalls || 0);
-        if (sortBy === "weeklyAvg") return (b.wAvg || 0) - (a.wAvg || 0);
-        if (sortBy === "tickets") return (b.tickets || 0) - (a.tickets || 0);
-        return (b.tCalls || 0) - (a.tCalls || 0);
+        if (sortBy === "weekCalls") return (b.r.wCalls || 0) - (a.r.wCalls || 0);
+        if (sortBy === "weeklyAvg") return (b.r.wAvg || 0) - (a.r.wAvg || 0);
+        if (sortBy === "tickets") return (b.r.tickets || 0) - (a.r.tickets || 0);
+        return (b.r.tCalls || 0) - (a.r.tCalls || 0);
       });
     }
 
     function renderTable() {
       applyTemplate();
       const list = getFiltered();
-      $("pwBody").innerHTML = list.map(r => {
+      $("pwBody").innerHTML = list.map(({ r, realIdx }) => {
         const flagPct = r.tCalls ? ((r.wFlags / r.tCalls) * 100).toFixed(2) : "0.00";
         const wCls = r.wAvg >= 4.85 ? "val-ok" : (r.wAvg >= 4.7 ? "val-warn" : "val-bad");
         return `<tr>
@@ -426,18 +450,20 @@
           <td>${r.meeting?"✓":"No"}</td>
           <td>${r.tickets||0}</td>
           <td><span class="st-badge st-${r.pct||"Good"}">${r.pct||"Good"}</span></td>
+          <td><button class="btn" style="padding:3px 8px;font-size:11px;" onclick="editRow(${realIdx})">تعديل</button></td>
         </tr>`;
       }).join("");
 
       const n = list.length || 1;
-      const avgW = (list.reduce((s, x) => s + (Number(x.wAvg)||0), 0) / n).toFixed(2);
-      const sumCalls = list.reduce((s, x) => s + (Number(x.tCalls)||0), 0);
-      const sumFlags = list.reduce((s, x) => s + (Number(x.flags)||0), 0);
-      const sumTickets = list.reduce((s, x) => s + (Number(x.tickets)||0), 0);
+      const avgT = (list.reduce((s, x) => s + (Number(x.r.tAvg)||0), 0) / n).toFixed(2);
+      const avgW = (list.reduce((s, x) => s + (Number(x.r.wAvg)||0), 0) / n).toFixed(2);
+      const sumCalls = list.reduce((s, x) => s + (Number(x.r.tCalls)||0), 0);
+      const sumFlags = list.reduce((s, x) => s + (Number(x.r.flags)||0), 0);
+      const sumTickets = list.reduce((s, x) => s + (Number(x.r.tickets)||0), 0);
       $("pwFoot").innerHTML = `<tr>
-        <td colspan="4">الإجمالي / المتوسط (${list.length})</td>
-        <td>${avgW}</td><td>${sumCalls}</td><td colspan="2">${sumFlags}</td>
-        <td colspan="4"></td><td>${sumTickets}</td><td></td>
+        <td colspan="3">Total (${list.length})</td>
+        <td>${avgT}</td><td>${avgW}</td><td>${sumCalls}</td><td></td><td>${sumFlags}</td>
+        <td colspan="4"></td><td>${sumTickets}</td><td colspan="2"></td>
       </tr>`;
     }
 
@@ -457,7 +483,8 @@
       const r = rows[i]; editIndex = i;
       $("roleSelect").value = r.role; $("fDate").value = r.date; $("fName").value = r.admin; $("fServer").value = r.server;
       renderRoleFields(r.role, r);
-      document.querySelector('[data-v="add"]').click();
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.v === "add"));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-add"));
     };
     window.delRow = (i) => { rows.splice(i, 1); saveOnly(); renderTable(); renderRoster(); };
 
@@ -466,19 +493,51 @@
       $("saveStatus").textContent = "محفوظ";
     }
 
+    function renderOcrDrafts() {
+      $("ocrEditList").innerHTML = ocrDrafts.map((d, idx) => `
+        <div class="edit-box">
+          <label>Name <input data-k="admin" data-i="${idx}" value="${d.admin}" /></label>
+          <label>Total Avg <input data-k="tAvg" data-i="${idx}" type="number" step="0.01" value="${d.tAvg}" /></label>
+          <label>Weekly Avg <input data-k="wAvg" data-i="${idx}" type="number" step="0.01" value="${d.wAvg}" /></label>
+          <label>Total Calls <input data-k="tCalls" data-i="${idx}" type="number" value="${d.tCalls}" /></label>
+          <label>Tickets <input data-k="tickets" data-i="${idx}" type="number" value="${d.tickets}" /></label>
+          <label>Time (h) <input data-k="timeH" data-i="${idx}" type="number" step="0.1" value="${d.timeH}" /></label>
+          <div style="display:flex;align-items:flex-end;gap:5px;">
+            <button class="btn primary" onclick="saveOcrDraft(${idx})">حفظ بالجدول</button>
+            <button class="btn" onclick="removeOcrDraft(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+      $("ocrEditList").querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => {
+        const i = Number(inp.dataset.i), k = inp.dataset.k;
+        ocrDrafts[i][k] = k === "admin" ? inp.value : (parseFloat(inp.value) || 0);
+      }));
+    }
+
+    window.saveOcrDraft = (idx) => {
+      const d = ocrDrafts[idx];
+      rows.push({ ...d });
+      ocrDrafts.splice(idx, 1);
+      renderOcrDrafts(); saveOnly(); renderTable(); renderRoster();
+    };
+    window.removeOcrDraft = (idx) => { ocrDrafts.splice(idx, 1); renderOcrDrafts(); };
+
     $("btnShowAll").addEventListener("click", () => {
-      $("filterServer").value = ""; $("filterDate").value = ""; $("filterRole").value = "ALL"; $("searchName").value = "";
+      $("filterServer").value = ""; $("filterDate").value = ""; $("searchName").value = "";
+      activeRoleFilter = "ALL";
+      document.querySelectorAll(".role-chip").forEach(c => c.classList.toggle("active", c.dataset.role === "ALL"));
+      $("sheetTitle").textContent = "Performance Weekly";
       renderTable();
     });
     $("btnResetDemo").addEventListener("click", () => { rows = [...DEMO_ROWS]; saveOnly(); renderTable(); renderRoster(); });
     $("btnPrintPdf").addEventListener("click", () => window.print());
     $("btnCopyDiscord").addEventListener("click", () => {
-      const txt = getFiltered().map((r, i) => `${i+1}. ${r.admin} [${r.role}] | W.Avg:${r.wAvg} | Calls:${r.tCalls} | ${r.pct}`).join("\n");
+      const txt = getFiltered().map(({ r }, i) => `${i+1}. ${r.admin} [${r.role}] | T.Avg:${r.tAvg} | W.Avg:${r.wAvg} | Tickets:${r.tickets} | ${r.pct}`).join("\n");
       navigator.clipboard?.writeText(txt);
       $("saveStatus").textContent = "تم النسخ";
     });
 
-    $("ocrInput").addEventListener("change", e => { ocrFiles = Array.from(e.target.files || []); $("ocrLog").textContent = `تم اختيار ${ocrFiles.length} صورة.`; });
+    $("ocrInput").addEventListener("change", e => { ocrFiles = Array.from(e.target.files || []); $("ocrLog").textContent = `Selected ${ocrFiles.length} image(s).`; });
     $("btnRunOcr").addEventListener("click", async () => {
       if (!ocrFiles.length || typeof Tesseract === "undefined") return;
       const role = $("ocrRole").value;
@@ -486,13 +545,21 @@
         const res = await Tesseract.recognize(f, "eng");
         const txt = (res.data.text || "").replace(/\s+/g, " ");
         const m = txt.match(/([0-5][.,]\d{1,2})\s*[\[\(]\s*(\d+)\s*[\]\)]/) || txt.match(/rating[^0-9]*([0-5][.,]\d{1,2})/i);
+        const tixMatch = txt.match(/tickets?\s*[:\-]?\s*(\d+)/i);
         const nick = (txt.match(/\b[A-Za-z][A-Za-z0-9_.-]{2,18}\b/)?.[0] || "Staff").trim();
         const wAvg = m ? parseFloat(m[1].replace(",", ".")) : 4.8;
         const wCalls = m && m[2] ? parseInt(m[2], 10) : 0;
-        rows.push({ role, date: "14/12/2026", admin: nick, server: "Barry ME", tAvg: wAvg, wAvg, tCalls: wCalls, wCalls, flags: 0, wFlags: 0, timeH: 0, meeting: false, tickets: 0, pct: role === "Administrator" ? "Admin" : "Good" });
-        $("ocrLog").innerHTML += `<div>✅ ${f.name} → <bdi dir="ltr">${nick}</bdi> (${wAvg} / ${wCalls})</div>`;
+        const tickets = tixMatch ? parseInt(tixMatch[1], 10) : (role === "Responsible" ? 35 : 0);
+        const tAvg = role === "Responsible" ? wAvg : 0;
+        ocrDrafts.push({
+          role, date: "14/12/2026", admin: nick, server: "Barry ME",
+          tAvg, wAvg, tCalls: wCalls, wCalls, flags: 0, wFlags: 0, timeH: 0,
+          meeting: role === "Responsible", tickets, pct: role === "Administrator" ? "Admin" : "Good"
+        });
+        $("ocrLog").innerHTML += `<div>OCR: ${f.name} -> ${nick} (Role: ${role}, Avg: ${wAvg}, Tickets: ${tickets})</div>`;
       }
-      ocrFiles = []; saveOnly(); renderTable(); renderRoster();
+      ocrFiles = [];
+      renderOcrDrafts();
     });
 
     $("btnXlsExport").addEventListener("click", () => {
@@ -504,7 +571,7 @@
       const f = e.target.files?.[0]; if (!f) return;
       const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
       const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-      if (json.length) { rows = json; saveOnly(); renderTable(); renderRoster(); $("xlsLog").textContent = `تم استيراد ${json.length} صف.`; }
+      if (json.length) { rows = json; saveOnly(); renderTable(); renderRoster(); $("xlsLog").textContent = `Imported ${json.length} rows.`; }
     });
     $("btnJsonExport").addEventListener("click", () => {
       const a = document.createElement("a");
@@ -517,7 +584,7 @@
       if (Array.isArray(d.rows) && d.rows.length) { rows = d.rows; tplIndex = d.tplIndex || 0; buildTemplatePreviews(); saveOnly(); renderTable(); renderRoster(); }
     });
 
-    ["filterServer", "filterDate", "filterRole", "searchName", "sortBy"].forEach(id => $(id).addEventListener("input", renderTable));
+    ["filterServer", "filterDate", "searchName", "sortBy"].forEach(id => $(id).addEventListener("input", renderTable));
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
