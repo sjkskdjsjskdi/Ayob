@@ -3,150 +3,330 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد تقارير الطاقم - Barry ME</title>
+  <title>مولّد تقارير الطاقم Pro — Page 1 of 1</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg: #0f1413;
-      --panel: #17201e;
-      --emerald: #0f5c4d;
-      --gold: #d4af37;
-      --text: #f3f5f4;
-      --muted: #a6b3af;
+      --bg: #0b100f;
+      --panel: #131c1a;
+      --panel-2: #192522;
+      --primary: #0f5c4d;
+      --accent: #d4af37;
+      --text: #f3f6f5;
+      --muted: #9fb0aa;
+      --border: rgba(212, 175, 55, 0.35);
+      --sheet-bg: #111816;
       --row-pad: 6px;
       --font-size: 13px;
+      --print-scale: 1;
     }
+
+    /* قوالب جاهزة */
+    [data-theme="emerald-gold"] {
+      --bg: #0b100f; --panel: #131c1a; --panel-2: #192522;
+      --primary: #0f5c4d; --accent: #d4af37; --sheet-bg: #111816;
+      --border: rgba(212, 175, 55, 0.38);
+    }
+    [data-theme="royal-sapphire"] {
+      --bg: #0a101d; --panel: #111b30; --panel-2: #17243f;
+      --primary: #1d4ed8; --accent: #38bdf8; --sheet-bg: #0e1729;
+      --border: rgba(56, 189, 248, 0.38);
+    }
+    [data-theme="crimson-obsidian"] {
+      --bg: #120b0d; --panel: #1e1316; --panel-2: #29191d;
+      --primary: #7f1d1d; --accent: #fb7185; --sheet-bg: #170e11;
+      --border: rgba(251, 113, 133, 0.38);
+    }
+    [data-theme="amethyst-noir"] {
+      --bg: #0e0b14; --panel: #181224; --panel-2: #221933;
+      --primary: #5b21b6; --accent: #c084fc; --sheet-bg: #140f1e;
+      --border: rgba(192, 132, 252, 0.38);
+    }
+    [data-theme="ivory-executive"] {
+      --bg: #e7ecea; --panel: #ffffff; --panel-2: #f2f5f4;
+      --primary: #0f5c4d; --accent: #b45309; --text: #111817; --muted: #4b5d58;
+      --sheet-bg: #ffffff; --border: rgba(15, 92, 77, 0.32);
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, color-mix(in srgb, var(--primary) 28%, transparent), var(--bg) 55%);
       color: var(--text);
+      min-height: 100vh;
     }
-    .toolbar {
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 12px;
-      background: var(--panel);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      align-items: center;
+      padding: 12px 16px;
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .toolbar input, .toolbar button, .toolbar select {
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: #0d1211;
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--accent);
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .topbar input, .topbar select, .topbar button, .file-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
       color: var(--text);
-      font-size: 13px;
-    }
-    .toolbar button {
-      background: var(--emerald);
-      border-color: var(--gold);
+      font-size: 12.5px;
       cursor: pointer;
-      font-weight: 600;
     }
+    .topbar input[type="color"] { padding: 2px; width: 38px; height: 32px; }
+    .topbar button.primary, .file-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    .topbar button.accent {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+    }
+
+    .controls-drawer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      align-items: center;
+    }
+    .slider-group { display: flex; align-items: center; gap: 6px; }
+    .fit-badge {
+      margin-right: auto;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .fit-badge.warn { color: #fbbf24; border-color: #fbbf24; }
+    .fit-badge.ok { color: #34d399; border-color: #34d399; }
+
+    /* وضع الكمبيوتر الافتراضي + زر تبديل للموبايل */
     .stage-wrap {
-      padding: 16px;
+      padding: 18px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .sheet {
-      width: 1120px; /* وضع الكمبيوتر الافتراضي */
+      width: 1140px;
       margin: 0 auto;
-      background: #121817;
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      padding: 18px;
+      background: var(--sheet-bg);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      transform: scale(var(--print-scale));
+      transform-origin: top center;
     }
-    body.mobile-mode .sheet {
+    body.mobile-view .sheet {
       width: 100%;
-      max-width: 520px;
+      min-width: 680px;
+      max-width: 100%;
     }
-    .header {
+
+    .sheet-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 12px;
     }
-    .header h1 { margin: 0; font-size: 20px; color: var(--gold); }
-    .meta { color: var(--muted); font-size: 13px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: var(--font-size);
-    }
+    .sheet-head h1 { margin: 0; font-size: 22px; color: var(--accent); }
+    .sheet-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .sheet-kpis { font-size: 13px; font-weight: 700; text-align: left; }
+
+    table { width: 100%; border-collapse: collapse; font-size: var(--font-size); }
     th, td {
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
       padding: var(--row-pad) 8px;
       text-align: center;
     }
-    th { background: var(--emerald); color: #fff; }
-    tr.senior td:nth-child(2) { color: var(--gold); font-weight: 700; }
+    th { background: var(--primary); color: #fff; font-weight: 700; }
+    tr.senior td:nth-child(2) { color: var(--accent); font-weight: 800; }
     .badge-new {
-      background: var(--gold);
+      background: var(--accent);
       color: #111;
       padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 11px;
-      margin-right: 4px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-right: 5px;
     }
-    .grid-editor {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      padding: 0 16px 16px;
-    }
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      background: #0d1211;
-      color: var(--text);
-      border: 1px solid rgba(212,175,55,0.35);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: monospace;
-    }
-    .footer-note {
+    .sheet-foot {
       display: flex;
       justify-content: space-between;
       margin-top: 12px;
       font-size: 12px;
       color: var(--muted);
     }
+
+    .grid-panels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      padding: 0 18px 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--accent); }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    /* دفعة الصور OCR */
+    .ocr-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s; }
+    .ocr-log {
+      max-height: 130px;
+      overflow-y: auto;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* معاينة الصورة المباشرة */
+    .live-img-wrap { display: flex; flex-direction: column; gap: 8px; }
+    #liveCanvas {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    /* نافذة التعليمات */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .modal-box li { margin-bottom: 8px; line-height: 1.6; }
+
     @media print {
-      .toolbar, .grid-editor { display: none !important; }
-      body, .stage-wrap { padding: 0; background: #fff; }
-      .sheet { width: 100%; border: none; }
-      @page { size: A4 landscape; margin: 8mm; }
+      .topbar, .controls-drawer, .grid-panels, .modal-backdrop { display: none !important; }
+      body, .stage-wrap { padding: 0; background: #fff; overflow: visible; }
+      .sheet { width: 100%; min-width: 0; border: none; box-shadow: none; transform: scale(var(--print-scale)); }
+      @page { size: A4 landscape; margin: 6mm; }
     }
   </style>
 </head>
-<body>
-  <div class="toolbar">
+<body data-theme="emerald-gold">
+  <div class="topbar">
+    <span class="brand">⚡ Staff Report Pro</span>
     <input id="serverName" value="Barry ME" placeholder="اسم السيرفر" />
     <input id="teamName" value="Helper Barry" placeholder="اسم الفريق" />
-    <input id="reportDate" value="السبت 26 ديسمبر 2026" placeholder="التاريخ" />
+    <input id="reportDate" value="الأحد 27 ديسمبر 2026" placeholder="التاريخ" />
     <input id="modName" value="Moderator Ayob" placeholder="اسم المشرف" />
-    <button onclick="toggleMode()" id="modeBtn">وضع الموبايل</button>
-    <button onclick="applyBulk()">تحديث الجدول</button>
+
+    <select id="themeSelect" onchange="applyTheme(this.value)" title="قالب جاهز">
+      <option value="emerald-gold">فحمي • زمردي • ذهبي</option>
+      <option value="royal-sapphire">أزرق ملكي • سماوي</option>
+      <option value="crimson-obsidian">قرمزي داكن • وردي</option>
+      <option value="amethyst-noir">بنفسجي • نيون</option>
+      <option value="ivory-executive">أبيض رسمي • زمردي</option>
+    </select>
+    <input type="color" id="accentPicker" value="#d4af37" onchange="setCustomAccent(this.value)" title="تخصيص لون التمييز" />
+    <input type="color" id="primaryPicker" value="#0f5c4d" onchange="setCustomPrimary(this.value)" title="تخصيص اللون الأساسي" />
+
+    <button class="primary" onclick="toggleViewMode()" id="viewModeBtn">تبديل: وضع الموبايل</button>
+    <button onclick="renderAll()">تحديث</button>
     <button onclick="exportJson()">تصدير JSON</button>
-    <label style="cursor:pointer;padding:8px 10px;border:1px solid var(--gold);border-radius:6px;">
-      استيراد JSON <input type="file" accept=".json" hidden onchange="importJson(event)" />
-    </label>
-    <button onclick="window.print()">طباعة / PDF</button>
+    <label class="file-btn">استيراد JSON <input type="file" accept=".json" hidden onchange="importJson(event)" /></label>
+    <button class="accent" onclick="window.print()">PDF (1 of 1)</button>
+    <button onclick="openHelp(true)">التعليمات</button>
+  </div>
+
+  <div class="controls-drawer">
+    <div class="slider-group">
+      <span>حجم الخط:</span>
+      <input type="range" min="10" max="17" step="0.5" value="13" id="fontSlider" oninput="updateLayout()" />
+      <span id="fontVal">13px</span>
+    </div>
+    <div class="slider-group">
+      <span>تباعد الصفوف:</span>
+      <input type="range" min="3" max="14" step="1" value="6" id="padSlider" oninput="updateLayout()" />
+      <span id="padVal">6px</span>
+    </div>
+    <div class="slider-group">
+      <span>مقياس الطباعة:</span>
+      <input type="range" min="0.7" max="1.15" step="0.02" value="1" id="scaleSlider" oninput="updateLayout()" />
+      <span id="scaleVal">1.00</span>
+    </div>
+    <div class="slider-group">
+      <span>شرط التقييم (تذاكر):</span>
+      <input type="number" id="minTickets" value="100" min="0" style="width:74px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);" onchange="renderAll()" />
+    </div>
+    <div class="fit-badge ok" id="fitIndicator">ملائم لصفحة A4 Landscape</div>
   </div>
 
   <div class="stage-wrap">
     <div class="sheet" id="sheet">
-      <div class="header">
+      <div class="sheet-head">
         <div>
           <h1 id="titleOut">إحصائيات Helper Barry</h1>
-          <div class="meta" id="metaOut">Barry ME • السبت 26 ديسمبر 2026</div>
+          <div class="sheet-meta" id="metaOut">Barry ME • الأحد 27 ديسمبر 2026</div>
         </div>
-        <div class="meta" id="statsOut">الإجمالي: 0 تذكرة</div>
+        <div class="sheet-kpis" id="kpiOut"></div>
       </div>
       <table>
         <thead>
@@ -161,51 +341,171 @@
         </thead>
         <tbody id="tbody"></tbody>
       </table>
-      <div class="footer-note">
-        <span id="modOut">Moderator Ayob • BARRY ME</span>
+      <div class="sheet-foot">
+        <span id="footLeft">Moderator Ayob • BARRY ME</span>
         <span>Page 1 of 1</span>
       </div>
     </div>
   </div>
 
-  <div class="grid-editor">
-    <div>
-      <div class="meta" style="margin-bottom:6px;">إدخال سريع (الاسم | التقييم | التذاكر | Flagged | الوقت | جديد):</div>
-      <textarea id="bulkInput">SN.Helper Adam | 4.82 | 212 | 110 | 17h | 0
+  <div class="grid-panels">
+    <div class="card">
+      <h3>إدخال سريع / جماعي (الاسم | التقييم | التذاكر | Flagged | الوقت | جديد)</h3>
+      <textarea id="bulkInput" oninput="renderAll()">SN.Helper Adam | 4.82 | 212 | 110 | 17h | 0
 SN.Helper Allyson | 4.80 | 210 | 75 | 14h | 0
 SN.Helper Benz | 4.71 | 42 | 82 | 8h | 0
 SN.Helper Omer | 4.82 | 313 | 152 | 15h | 0
 Helper Alikarim | 4.93 | 288 | 16 | 8h | 0
 Helper Zeus | 4.78 | 366 | 54 | 44h | 0
-Helper Aboood | 5.00 | 5 | 0 | 2h | 1</textarea>
+Helper Aboood | 5.00 | 5 | 0 | 45m | 1</textarea>
     </div>
-    <div>
-      <div class="meta" style="margin-bottom:6px;">كليشة التوب (تُحدّث تلقائياً بشرط ≥ 100 تذكرة للتقييم):</div>
+
+    <div class="card">
+      <h3>استخراج دفعي من الصور (OCR — يدعم 50+ صورة)</h3>
+      <div class="ocr-bar">
+        <label class="file-btn primary">
+          اختيار صور (50+)
+          <input type="file" id="ocrFiles" accept="image/*" multiple hidden onchange="queueImages(event)" />
+        </label>
+        <button onclick="startOcrBatch()" id="ocrStartBtn">بدء الاستخراج</button>
+        <button onclick="togglePauseOcr()" id="ocrPauseBtn">إيقاف مؤقت</button>
+        <button onclick="clearOcrQueue()">تفريغ</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="ocrProgress"></div></div>
+      <div class="ocr-log" id="ocrLog">جاهز لاستقبال الصور... (يتم التحليل محلياً داخل المتصفح).</div>
+    </div>
+
+    <div class="card">
+      <h3>كليشة الديسكورد (Top 3)</h3>
       <textarea id="discordOut" readonly></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <button class="primary" onclick="copyDiscord()">نسخ الكليشة</button>
+      </div>
+    </div>
+
+    <div class="card live-img-wrap">
+      <h3>عرض الجدول كصورة مباشرة (يتحدث تلقائياً)</h3>
+      <canvas id="liveCanvas" width="1140" height="520"></canvas>
+      <div style="display:flex;gap:8px;">
+        <button class="accent" onclick="downloadLivePng()">تحميل الصورة PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this)openHelp(false)">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--accent);">تعليمات الاستخدام السريع</h3>
+      <ul>
+        <li><strong>الفرز والرتب:</strong> يُرتّب الجدول أبجدياً (A–Z) مع إبقاء <code>SN.Helper</code> في النهاية كفئة عليا ومنع تكرار <code>Helper SN.Helper</code>.</li>
+        <li><strong>تنبيه الوقت:</strong> أي وقت أقل من ساعة يظهر مسبوقاً بـ <code>⚠️</code>، والعضو الجديد يحصل على شارة <code>جديد</code>.</li>
+        <li><strong>دفعات الصور (50+):</strong> ارفع عشرات اللقطات دفعة واحدة، وسيعالجها المتصفح بـ 4 مسارات متوازية مع إمكانية الإيقاف المؤقت والدمج التلقائي.</li>
+        <li><strong>الاستقلالية:</strong> كل البيانات محفوظة في <code>localStorage</code> لكل متصفح، ويمكن نقلها عبر <strong>تصدير/استيراد JSON</strong>.</li>
+        <li><strong>الصورة والـ PDF:</strong> تتحدث صورة الـ Canvas تلقائياً مع كل تعديل، وللطباعة اختر <strong>A4 Landscape</strong>.</li>
+      </ul>
+      <button class="primary" onclick="openHelp(false)">إغلاق</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "barry_report_v1";
+    const STORAGE_KEY = "staff_report_pro_v2";
+    let ocrQueue = [];
+    let ocrPaused = false;
+    let ocrRunning = false;
 
-    function parseMinutes(val) {
-      const s = String(val || "").trim().toLowerCase();
-      if (!s) return 0;
-      const h = parseFloat((s.match(/(\d+(?:\.\d+)?)\s*h/) || [])[1] || 0);
-      const m = parseFloat((s.match(/(\d+)\s*m/) || [])[1] || 0);
-      return Math.round(h * 60 + m);
+    function openHelp(show) {
+      document.getElementById("helpModal").classList.toggle("open", show);
     }
 
-    function formatTime(val) {
-      const mins = parseMinutes(val);
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      const map = {
+        "emerald-gold": ["#d4af37", "#0f5c4d"],
+        "royal-sapphire": ["#38bdf8", "#1d4ed8"],
+        "crimson-obsidian": ["#fb7185", "#7f1d1d"],
+        "amethyst-noir": ["#c084fc", "#5b21b6"],
+        "ivory-executive": ["#b45309", "#0f5c4d"]
+      };
+      if (map[theme]) {
+        accentPicker.value = map[theme][0];
+        primaryPicker.value = map[theme][1];
+      }
+      renderAll();
+    }
+
+    function setCustomAccent(val) {
+      document.documentElement.style.setProperty("--accent", val);
+      renderAll();
+    }
+
+    function setCustomPrimary(val) {
+      document.documentElement.style.setProperty("--primary", val);
+      renderAll();
+    }
+
+    function toggleViewMode() {
+      document.body.classList.toggle("mobile-view");
+      viewModeBtn.textContent = document.body.classList.contains("mobile-view")
+        ? "تبديل: وضع الكمبيوتر"
+        : "تبديل: وضع الموبايل";
+    }
+
+    function updateLayout() {
+      const f = fontSlider.value;
+      const p = padSlider.value;
+      const s = scaleSlider.value;
+      document.documentElement.style.setProperty("--font-size", f + "px");
+      document.documentElement.style.setProperty("--row-pad", p + "px");
+      document.documentElement.style.setProperty("--print-scale", s);
+      fontVal.textContent = f + "px";
+      padVal.textContent = p + "px";
+      scaleVal.textContent = Number(s).toFixed(2);
+      checkFitIndicator();
+      drawLiveCanvas(parseRows(bulkInput.value));
+    }
+
+    function checkFitIndicator() {
+      const h = sheet.scrollHeight;
+      const ok = h <= 760;
+      fitIndicator.textContent = ok
+        ? `ملائم لصفحة A4 Landscape (${h}px)`
+        : `تحذير: الارتفاع ${h}px — خفّض الخط أو التباعد`;
+      fitIndicator.className = "fit-badge " + (ok ? "ok" : "warn");
+    }
+
+    function parseDurationToMinutes(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s) return 0;
+      let mins = 0;
+      const d = s.match(/(\d+)\s*d/);
+      const h = s.match(/(\d+(?:\.\d+)?)\s*h/);
+      const m = s.match(/(\d+)\s*m/);
+      if (d) mins += parseInt(d[1], 10) * 1440;
+      if (h) mins += parseFloat(h[1]) * 60;
+      if (m) mins += parseInt(m[1], 10);
+      if (!d && !h && !m && /^\d+$/.test(s)) mins = parseInt(s, 10);
+      return Math.round(mins);
+    }
+
+    function formatTimeLabel(raw) {
+      const clean = String(raw || "").trim();
+      const mins = parseDurationToMinutes(clean);
       if (mins > 0 && mins < 60) return `⚠️ ${mins}m`;
-      return String(val || "").trim() || "0h";
+      return clean || "0h";
+    }
+
+    function normalizeName(raw) {
+      return String(raw || "")
+        .replace(/جديد/g, "")
+        .replace(/\bHelper\s+SN\.Helper/i, "SN.Helper")
+        .replace(/\s+/g, " ")
+        .trim();
     }
 
     function parseRows(raw) {
       return raw.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const [name="", rating="0", tickets="0", flagged="0", time="0h", isNew="0"] = line.split("|").map(x => x.trim());
-        const cleanName = name.replace(/\bHelper\s+SN\.Helper/i, "SN.Helper");
+        const parts = line.includes("|") ? line.split("|") : line.split(/\t+/);
+        const [name="", rating="0", tickets="0", flagged="0", time="0h", isNew="0"] = parts.map(x => x.trim());
+        const cleanName = normalizeName(name);
         const isSenior = /^SN\.Helper/i.test(cleanName);
         return {
           name: cleanName,
@@ -213,8 +513,8 @@ Helper Aboood | 5.00 | 5 | 0 | 2h | 1</textarea>
           rating: parseFloat(rating) || 0,
           tickets: parseInt(tickets, 10) || 0,
           flagged: parseInt(flagged, 10) || 0,
-          time: formatTime(time),
-          isNew: isNew === "1" || /جديد/.test(name)
+          time: formatTimeLabel(time),
+          isNew: isNew === "1" || /جديد/.test(line)
         };
       }).sort((a, b) => {
         if (a.isSenior !== b.isSenior) return a.isSenior ? 1 : -1;
@@ -222,23 +522,99 @@ Helper Aboood | 5.00 | 5 | 0 | 2h | 1</textarea>
       });
     }
 
-    function render() {
-      const server = document.getElementById("serverName").value.trim() || "Server";
-      const team = document.getElementById("teamName").value.trim() || "Team";
-      const date = document.getElementById("reportDate").value.trim();
-      const mod = document.getElementById("modName").value.trim();
-      const rows = parseRows(document.getElementById("bulkInput").value);
+    function extractRowsFromOcrText(text) {
+      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const ratingMatch = line.match(/([0-5]\.\d{1,2})/);
+        const timeMatch = line.match(/(\d+\s*d\s*)?(\d+(?:\.\d+)?\s*h)?\s*(\d+\s*m)?/i);
+        const nums = line.match(/\b\d+\b/g) || [];
+        const namePart = line.split(/[0-5]\.\d{1,2}/)[0].trim();
+        if (namePart && ratingMatch && nums.length >= 2) {
+          const cleanName = normalizeName(namePart);
+          const tickets = parseInt(nums[nums.length - 2] || "0", 10);
+          const flagged = parseInt(nums[nums.length - 1] || "0", 10);
+          const timeStr = (timeMatch && timeMatch[0].trim()) || "0h";
+          parsed.push(`${cleanName} | ${parseFloat(ratingMatch[1]).toFixed(2)} | ${tickets} | ${flagged} | ${timeStr} | 0`);
+        }
+      }
+      return parsed;
+    }
 
-      document.getElementById("titleOut").textContent = `إحصائيات ${team}`;
-      document.getElementById("metaOut").textContent = `${server} • ${date}`;
-      document.getElementById("modOut").textContent = `${mod} • ${server}`;
+    function queueImages(e) {
+      const files = Array.from(e.target.files || []);
+      ocrQueue.push(...files);
+      ocrLog.innerHTML += `<div>تمت إضافة ${files.length} صورة (الإجمالي في الطابور: ${ocrQueue.length}).</div>`;
+      ocrLog.scrollTop = ocrLog.scrollHeight;
+    }
+
+    function togglePauseOcr() {
+      ocrPaused = !ocrPaused;
+      ocrPauseBtn.textContent = ocrPaused ? "استئناف" : "إيقاف مؤقت";
+    }
+
+    function clearOcrQueue() {
+      ocrQueue = [];
+      ocrProgress.style.width = "0%";
+      ocrLog.innerHTML = "تم تفريغ الطابور.";
+    }
+
+    async function startOcrBatch() {
+      if (ocrRunning || !ocrQueue.length) return;
+      if (typeof Tesseract === "undefined") {
+        ocrLog.innerHTML += `<div>تعذر تحميل Tesseract.js (تحقق من الاتصال).</div>`;
+        return;
+      }
+      ocrRunning = true;
+      ocrPaused = false;
+      const total = ocrQueue.length;
+      let done = 0;
+      const concurrency = 4;
+
+      async function worker() {
+        while (ocrQueue.length) {
+          while (ocrPaused) await new Promise(r => setTimeout(r, 300));
+          const file = ocrQueue.shift();
+          if (!file) break;
+          try {
+            const res = await Tesseract.recognize(file, "eng");
+            const lines = extractRowsFromOcrText(res.data.text || "");
+            if (lines.length) {
+              bulkInput.value = (bulkInput.value.trim() + "\n" + lines.join("\n")).trim();
+              renderAll();
+            }
+            done++;
+            ocrProgress.style.width = Math.round((done / total) * 100) + "%";
+            ocrLog.innerHTML += `<div>✅ ${file.name}: استُخرج ${lines.length} سطر (${done}/${total})</div>`;
+          } catch (err) {
+            done++;
+            ocrLog.innerHTML += `<div>⚠️ فشل ${file.name}</div>`;
+          }
+          ocrLog.scrollTop = ocrLog.scrollHeight;
+        }
+      }
+
+      await Promise.all(Array.from({ length: Math.min(concurrency, total) }, worker));
+      ocrRunning = false;
+    }
+
+    function renderAll() {
+      const server = serverName.value.trim() || "Server";
+      const team = teamName.value.trim() || "Team";
+      const date = reportDate.value.trim();
+      const mod = modName.value.trim();
+      const minTickets = parseInt(minTicketsInput().value, 10) || 100;
+      const rows = parseRows(bulkInput.value);
+
+      titleOut.textContent = `إحصائيات ${team}`;
+      metaOut.textContent = `${server} • ${date}`;
+      footLeft.textContent = `${mod} • ${server.toUpperCase()}`;
 
       const totalTickets = rows.reduce((s, r) => s + r.tickets, 0);
       const totalFlagged = rows.reduce((s, r) => s + r.flagged, 0);
       const avgRating = rows.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(2) : "0.00";
-      document.getElementById("statsOut").textContent = `الأعضاء: ${rows.length} • التذاكر: ${totalTickets} • Flagged: ${totalFlagged} • متوسط التقييم: ${avgRating}`;
+      kpiOut.textContent = `الأعضاء: ${rows.length} | التذاكر: ${totalTickets} | Flagged: ${totalFlagged} | المتوسط: ${avgRating}`;
 
-      const tbody = document.getElementById("tbody");
       tbody.innerHTML = rows.map((r, i) => `
         <tr class="${r.isSenior ? "senior" : ""}">
           <td>${i + 1}</td>
@@ -250,35 +626,107 @@ Helper Aboood | 5.00 | 5 | 0 | 2h | 1</textarea>
         </tr>
       `).join("");
 
-      const topRating = rows.filter(r => r.tickets >= 100).sort((a, b) => b.rating - a.rating).slice(0, 3);
+      const topRating = rows.filter(r => r.tickets >= minTickets).sort((a, b) => b.rating - a.rating).slice(0, 3);
       const topTickets = [...rows].sort((a, b) => b.tickets - a.tickets).slice(0, 3);
 
-      document.getElementById("discordOut").value =
+      discordOut.value =
 `# إحصائيات ${team} (${date})
-## Top 3 — التقييم (≥ 100 تذكرة)
-${topRating.map((r, i) => `${i + 1}. ${r.name} | ${r.rating.toFixed(2)}`).join("\n") || "لا يوجد"}
-## Top 3 — التذاكر
-${topTickets.map((r, i) => `${i + 1}. ${r.name} | ${r.tickets}`).join("\n")}`;
+## 🏆 Top 3 — التقييم (≥ ${minTickets} تذكرة)
+${topRating.map((r, i) => `${i + 1}. ${r.name} — ${r.rating.toFixed(2)}`).join("\n") || "لا يوجد"}
+## 🎫 Top 3 — التذاكر
+${topTickets.map((r, i) => `${i + 1}. ${r.name} — ${r.tickets}`).join("\n")}`;
+
+      checkFitIndicator();
+      drawLiveCanvas(rows, { server, team, date, mod, totalTickets, totalFlagged, avgRating });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        server, team, date, mod, bulk: document.getElementById("bulkInput").value
+        server, team, date, mod,
+        theme: themeSelect.value,
+        accent: accentPicker.value,
+        primary: primaryPicker.value,
+        font: fontSlider.value,
+        pad: padSlider.value,
+        scale: scaleSlider.value,
+        minTickets,
+        bulk: bulkInput.value
       }));
     }
 
-    function applyBulk() { render(); }
+    function minTicketsInput() { return document.getElementById("minTickets"); }
 
-    function toggleMode() {
-      document.body.classList.toggle("mobile-mode");
-      document.getElementById("modeBtn").textContent =
-        document.body.classList.contains("mobile-mode") ? "وضع الكمبيوتر" : "وضع الموبايل";
+    function drawLiveCanvas(rows, meta = {}) {
+      const canvas = liveCanvas;
+      const ctx = canvas.getContext("2d");
+      const rowH = 30;
+      const h = Math.max(240, 130 + rows.length * rowH + 40);
+      canvas.width = 1140;
+      canvas.height = h;
+
+      const styles = getComputedStyle(document.documentElement);
+      const sheetBg = styles.getPropertyValue("--sheet-bg").trim() || "#111816";
+      const primary = styles.getPropertyValue("--primary").trim() || "#0f5c4d";
+      const accent = styles.getPropertyValue("--accent").trim() || "#d4af37";
+      const text = styles.getPropertyValue("--text").trim() || "#f3f6f5";
+
+      ctx.fillStyle = sheetBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+      ctx.fillStyle = accent;
+      ctx.font = "bold 24px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`إحصائيات ${meta.team || teamName.value}`, canvas.width - 30, 48);
+
+      ctx.fillStyle = text;
+      ctx.font = "15px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`${meta.server || serverName.value} • ${meta.date || reportDate.value}`, 30, 46);
+
+      const cols = [1100, 960, 560, 440, 320, 200];
+      const headers = ["#", "الاسم / الرتبة", "التقييم", "التذاكر", "Flagged", "الوقت"];
+      ctx.fillStyle = primary;
+      ctx.fillRect(28, 72, canvas.width - 56, 34);
+
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 14px sans-serif";
+      headers.forEach((hd, idx) => {
+        ctx.textAlign = "center";
+        ctx.fillText(hd, cols[idx] - 25, 94);
+      });
+
+      rows.forEach((r, i) => {
+        const y = 106 + i * rowH;
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.01)";
+        ctx.fillRect(28, y, canvas.width - 56, rowH);
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        ctx.strokeRect(28, y, canvas.width - 56, rowH);
+
+        ctx.fillStyle = r.isSenior ? accent : text;
+        ctx.font = r.isSenior ? "bold 14px sans-serif" : "14px sans-serif";
+        ctx.textAlign = "center";
+        const vals = [i + 1, r.name + (r.isNew ? " [جديد]" : ""), r.rating.toFixed(2), r.tickets, r.flagged, r.time];
+        vals.forEach((v, idx) => ctx.fillText(String(v), cols[idx] - 25, y + 20));
+      });
+    }
+
+    function downloadLivePng() {
+      const a = document.createElement("a");
+      a.href = liveCanvas.toDataURL("image/png");
+      a.download = `${(teamName.value || "report").replace(/\s+/g, "_")}_page_1_of_1.png`;
+      a.click();
+    }
+
+    function copyDiscord() {
+      navigator.clipboard?.writeText(discordOut.value);
     }
 
     function exportJson() {
-      const data = localStorage.getItem(STORAGE_KEY) || "{}";
-      const blob = new Blob([data], { type: "application/json" });
+      const blob = new Blob([localStorage.getItem(STORAGE_KEY) || "{}"], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "staff-report.json";
+      a.download = "staff-report-pro.json";
       a.click();
     }
 
@@ -289,26 +737,33 @@ ${topTickets.map((r, i) => `${i + 1}. ${r.name} | ${r.tickets}`).join("\n")}`;
       reader.onload = () => {
         try {
           const d = JSON.parse(reader.result);
-          if (d.server) serverName.value = d.server;
-          if (d.team) teamName.value = d.team;
-          if (d.date) reportDate.value = d.date;
-          if (d.mod) modName.value = d.mod;
-          if (d.bulk) bulkInput.value = d.bulk;
-          render();
+          applySavedData(d);
+          renderAll();
         } catch { alert("ملف JSON غير صالح"); }
       };
       reader.readAsText(file);
     }
 
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (saved) {
-      if (saved.server) serverName.value = saved.server;
-      if (saved.team) teamName.value = saved.team;
-      if (saved.date) reportDate.value = saved.date;
-      if (saved.mod) modName.value = saved.mod;
-      if (saved.bulk) bulkInput.value = saved.bulk;
+    function applySavedData(d) {
+      if (!d) return;
+      if (d.server) serverName.value = d.server;
+      if (d.team) teamName.value = d.team;
+      if (d.date) reportDate.value = d.date;
+      if (d.mod) modName.value = d.mod;
+      if (d.theme) { themeSelect.value = d.theme; document.body.setAttribute("data-theme", d.theme); }
+      if (d.accent) { accentPicker.value = d.accent; document.documentElement.style.setProperty("--accent", d.accent); }
+      if (d.primary) { primaryPicker.value = d.primary; document.documentElement.style.setProperty("--primary", d.primary); }
+      if (d.font) fontSlider.value = d.font;
+      if (d.pad) padSlider.value = d.pad;
+      if (d.scale) scaleSlider.value = d.scale;
+      if (d.minTickets) minTicketsInput().value = d.minTickets;
+      if (d.bulk) bulkInput.value = d.bulk;
     }
-    render();
+
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    applySavedData(saved);
+    updateLayout();
+    renderAll();
   </script>
 </body>
 </html>
