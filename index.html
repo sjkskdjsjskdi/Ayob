@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff Studio — Clean</title>
+  <title>Staff Studio — Suite Pro</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
@@ -11,93 +11,139 @@
       --bg: #07060d;
       --surface: #110f1d;
       --surface-2: #18142b;
-      --line: rgba(167, 139, 250, 0.22);
+      --line: rgba(167, 139, 250, 0.24);
       --text: #f5f3ff;
       --muted: #a8a0c7;
       --purple: #7c3aed;
+      --purple-2: #5b21b6;
+      --gold: #f59e0b;
       --green: #10b981;
-      --amber: #f59e0b;
       --red: #ef4444;
-      --shade: rgba(124, 58, 237, 0.20);
+      --shade: rgba(124, 58, 237, 0.22);
       --sheet-bg: #110f1d;
       --th-bg: #1c1733;
+      --row-pad: 9px;
       --font: "Cairo", "Tajawal", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; font-family: var(--font); color: var(--text);
-      background: radial-gradient(circle at 50% -10%, rgba(124, 58, 237, 0.24), var(--bg) 55%);
+      background: radial-gradient(circle at 50% -12%, rgba(124, 58, 237, 0.30), var(--bg) 56%);
     }
+    .ticker {
+      background: #0b0914; border-bottom: 1px solid var(--line);
+      padding: 7px 14px; font-size: 12px; color: var(--muted);
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    }
+    .ticker b { color: #fff; }
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 9, 20, 0.94); backdrop-filter: blur(10px);
+      background: rgba(11, 9, 20, 0.94); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: 10px 14px; display: flex; gap: 10px; flex-wrap: wrap;
+      padding: 10px 16px; display: flex; gap: 12px; flex-wrap: wrap;
       align-items: center; justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
     .mark {
-      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--purple), #4f46e5); color: #fff; font-size: 12px;
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--purple), #4f46e5); color: #fff; font-size: 13px;
     }
+    .pill {
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.4);
+    }
+    .pill.ok { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .pill.gold { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.38); }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab {
       border: 1px solid transparent; background: var(--surface); color: var(--muted);
-      padding: 7px 12px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 12.5px;
     }
-    .tab.active { background: var(--surface-2); color: #fff; border-color: rgba(167,139,250,0.55); }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 16px 12px 36px; }
+    .tab.active { background: var(--surface-2); color: #fff; border-color: rgba(167,139,250,0.6); }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 14px 42px; }
     .view { display: none; }
     .view.active { display: block; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 14px; margin-bottom: 12px;
+    .hero {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.16), rgba(17,15,29,0.92));
+      border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .hero h1 { margin: 4px 0 2px; font-size: 22px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface), #0d0b17);
+      border: 1px solid var(--line); border-radius: 15px; padding: 15px; margin-bottom: 12px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 800; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
     input, select, textarea {
       width: 100%; background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 13px;
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px;
     }
-    textarea { min-height: 150px; font-family: ui-monospace, monospace; }
-    .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    textarea { min-height: 165px; font-family: ui-monospace, monospace; }
+    .btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .btn {
       border: 1px solid var(--line); background: var(--surface-2); color: #fff;
-      padding: 8px 13px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px;
+      padding: 8px 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 12.5px;
     }
     .btn.primary { background: var(--purple); border-color: transparent; }
-    .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn.gold { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.5); color: #fef3c7; }
+    .mode-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .mode-btn {
       border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12px;
+      padding: 6px 13px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12px;
     }
     .mode-btn.active { background: var(--purple); color: #fff; border-color: transparent; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .kpi { background: #0c0a15; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .kpi small { color: var(--muted); font-size: 11px; display: block; }
+    .kpi strong { font-size: 18px; }
     .sheet-wrap { overflow-x: auto; }
     .sheet {
-      min-width: 980px; background: var(--sheet-bg); border: 1px solid var(--line);
-      border-radius: 14px; padding: 16px;
+      min-width: 1040px; background: var(--sheet-bg); border: 1px solid var(--line);
+      border-radius: 15px; padding: 16px;
     }
     table { width: 100%; border-collapse: collapse; }
     th, td {
-      padding: 8px 10px; border-bottom: 1px solid rgba(167,139,250,0.14);
+      padding: var(--row-pad) 10px; border-bottom: 1px solid rgba(167,139,250,0.14);
       text-align: center; font-size: 13px; white-space: nowrap;
     }
     th { background: var(--th-bg); color: #ede9fe; font-weight: 800; }
-    .name-col { text-align: left !important; min-width: 230px; }
+    .name-col { text-align: left !important; min-width: 240px; }
     .name-box {
       display: inline-block; direction: ltr; unicode-bidi: bidi-override;
-      text-align: left; background: var(--shade); padding: 3px 9px; border-radius: 7px; font-weight: 800;
+      text-align: left; background: var(--shade); padding: 3px 10px; border-radius: 8px; font-weight: 800;
     }
     .ok { color: #34d399; font-weight: 800; }
     .mid { color: #fbbf24; font-weight: 800; }
     .low { color: #f87171; font-weight: 800; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .tpl-item {
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+      background: var(--surface-2); cursor: pointer; text-align: right; color: var(--text);
+    }
+    .tpl-item.active { border-color: #c4b5fd; box-shadow: 0 0 0 2px rgba(124,58,237,0.35); }
     .log {
-      background: #090811; border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px; font-size: 12px; color: var(--muted); max-height: 190px; overflow: auto; margin-top: 8px;
+      background: #090811; border: 1px solid var(--line); border-radius: 11px;
+      padding: 10px; font-size: 12px; color: var(--muted); max-height: 220px; overflow: auto; margin-top: 8px;
+    }
+    .ocr-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; margin-top: 10px; }
+    .ocr-thumb { background: #090811; border: 1px solid var(--line); border-radius: 10px; padding: 6px; font-size: 11px; }
+    .ocr-thumb img { width: 100%; height: 86px; object-fit: cover; border-radius: 7px; display: block; margin-bottom: 5px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 3, 9, 0.78); backdrop-filter: blur(6px);
+      display: none; place-items: center; z-index: 80; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(760px, 100%); background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 16px; max-height: 86vh; overflow: auto;
     }
     @media print {
-      .topbar, .no-print { display: none !important; }
+      .ticker, .topbar, .hero, .no-print, .modal-backdrop { display: none !important; }
       .view { display: none !important; }
       #view-report { display: block !important; }
       .sheet { min-width: 0; width: 100%; border: none; }
@@ -105,43 +151,89 @@
   </style>
 </head>
 <body>
+  <div class="ticker">
+    <span>Server: <b id="tServer">Barry ME</b></span>
+    <span>Date: <b id="tDate">27/12/2026</b></span>
+    <span>Records: <b id="tCount">0</b></span>
+    <span>Weekly Sum: <b id="tWeekly">0</b></span>
+    <span>Avg Rating: <b id="tAvg">0.00</b></span>
+  </div>
+
   <header class="topbar no-print">
-    <div class="brand"><div class="mark">SS</div><span>Staff Studio</span></div>
+    <div class="brand">
+      <div class="mark">SS</div>
+      <span>Staff Studio</span>
+      <span class="pill" id="modePill">Moderator</span>
+    </div>
     <nav class="tabs">
       <button class="tab active" data-v="report">التقرير</button>
-      <button class="tab" data-v="data">البيانات</button>
-      <button class="tab" data-v="ocr">OCR</button>
-      <button class="tab" data-v="excel">Excel</button>
+      <button class="tab" data-v="roster">الأعضاء</button>
+      <button class="tab" data-v="ocr">OCR المتقدم</button>
+      <button class="tab" data-v="templates">القوالب (16)</button>
+      <button class="tab" data-v="excel">Excel &amp; JSON</button>
+      <button class="tab" id="btnOpenModal">نافذة الكليشة</button>
     </nav>
   </header>
 
   <main class="wrap">
-    <!-- خانة التقرير -->
+    <section class="hero no-print">
+      <div>
+        <span class="pill ok">Suite Pro • Tab Isolated</span>
+        <h1>لوحة إدارة وتقارير الطاقم</h1>
+        <p>قفل اتجاه الأسماء LTR، استخراج [Weekly] مع معالجة صور، وربط مباشر مع Excel.</p>
+      </div>
+      <div class="btns">
+        <button class="btn" id="btnSortDesc">فرز تنازلي</button>
+        <button class="btn gold" id="btnUndo">تراجع (Undo)</button>
+        <button class="btn primary" id="btnPng">حفظ PNG</button>
+        <button class="btn" id="btnPdf">PDF</button>
+      </div>
+    </section>
+
+    <!-- نافذة التقرير -->
     <section class="view active" id="view-report">
       <div class="card no-print">
-        <div class="mode-pills">
+        <div class="mode-bar">
           <button class="mode-btn active" data-mode="moderator">Moderator</button>
           <button class="mode-btn" data-mode="administrator">Administrator</button>
-          <button class="mode-btn" data-mode="responsible">Responsible</button>
+          <button class="mode-btn" data-mode="responsible">Responsible Weekly</button>
         </div>
         <div class="grid">
-          <label>السيرفر <input id="srv" value="Barry ME" /></label>
+          <label>السيرفر
+            <select id="srv">
+              <option value="Barry ME">Barry ME</option>
+              <option value="Laguna">Laguna</option>
+              <option value="Lomita">Lomita</option>
+            </select>
+          </label>
           <label>التاريخ <input id="dt" value="27/12/2026" /></label>
           <label>الهدف الأسبوعي <input id="goal" type="number" value="100" min="1" /></label>
-          <label>بحث <input id="q" placeholder="Omer / SN.Helper" /></label>
+          <label>بحث بالاسم <input id="q" placeholder="Omer / SN.Helper" /></label>
+          <label>كثافة الصفوف
+            <select id="density">
+              <option value="9px">متوازن</option>
+              <option value="6px">مضغوط</option>
+              <option value="13px">مريح</option>
+            </select>
+          </label>
         </div>
-        <div class="row-btns">
-          <button class="btn primary" id="btnPng">حفظ PNG</button>
-          <button class="btn" id="btnPdf">طباعة PDF</button>
-          <button class="btn" id="btnCopy">نسخ كليشة Discord</button>
-        </div>
+      </div>
+
+      <div class="kpis no-print">
+        <div class="kpi"><small>العدد النشط</small><strong id="kCount">0</strong></div>
+        <div class="kpi"><small>مجموع الأسبوعي</small><strong id="kWeekly">0</strong></div>
+        <div class="kpi"><small>متوسط التقييم</small><strong id="kRating">0.00</strong></div>
+        <div class="kpi"><small>المكتملون للهدف</small><strong id="kGoal">0</strong></div>
       </div>
 
       <div class="sheet-wrap">
         <article class="sheet" id="sheet">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong id="sheetTitle" style="font-size:18px;">Helper Barry</strong>
-            <span id="sheetMeta" style="font-size:12px;color:var(--muted);">Barry ME • 27/12/2026</span>
+          <div class="card-head">
+            <div>
+              <h2 id="sheetTitle" class="card-title" style="font-size:19px;">Helper Barry ME</h2>
+              <small id="sheetMeta" style="color:var(--muted);">Barry ME • 27/12/2026</small>
+            </div>
+            <span class="pill gold" id="sheetGoalPill">Goal: 100</span>
           </div>
           <table>
             <thead id="thead"></thead>
@@ -151,15 +243,16 @@
       </div>
 
       <div class="card no-print" style="margin-top:12px;">
-        <canvas id="canvasOut" width="1160" height="280" style="width:100%;border-radius:10px;"></canvas>
+        <div class="card-head"><h3 class="card-title">معاينة Canvas (LTR)</h3><span class="pill">PNG Ready</span></div>
+        <canvas id="canvasOut" width="1200" height="280" style="width:100%;border-radius:12px;"></canvas>
       </div>
     </section>
 
-    <!-- خانة البيانات (Moderator + Administrator + Responsible) -->
-    <section class="view" id="view-data">
+    <!-- نافذة الأعضاء -->
+    <section class="view" id="view-roster">
       <div class="card">
-        <strong>إضافة / تحديث سريع</strong>
-        <div class="grid" style="margin-top:8px;">
+        <div class="card-head"><h3 class="card-title">إضافة أو تحديث عضو</h3><span class="pill">LTR Locked</span></div>
+        <div class="grid">
           <label>الرتبة
             <select id="rankInp">
               <option value="Helper">Helper</option>
@@ -168,81 +261,174 @@
               <option value="Administrator">Administrator</option>
             </select>
           </label>
-          <label>الاسم (LTR) <input id="nameInp" placeholder="Omer" style="direction:ltr;text-align:left;" /></label>
+          <label>الاسم <input id="nameInp" placeholder="Omer" style="direction:ltr;text-align:left;" /></label>
           <label>Rating <input id="ratingInp" type="number" step="0.01" value="4.85" /></label>
           <label>Weekly <input id="weeklyInp" type="number" value="95" /></label>
           <label>Flagged <input id="flagInp" type="number" value="12" /></label>
           <label>Time <input id="timeInp" value="11h" /></label>
         </div>
-        <div class="row-btns"><button class="btn primary" id="btnAdd">حفظ في القائمة</button></div>
+        <div class="btns" style="margin-top:10px;">
+          <button class="btn primary" id="btnAdd">حفظ العضو</button>
+          <button class="btn" id="btnDedupe">إزالة التكرار</button>
+        </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <strong>Moderator / Staff (Name | Rating | Weekly | Flagged | Time | Total)</strong>
+          <div class="card-head"><h3 class="card-title">Moderator / Staff</h3><span class="pill ok">Live</span></div>
           <textarea id="modRaw"></textarea>
         </div>
         <div class="card">
-          <strong>Administrator (Admin | Rating | Weekly | Flagged | Time | Total)</strong>
+          <div class="card-head"><h3 class="card-title">Administrator</h3><span class="pill">Live</span></div>
           <textarea id="admRaw"></textarea>
         </div>
       </div>
 
       <div class="card">
-        <strong>Responsible (Admin | TotalAvg | WeeklyAvg | TotalCalls | WeekCalls | Flags | WeekFlags | TimeH | Meeting | Tickets | Status)</strong>
+        <div class="card-head"><h3 class="card-title">Responsible Weekly</h3><span class="pill gold">11 Fields</span></div>
         <textarea id="respRaw"></textarea>
       </div>
     </section>
 
-    <!-- خانة OCR -->
+    <!-- نافذة OCR المتقدم -->
     <section class="view" id="view-ocr">
       <div class="card">
-        <strong>استخراج [Weekly] من صور Admin Panel</strong>
-        <div class="row-btns">
-          <label class="btn primary">اختيار صور <input type="file" id="ocrFiles" accept="image/*" multiple hidden /></label>
-          <button class="btn" id="btnOcr">بدء الاستخراج</button>
+        <div class="card-head"><h3 class="card-title">استخراج [Weekly] الدقيق من صور Admin Panel</h3><span class="pill ok">Pre-Processed</span></div>
+        <div class="grid" style="margin-bottom:10px;">
+          <label>معالجة الصورة قبل القراءة
+            <select id="ocrEnhance">
+              <option value="contrast">تباين عالي + رمادي (الأدق)</option>
+              <option value="raw">الصورة الأصلية</option>
+            </select>
+          </label>
+          <label>الهدف عند الاستخراج
+            <select id="ocrTarget">
+              <option value="modRaw">Moderator / Staff</option>
+              <option value="admRaw">Administrator</option>
+            </select>
+          </label>
         </div>
-        <div class="log" id="ocrLog">جاهز لقراءة Weekly average rating: X.XX [Y].</div>
+        <div class="btns">
+          <label class="btn primary">اختيار صور <input type="file" id="ocrFiles" accept="image/*" multiple hidden /></label>
+          <button class="btn gold" id="btnOcrRun">بدء الاستخراج</button>
+          <button class="btn" id="btnOcrClear">تفريغ الطابور</button>
+        </div>
+        <div class="ocr-preview-grid" id="ocrThumbs"></div>
+        <div class="log" id="ocrLog">جاهز لقراءة Weekly average rating: X.XX [Y] أو [Weekly: Y].</div>
       </div>
     </section>
 
-    <!-- خانة Excel -->
-    <section class="view" id="view-excel">
+    <!-- نافذة القوالب -->
+    <section class="view" id="view-templates">
       <div class="card">
-        <strong>استيراد وتصدير Excel (.xlsx / .csv)</strong>
-        <div class="row-btns">
-          <label class="btn primary">استيراد Excel/CSV <input type="file" id="xlsIn" accept=".xlsx,.xls,.csv" hidden /></label>
-          <button class="btn" id="btnXlsOut">تصدير Excel (.xlsx)</button>
-          <button class="btn" id="btnCsvOut">تصدير CSV</button>
+        <div class="card-head"><h3 class="card-title">القوالب البصرية (16)</h3><span class="pill">Instant</span></div>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </div>
+    </section>
+
+    <!-- نافذة Excel & JSON -->
+    <section class="view" id="view-excel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Excel (.xlsx / .csv)</h3><span class="pill ok">SheetJS</span></div>
+          <div class="btns">
+            <label class="btn primary">استيراد Excel/CSV <input type="file" id="xlsIn" accept=".xlsx,.xls,.csv" hidden /></label>
+            <button class="btn" id="btnXlsOut">تصدير Excel (.xlsx)</button>
+            <button class="btn" id="btnCsvOut">تصدير CSV</button>
+          </div>
+          <div class="log" id="xlsLog">يتم التصدير والاستيراد حسب الوضع النشط.</div>
         </div>
-        <div class="log" id="xlsLog">يتم التصدير والاستيراد حسب الوضع النشط (Moderator / Administrator / Responsible).</div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">نسخة احتياطية JSON</h3><span class="pill gold">Backup</span></div>
+          <div class="btns">
+            <button class="btn primary" id="btnJsonOut">تصدير JSON</button>
+            <label class="btn">استيراد JSON <input type="file" id="jsonIn" accept=".json" hidden /></label>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- نافذة الكليشة المنبثقة -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="card-head">
+        <h3 class="card-title">كليشة Discord الجاهزة</h3>
+        <button class="btn" id="btnCloseModal">إغلاق</button>
+      </div>
+      <textarea id="discordText" readonly></textarea>
+      <div class="btns" style="margin-top:10px;">
+        <button class="btn primary" id="btnCopyModal">نسخ الكليشة</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORE_KEY = "staff_studio_clean_v2";
+    const KEY = "staff_studio_suite_pro_v1";
+    const TEMPLATES = [
+      ["EuizHost Violet", "#110f1d", "#1c1733", "rgba(124,58,237,0.24)"],
+      ["Obsidian Gold", "#12100c", "#292011", "rgba(245,158,11,0.20)"],
+      ["Emerald Night", "#0c1613", "#132c24", "rgba(16,185,129,0.20)"],
+      ["Cobalt Slate", "#0d1320", "#182640", "rgba(59,130,246,0.22)"],
+      ["Rose Noir", "#180d14", "#2e1625", "rgba(244,63,94,0.20)"],
+      ["Cyan Grid", "#0a151b", "#122b38", "rgba(6,182,212,0.20)"],
+      ["Plum Royal", "#160c1f", "#2d1542", "rgba(168,85,247,0.24)"],
+      ["Amber Ops", "#14110b", "#2a2212", "rgba(217,119,6,0.22)"],
+      ["Indigo Glass", "#0e1024", "#1b204a", "rgba(99,102,241,0.22)"],
+      ["Crimson Vault", "#170b0e", "#2e131b", "rgba(220,38,38,0.20)"],
+      ["Teal Pulse", "#0b1616", "#132e2e", "rgba(20,184,166,0.20)"],
+      ["Midnight Mint", "#0a1714", "#123029", "rgba(52,211,153,0.18)"],
+      ["Ivory Print", "#f8fafc", "#0f172a", "rgba(79,70,229,0.12)"],
+      ["Sand Paper", "#faf7f2", "#3f3a34", "rgba(180,83,9,0.12)"],
+      ["Mint Sheet", "#f0fdf4", "#14532d", "rgba(22,163,74,0.12)"],
+      ["Arctic Clean", "#ffffff", "#1e293b", "rgba(14,165,233,0.12)"]
+    ];
+
     let mode = "moderator";
+    let tplIdx = 0;
     let ocrQueue = [];
+    let undoStack = [];
     const $ = id => document.getElementById(id);
 
-    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    const pushUndo = () => {
+      undoStack.push({ mod: $("modRaw").value, adm: $("admRaw").value, resp: $("respRaw").value });
+      if (undoStack.length > 25) undoStack.shift();
+    };
+
+    document.querySelectorAll(".tab[data-v]").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab[data-v]").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      b.classList.add("active");
-      $("view-" + b.dataset.v).classList.add("active");
+      btn.classList.add("active");
+      $("view-" + btn.dataset.v).classList.add("active");
     }));
 
-    document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
-      mode = b.dataset.mode;
-      document.querySelectorAll(".mode-btn").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll(".mode-btn").forEach(btn => btn.addEventListener("click", () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
       render();
     }));
 
-    function parseSimple(rawId) {
+    $("btnOpenModal").addEventListener("click", () => { buildDiscord(); $("modalBackdrop").classList.add("open"); });
+    $("btnCloseModal").addEventListener("click", () => $("modalBackdrop").classList.remove("open"));
+    $("modalBackdrop").addEventListener("click", e => { if (e.target === $("modalBackdrop")) $("modalBackdrop").classList.remove("open"); });
+
+    function buildTpls() {
+      $("tplGrid").innerHTML = TEMPLATES.map((t, i) => `
+        <button type="button" class="tpl-item ${i === tplIdx ? "active" : ""}" data-i="${i}">
+          <div style="height:26px;border-radius:8px;background:${t[1]};border:1px solid ${t[2]};margin-bottom:6px;"></div>
+          <strong>${i + 1}. ${t[0]}</strong>
+        </button>
+      `).join("");
+      $("tplGrid").querySelectorAll(".tpl-item").forEach(el => el.addEventListener("click", () => {
+        tplIdx = Number(el.dataset.i);
+        buildTpls(); render();
+      }));
+    }
+
+    function parseSimple(id) {
       const q = ($("q").value || "").trim().toLowerCase();
-      return $(rawId).value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const [name="", r="0", w="0", f="0", t="0h", tot="0"] = line.split("|").map(x => x.trim());
+      return $(id).value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const [name = "", r = "0", w = "0", f = "0", t = "0h", tot = "0"] = line.split("|").map(x => x.trim());
         return { name, rating: +r || 0, weekly: parseInt(w, 10) || 0, flagged: parseInt(f, 10) || 0, time: t || "0h", total: parseInt(tot, 10) || 0 };
       }).filter(x => !q || x.name.toLowerCase().includes(q));
     }
@@ -250,7 +436,7 @@
     function parseResp() {
       const q = ($("q").value || "").trim().toLowerCase();
       return $("respRaw").value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const [admin="", tAvg="0", wAvg="0", tCalls="0", wCalls="0", flags="0", wFlags="0", timeH="0", meeting="true", dTix="0", status="Good"] = line.split("|").map(x => x.trim());
+        const [admin = "", tAvg = "0", wAvg = "0", tCalls = "0", wCalls = "0", flags = "0", wFlags = "0", timeH = "0", meeting = "true", dTix = "0", status = "Good"] = line.split("|").map(x => x.trim());
         const tc = parseInt(tCalls, 10) || 0, wf = parseInt(wFlags, 10) || 0;
         return {
           admin, tAvg: +tAvg || 0, wAvg: +wAvg || 0, tCalls: tc, wCalls: parseInt(wCalls, 10) || 0,
@@ -260,35 +446,100 @@
       }).filter(x => !q || x.admin.toLowerCase().includes(q));
     }
 
+    function preprocessImage(file, modeEnhance) {
+      return new Promise(resolve => {
+        if (modeEnhance === "raw") return resolve(file);
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const scale = img.width < 1200 ? 1.6 : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          const ctx = c.getContext("2d");
+          ctx.filter = "grayscale(100%) contrast(165%) brightness(108%)";
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          c.toBlob(b => resolve(b || file), "image/png");
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    }
+
+    function parseOcrText(text) {
+      const flat = String(text || "").replace(/\s+/g, " ");
+      const m =
+        flat.match(/Weekly\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*[\[\(]\s*(\d+)\s*[\]\)]/i) ||
+        flat.match(/rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*.*?\[\s*(\d+)\s*\]/i);
+      if (!m) return null;
+      const nick = (flat.match(/\b(?:SN\.?Helper|Helper|Moderator|Administrator)\s+[A-Za-z0-9_.-]+\b/i)?.[0] || "Helper Member").trim();
+      return { name: nick, rating: parseFloat(m[1].replace(",", ".")) || 0, weekly: parseInt(m[2], 10) || 0 };
+    }
+
     function drawCanvas(rows, isResp) {
       const c = $("canvasOut"), ctx = c.getContext("2d");
+      const t = TEMPLATES[tplIdx];
+      const isLight = t[1].startsWith("#f") || t[1] === "#ffffff";
       c.height = Math.max(120, 44 + rows.length * 34);
-      ctx.fillStyle = "#110f1d"; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = t[1]; ctx.fillRect(0, 0, c.width, c.height);
       rows.forEach((r, i) => {
         const y = 18 + i * 34;
-        ctx.fillStyle = "rgba(124,58,237,0.22)"; ctx.fillRect(16, y, 420, 26);
-        ctx.fillStyle = "#f5f3ff"; ctx.font = "bold 13px sans-serif";
+        ctx.fillStyle = t[3]; ctx.fillRect(16, y, 450, 26);
+        ctx.fillStyle = isLight ? "#0f172a" : "#f5f3ff";
+        ctx.font = "bold 13px sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(`${i + 1}. ${isResp ? r.admin : r.name}`, 26, y + 17);
+        ctx.fillText(`${i + 1}. ${isResp ? r.admin : r.name}`, 28, y + 17);
         ctx.textAlign = "right";
         ctx.fillText(isResp ? `Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.status}` : `★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`, c.width - 20, y + 17);
       });
     }
 
+    function buildDiscord() {
+      const srv = $("srv").value;
+      const rows = mode === "responsible" ? parseResp() : parseSimple(mode === "administrator" ? "admRaw" : "modRaw");
+      $("discordText").value = rows.map((r, i) => mode === "responsible"
+        ? `${i+1}. [${srv}] ${r.admin} | Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.status}`
+        : `${i+1}. [${srv}] ${r.name} | ★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`
+      ).join("\n");
+    }
+
     function render() {
-      const srv = $("srv").value.trim() || "Barry ME";
-      const dt = $("dt").value.trim() || "27/12/2026";
+      const t = TEMPLATES[tplIdx];
+      const isLight = t[1].startsWith("#f") || t[1] === "#ffffff";
+      document.documentElement.style.setProperty("--sheet-bg", t[1]);
+      document.documentElement.style.setProperty("--th-bg", t[2]);
+      document.documentElement.style.setProperty("--shade", t[3]);
+      document.documentElement.style.setProperty("--row-pad", $("density").value);
+      $("sheet").style.color = isLight ? "#0f172a" : "#f5f3ff";
+
+      const srv = $("srv").value, dt = $("dt").value || "27/12/2026";
       const goal = Math.max(1, parseInt($("goal").value, 10) || 100);
+      $("modePill").textContent = mode;
+      $("tServer").textContent = srv; $("tDate").textContent = dt;
       $("sheetMeta").textContent = `${srv} • ${dt}`;
+      $("sheetGoalPill").textContent = `Goal: ${goal}`;
 
       if (mode === "responsible") {
         const rows = parseResp();
+        const sumW = rows.reduce((s, x) => s + x.wCalls, 0);
+        const avg = rows.length ? (rows.reduce((s, x) => s + x.wAvg, 0) / rows.length).toFixed(2) : "0.00";
+        $("tCount").textContent = $("kCount").textContent = rows.length;
+        $("tWeekly").textContent = $("kWeekly").textContent = sumW;
+        $("tAvg").textContent = $("kRating").textContent = avg;
+        $("kGoal").textContent = rows.filter(x => x.meeting).length;
         $("sheetTitle").textContent = `Responsible Weekly — ${srv}`;
         $("thead").innerHTML = "<tr><th>#</th><th class='name-col'>Admin</th><th>Total Avg</th><th>Weekly Avg</th><th>Total Calls</th><th>Week Calls</th><th>Flags</th><th>Week Flags</th><th>Flag %</th><th>Time (h)</th><th>Meeting</th><th>Tickets</th><th>Status</th></tr>";
         $("tbody").innerHTML = rows.map((r, i) => `<tr><td>${i+1}</td><td class="name-col"><bdi class="name-box">${r.admin}</bdi></td><td>${r.tAvg.toFixed(2)}</td><td>${r.wAvg.toFixed(2)}</td><td>${r.tCalls}</td><td>${r.wCalls}</td><td>${r.flags}</td><td>${r.wFlags}</td><td>${r.flagPct}%</td><td>${r.timeH}</td><td>${r.meeting?"✓":"No"}</td><td>${r.dTix}</td><td>${r.status}</td></tr>`).join("");
         drawCanvas(rows, true);
       } else {
         const rows = parseSimple(mode === "administrator" ? "admRaw" : "modRaw");
+        const sumW = rows.reduce((s, x) => s + x.weekly, 0);
+        const avg = rows.length ? (rows.reduce((s, x) => s + x.rating, 0) / rows.length).toFixed(2) : "0.00";
+        $("tCount").textContent = $("kCount").textContent = rows.length;
+        $("tWeekly").textContent = $("kWeekly").textContent = sumW;
+        $("tAvg").textContent = $("kRating").textContent = avg;
+        $("kGoal").textContent = rows.filter(x => x.weekly >= goal).length;
         $("sheetTitle").textContent = mode === "administrator" ? `Administrator — ${srv}` : `Helper ${srv}`;
         $("thead").innerHTML = mode === "administrator"
           ? "<tr><th>#</th><th class='name-col'>Admin</th><th>Rating</th><th>Weekly</th><th>Flagged</th><th>Time</th><th>Total</th></tr>"
@@ -300,48 +551,92 @@
         }).join("");
         drawCanvas(rows, false);
       }
-
-      localStorage.setItem(STORE_KEY, JSON.stringify({
-        srv, dt, goal, mode, mod: $("modRaw").value, adm: $("admRaw").value, resp: $("respRaw").value
-      }));
+      buildDiscord();
+      localStorage.setItem(KEY, JSON.stringify({ srv, dt, goal, mode, tplIdx, density: $("density").value, mod: $("modRaw").value, adm: $("admRaw").value, resp: $("respRaw").value }));
     }
 
     $("btnAdd").addEventListener("click", () => {
       const n = $("nameInp").value.trim(); if (!n) return;
+      pushUndo();
       const clean = n.replace(/^(SN\.?Helper|Helper|Moderator|Administrator)\s+/i, "").trim();
       const full = `${$("rankInp").value} ${clean}`;
       const line = `${full} | ${$("ratingInp").value} | ${$("weeklyInp").value} | ${$("flagInp").value} | ${$("timeInp").value} | 0`;
-      const targetId = mode === "administrator" ? "admRaw" : "modRaw";
-      const lines = $(targetId).value.split("\n").filter(Boolean);
+      const id = mode === "administrator" ? "admRaw" : "modRaw";
+      const lines = $(id).value.split("\n").filter(Boolean);
       const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
       if (idx >= 0) lines[idx] = line; else lines.push(line);
-      $(targetId).value = lines.join("\n");
-      $("nameInp").value = ""; render();
+      $(id).value = lines.join("\n"); $("nameInp").value = ""; render();
+    });
+
+    $("btnDedupe").addEventListener("click", () => {
+      pushUndo();
+      const id = mode === "administrator" ? "admRaw" : "modRaw";
+      const map = new Map();
+      $(id).value.split("\n").map(l => l.trim()).filter(Boolean).forEach(line => {
+        const p = line.split("|").map(x => x.trim());
+        const key = (p[0] || "").toLowerCase();
+        const w = parseInt(p[2], 10) || 0;
+        const prev = map.get(key);
+        if (!prev || w > prev.w) map.set(key, { w, line });
+      });
+      $(id).value = Array.from(map.values()).map(x => x.line).join("\n");
+      render();
+    });
+
+    $("btnSortDesc").addEventListener("click", () => {
+      pushUndo();
+      if (mode === "responsible") {
+        const rows = parseResp().sort((a, b) => b.wCalls - a.wCalls);
+        $("respRaw").value = rows.map(r => `${r.admin} | ${r.tAvg} | ${r.wAvg} | ${r.tCalls} | ${r.wCalls} | ${r.flags} | ${r.wFlags} | ${r.timeH} | ${r.meeting} | ${r.dTix} | ${r.status}`).join("\n");
+      } else {
+        const id = mode === "administrator" ? "admRaw" : "modRaw";
+        const rows = parseSimple(id).sort((a, b) => b.weekly - a.weekly);
+        $(id).value = rows.map(r => `${r.name} | ${r.rating.toFixed(2)} | ${r.weekly} | ${r.flagged} | ${r.time} | ${r.total}`).join("\n");
+      }
+      render();
+    });
+
+    $("btnUndo").addEventListener("click", () => {
+      const prev = undoStack.pop(); if (!prev) return;
+      $("modRaw").value = prev.mod; $("admRaw").value = prev.adm; $("respRaw").value = prev.resp; render();
     });
 
     $("ocrFiles").addEventListener("change", e => {
-      ocrQueue.push(...Array.from(e.target.files || []));
+      const files = Array.from(e.target.files || []);
+      ocrQueue.push(...files);
+      $("ocrThumbs").innerHTML = ocrQueue.map(f => `<div class="ocr-thumb"><img src="${URL.createObjectURL(f)}" /><div>${f.name}</div></div>`).join("");
       $("ocrLog").textContent = `في الطابور: ${ocrQueue.length} صورة.`;
     });
 
-    $("btnOcr").addEventListener("click", async () => {
+    $("btnOcrClear").addEventListener("click", () => { ocrQueue = []; $("ocrThumbs").innerHTML = ""; $("ocrLog").textContent = "تم تفريغ الطابور."; });
+
+    $("btnOcrRun").addEventListener("click", async () => {
       if (!ocrQueue.length || typeof Tesseract === "undefined") return;
+      pushUndo();
+      const target = $("ocrTarget").value;
+      const enhance = $("ocrEnhance").value;
       while (ocrQueue.length) {
-        const f = ocrQueue.shift();
-        const res = await Tesseract.recognize(f, "eng");
-        const flat = (res.data.text || "").replace(/\s+/g, " ");
-        const m = flat.match(/Weekly\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*[\[\(]\s*(\d+)\s*[\]\)]/i);
-        if (m) {
-          const nick = (flat.match(/\b(?:SN\.?Helper|Helper|Moderator|Administrator)\s+[A-Za-z0-9_.-]+\b/i)?.[0] || "Helper Member").trim();
-          const targetId = mode === "administrator" ? "admRaw" : "modRaw";
-          $(targetId).value += `\n${nick} | ${parseFloat(m[1].replace(",",".")).toFixed(2)} | ${m[2]} | 0 | 0h | 0`;
-          $("ocrLog").innerHTML += `<div>✅ ${f.name}: <bdi dir="ltr">${nick}</bdi> [${m[2]}]</div>`;
+        const file = ocrQueue.shift();
+        const imgInput = await preprocessImage(file, enhance);
+        const res = await Tesseract.recognize(imgInput, "eng");
+        const rec = parseOcrText(res.data.text || "");
+        if (rec) {
+          $(target).value += `\n${rec.name} | ${rec.rating.toFixed(2)} | ${rec.weekly} | 0 | 0h | 0`;
+          $("ocrLog").innerHTML += `<div>✅ ${file.name}: <bdi dir="ltr">${rec.name}</bdi> — Rating ${rec.rating.toFixed(2)} [${rec.weekly}]</div>`;
         } else {
-          $("ocrLog").innerHTML += `<div>⚠️ ${f.name}: لم يُعثر على [Weekly]</div>`;
+          $("ocrLog").innerHTML += `<div>⚠️ ${file.name}: لم يُعثر على [Weekly]</div>`;
         }
         render();
       }
     });
+
+    $("btnPng").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = $("canvasOut").toDataURL("image/png");
+      a.download = `${$("srv").value}_${mode}.png`; a.click();
+    });
+    $("btnPdf").addEventListener("click", () => window.print());
+    $("btnCopyModal").addEventListener("click", () => navigator.clipboard?.writeText($("discordText").value));
 
     $("btnXlsOut").addEventListener("click", () => {
       if (typeof XLSX === "undefined") return;
@@ -349,7 +644,7 @@
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), mode);
       XLSX.writeFile(wb, `staff_${mode}_${Date.now()}.xlsx`);
-      $("xlsLog").textContent = "✅ تم تصدير ملف Excel.";
+      $("xlsLog").textContent = "✅ تم تصدير Excel.";
     });
 
     $("btnCsvOut").addEventListener("click", () => {
@@ -362,8 +657,8 @@
 
     $("xlsIn").addEventListener("change", async e => {
       const f = e.target.files?.[0]; if (!f || typeof XLSX === "undefined") return;
-      const buf = await f.arrayBuffer();
-      const wb = XLSX.read(buf, { type: "array" });
+      pushUndo();
+      const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
       const data = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
       const lines = data.map(r => Object.values(r).join(" | "));
       if (mode === "responsible") $("respRaw").value = lines.join("\n");
@@ -373,22 +668,26 @@
       render();
     });
 
-    $("btnPng").addEventListener("click", () => {
+    $("btnJsonOut").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = $("canvasOut").toDataURL("image/png");
-      a.download = `${$("srv").value}_${mode}.png`; a.click();
-    });
-    $("btnPdf").addEventListener("click", () => window.print());
-    $("btnCopy").addEventListener("click", () => {
-      const rows = mode === "responsible" ? parseResp() : parseSimple(mode === "administrator" ? "admRaw" : "modRaw");
-      const txt = rows.map((r, i) => mode === "responsible"
-        ? `${i+1}. ${r.admin} | Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.status}`
-        : `${i+1}. ${r.name} | ★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`
-      ).join("\n");
-      navigator.clipboard?.writeText(txt);
+      a.href = URL.createObjectURL(new Blob([localStorage.getItem(KEY) || "{}"], { type: "application/json" }));
+      a.download = `staff_studio_${Date.now()}.json`; a.click();
     });
 
-    ["srv", "dt", "goal", "q", "modRaw", "admRaw", "respRaw"].forEach(id => $(id).addEventListener("input", render));
+    $("jsonIn").addEventListener("change", async e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      pushUndo();
+      const s = JSON.parse(await f.text());
+      if (s.mod) $("modRaw").value = s.mod;
+      if (s.adm) $("admRaw").value = s.adm;
+      if (s.resp) $("respRaw").value = s.resp;
+      if (s.srv) $("srv").value = s.srv;
+      if (s.dt) $("dt").value = s.dt;
+      if (s.goal) $("goal").value = s.goal;
+      render();
+    });
+
+    ["srv", "dt", "goal", "q", "density", "modRaw", "admRaw", "respRaw"].forEach(id => $(id).addEventListener("input", render));
 
     $("modRaw").value = [
       "Helper Aboood | 5.00 | 5 | 0 | 2h | 120",
@@ -397,17 +696,20 @@
     $("admRaw").value = "Administrator Razan | 4.89 | 75 | 7 | 13h | 1200";
     $("respRaw").value = "Ayob | 4.86 | 4.91 | 3809 | 159 | 128 | 3 | 21 | true | 38 | Perfect";
 
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (saved) {
       $("srv").value = saved.srv || "Barry ME";
       $("dt").value = saved.dt || "27/12/2026";
       $("goal").value = saved.goal || 100;
+      $("density").value = saved.density || "9px";
       mode = saved.mode || "moderator";
+      tplIdx = saved.tplIdx || 0;
       if (saved.mod) $("modRaw").value = saved.mod;
       if (saved.adm) $("admRaw").value = saved.adm;
       if (saved.resp) $("respRaw").value = saved.resp;
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
     }
+    buildTpls();
     render();
   </script>
 </body>
