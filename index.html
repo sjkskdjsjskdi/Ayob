@@ -3,2895 +3,558 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff Studio v8 — Unified Multi-Page Suite</title>
+  <title>Staff Studio — Clean Suite</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg: #050911;
-      --panel: #0c1424;
-      --panel-2: #132038;
-      --panel-3: #1b2c4b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.22);
-      --primary: #0ea5e9;
-      --accent: #f59e0b;
-      --shade: rgba(14, 165, 233, 0.22);
-      --sheet-bg: #0b1324;
-      --banner-bg: linear-gradient(120deg, #0f172a, #0369a1);
-      --th-bg: #0f172a;
-      --th-fg: #ffffff;
-      --row-pad: 8px;
-      --font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      --ok: #22c55e;
-      --mid: #eab308;
-      --low: #ef4444;
+      --bg: #07060d;
+      --surface: #110f1d;
+      --surface-2: #18142b;
+      --line: rgba(167, 139, 250, 0.22);
+      --text: #f5f3ff;
+      --muted: #a8a0c7;
+      --purple: #7c3aed;
+      --purple-glow: rgba(124, 58, 237, 0.28);
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --shade: rgba(124, 58, 237, 0.22);
+      --sheet-bg: #110f1d;
+      --th-bg: #1c1733;
+      --row-pad: 9px;
+      --font: "Cairo", "Tajawal", system-ui, Tahoma, sans-serif;
     }
-
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; min-height: 100vh; }
     body {
-      font-family: var(--font-family);
-      background: radial-gradient(circle at top right, rgba(14,165,233,0.14), var(--bg) 55%);
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
       color: var(--text);
+      background: radial-gradient(circle at 50% -10%, var(--purple-glow), var(--bg) 55%);
+    }
+    .ticker {
+      background: #0b0914;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--muted);
       display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-
-    /* Sidebar */
-    .sidebar {
-      width: 272px; flex-shrink: 0;
-      background: linear-gradient(180deg, var(--panel), #070d19);
-      border-left: 1px solid var(--line);
-      padding: 16px 12px;
-      display: flex; flex-direction: column; gap: 6px;
-      position: sticky; top: 0; height: 100vh; z-index: 90;
-      transition: transform 0.22s ease;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      padding: 8px 10px 16px; border-bottom: 1px solid var(--line); margin-bottom: 4px;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #050911; font-weight: 900; padding: 9px 12px; border-radius: 11px; font-size: 14px;
-    }
-    .nav-label { font-size: 10.5px; color: var(--muted); padding: 8px 10px 2px; font-weight: 800; }
-    .nav-btn {
-      width: 100%; text-align: right; border: 1px solid transparent;
-      background: transparent; color: var(--muted); padding: 10px 12px;
-      border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
-    }
-    .nav-btn:hover { background: var(--panel-2); color: var(--text); }
-    .nav-btn.active {
-      background: linear-gradient(90deg, rgba(14,165,233,0.24), rgba(245,158,11,0.14));
-      color: #fff; border-color: rgba(14,165,233,0.5);
-    }
-
-    /* Main Shell */
-    .shell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .ticker b { color: var(--text); }
     .topbar {
-      position: sticky; top: 0; z-index: 60;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: rgba(12, 20, 36, 0.94);
-      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 9, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
     }
-    .fixed-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .fixed-bar input { width: 148px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; }
-
-    .page-switch { display: flex; gap: 4px; background: var(--panel-2); padding: 4px; border-radius: 11px; border: 1px solid var(--line); }
-    .page-pill {
-      border: 0; background: transparent; color: var(--muted);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 12px;
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--purple), #4f46e5);
+      color: #fff; font-size: 13px;
     }
-    .page-pill.active { background: var(--primary); color: #fff; }
-
-    .btn {
-      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-      padding: 7px 12px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700;
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
     }
-    .btn.primary { background: var(--primary); border-color: transparent; color: #fff; }
-    .btn.accent { background: var(--accent); border-color: transparent; color: #050911; font-weight: 900; }
-
-    .view { display: none; padding: 16px; gap: 14px; flex-direction: column; }
-    .view.active { display: flex; }
-
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: #fff;
+      border-color: rgba(167, 139, 250, 0.55);
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 14px 40px; }
+    .hero { text-align: center; margin-bottom: 18px; }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; color: #ddd6fe;
+      background: rgba(124, 58, 237, 0.18); border: 1px solid var(--line);
+    }
+    .hero h1 { margin: 10px 0 6px; font-size: 26px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 13px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
     .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 15px; padding: 15px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      background: linear-gradient(180deg, var(--surface), #0d0b17);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
-    .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
-    label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .badge { font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .b-purple { background: rgba(124, 58, 237, 0.24); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.4); }
+    .b-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
     input, select, textarea {
-      width: 100%; background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 12.5px;
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
     }
-    textarea { min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.5; }
-
-    /* Dynamic Role Fields */
-    .role-extra-box {
-      margin-top: 12px; padding: 12px; border-radius: 12px;
-      border: 1px dashed rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.06);
-      display: none;
+    textarea { min-height: 170px; font-family: ui-monospace, monospace; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
     }
-    .role-extra-box.visible { display: block; }
-    .role-extra-title { font-size: 12.5px; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
-
-    /* 16 Template Visual Mockups */
-    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
-    .tpl-card {
-      border: 1px solid var(--line); border-radius: 14px; padding: 10px;
-      background: var(--panel-2); cursor: pointer; text-align: right; transition: 0.16s ease;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .tpl-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,158,11,0.4); }
-    .tpl-mini {
-      border-radius: 10px; padding: 8px; border: 1px solid rgba(255,255,255,0.14);
-      display: flex; flex-direction: column; gap: 5px;
-    }
-    .tpl-mini-head {
-      height: 15px; border-radius: 5px; display: flex; align-items: center;
-      justify-content: space-between; padding: 0 6px; font-size: 8px; font-weight: 800;
-    }
-    .tpl-mini-row { display: grid; grid-template-columns: 1.5fr 0.7fr 0.8fr; gap: 4px; align-items: center; }
-    .tpl-mini-cell { height: 8px; border-radius: 3px; }
-    .tpl-card strong { font-size: 13px; color: #fff; }
-    .tpl-card span { font-size: 11px; color: var(--muted); }
-
-    /* Report Sheet */
-    .stage { overflow-x: auto; padding-bottom: 8px; }
+    .btn.primary { background: var(--purple); border-color: transparent; }
+    .btn.ghost { background: transparent; }
+    .sheet-box { overflow-x: auto; }
     .sheet {
-      width: 1380px; margin: 0 auto; border-radius: 18px; padding: 20px;
-      background: var(--sheet-bg); border: 2px solid var(--primary); color: var(--text);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      min-width: 1040px;
+      background: var(--sheet-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
     }
-    body.mobile-sheet .sheet { width: 100%; min-width: 980px; }
-
-    .banner {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
-      padding: 15px 20px; border-radius: 13px; margin-bottom: 14px;
-      background: var(--banner-bg); color: #fff;
-    }
-    .banner h2 { margin: 0; font-size: 22px; }
-    .kpi-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .kpi { background: rgba(5,9,17,0.62); border: 1px solid rgba(255,255,255,0.16); padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; }
-
-    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     th, td {
-      padding: var(--row-pad) 8px; text-align: center;
-      border-bottom: 1px solid rgba(148,163,184,0.2); font-size: 12.5px; white-space: nowrap;
-      vertical-align: middle;
+      padding: var(--row-pad) 10px;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.14);
+      text-align: center;
+      font-size: 13px;
+      white-space: nowrap;
     }
-    th { background: var(--th-bg); color: var(--th-fg); font-weight: 800; }
-
-    /* إصلاح اتجاه الأسماء: LTR معزول ومحاذاة يسار في كل الصفحات بما فيها Moderator */
+    th { background: var(--th-bg); color: #ede9fe; font-weight: 800; }
     .ltr-cell {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
       font-weight: 800;
-      min-width: 230px;
+      min-width: 240px;
     }
-    .name-shade { background: var(--shade); border-radius: 7px; padding-left: 10px; }
-    .tag { display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 900; margin-right: 6px; color: #050911; }
-    .tag.hlp { background: #38bdf8; }
-    .tag.sn { background: #f59e0b; }
-    .tag.adm { background: #fb7185; }
-
-    .bar-bg { height: 5px; background: rgba(148,163,184,0.24); border-radius: 999px; overflow: hidden; margin-top: 4px; }
-    .bar-fg { height: 100%; }
-    .c-ok { color: var(--ok); font-weight: 800; }
-    .c-mid { color: var(--mid); font-weight: 800; }
-    .c-low { color: var(--low); font-weight: 800; }
-    .bg-ok { background: var(--ok); } .bg-mid { background: var(--mid); } .bg-low { background: var(--low); }
-
-    .pct-badge { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
-    .pct-perfect { background: #16a34a; }
-    .pct-good { background: #0284c7; }
-    .pct-warn { background: #d97706; }
-    .pct-dismiss { background: #dc2626; }
-    .pct-vac { background: #7c3aed; }
-    .total-row td { font-weight: 900; background: rgba(148,163,184,0.16); border-top: 2px solid var(--accent); }
-
-    .progress { height: 11px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid var(--line); }
-    .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.2s; }
-    .log { max-height: 210px; overflow: auto; background: var(--bg); padding: 11px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-    #canvasOut { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--sheet-bg); }
-
-    .menu-btn { display: none; }
-    @media (max-width: 960px) {
-      .menu-btn { display: inline-flex; }
-      .sidebar { position: fixed; right: 0; transform: translateX(100%); }
-      .sidebar.open { transform: translateX(0); }
+    .name-shade { background: var(--shade); border-radius: 8px; padding-left: 10px; }
+    .ok { color: #34d399; font-weight: 800; }
+    .mid { color: #fbbf24; font-weight: 800; }
+    .low { color: #f87171; font-weight: 800; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+    .tpl-item {
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+      background: var(--surface-2); cursor: pointer; text-align: right; color: var(--text);
     }
+    .tpl-item.active { border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35); }
+    .log {
+      background: #090811; border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px; font-size: 12px; color: var(--muted); max-height: 200px; overflow: auto;
+    }
+    .cta-banner {
+      margin-top: 22px; padding: 22px; border-radius: 18px; text-align: center;
+      background: linear-gradient(135deg, #4c1d95, #6d28d9 55%, #3730a3);
+      border: 1px solid rgba(221, 214, 254, 0.25);
+    }
+    footer {
+      margin-top: 34px; padding: 24px 16px; border-top: 1px solid var(--line);
+      background: #0a0912; color: var(--muted); font-size: 12.5px;
+    }
+    .foot-grid { max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .foot-grid h4 { margin: 0 0 6px; color: var(--text); font-size: 13.5px; }
     @media print {
-      .sidebar, .topbar { display: none !important; }
+      .ticker, .topbar, .hero, .cta-banner, footer, .no-print { display: none !important; }
       .view { display: none !important; }
-      #view-report { display: flex !important; padding: 0; }
-      .sheet { width: 100%; border: none; box-shadow: none; }
-      @page { size: A4 landscape; margin: 5mm; }
+      #view-report { display: block !important; }
+      .sheet { min-width: 0; width: 100%; border: none; }
     }
   </style>
 </head>
 <body>
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-badge">v8</div>
-      <div>
-        <strong>Staff Studio</strong>
-        <div style="font-size:11px;color:var(--muted)">موقع متكامل • 16 قالب</div>
-      </div>
-    </div>
-    <div class="nav-label">التقارير والتصميم</div>
-    <button class="nav-btn active" data-view="report">📊 لوحة التقرير النشطة</button>
-    <button class="nav-btn" data-view="templates">🎨 القوالب (16) والخطوط</button>
-    <div class="nav-label">البيانات والاستخراج</div>
-    <button class="nav-btn" data-view="ocr">🖼️ استخراج OCR المتقدم</button>
-    <button class="nav-btn" data-view="roster">👥 الأعضاء والتعديل المباشر</button>
-    <div class="nav-label">المشاركة والحفظ</div>
-    <button class="nav-btn" data-view="discord">💬 كليشات الديسكورد</button>
-    <button class="nav-btn" data-view="backup">💾 السيرفرات وJSON / CSV</button>
-  </aside>
+  <div class="ticker">
+    <span>Server: <b id="tServer">Barry ME</b></span>
+    <span>Date: <b id="tDate">27/12/2026</b></span>
+    <span>Staff: <b id="tCount">0</b></span>
+    <span>Weekly Total: <b id="tWeekly">0</b></span>
+  </div>
 
-  <div class="shell">
-    <header class="topbar">
-      <div class="fixed-bar">
-        <button class="btn menu-btn" id="btnMenu">☰</button>
-        <input id="serverFixed" value="Barry ME" placeholder="Server" title="Server ثابت" />
-        <input id="dateFixed" value="27/12/2026" placeholder="Date" title="Date ثابت" />
-        <div class="page-switch">
-          <button class="page-pill active" data-page="moderator">Moderator</button>
-          <button class="page-pill" data-page="administrator">Administrator</button>
-          <button class="page-pill" data-page="responsible">Responsible</button>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="btn" id="p8Undo">↩️</button>
-        <button type="button" class="btn" id="p8Redo">↪️</button>
-        <button type="button" class="btn" id="btnMobile">موبايل</button>
-        <button type="button" class="btn primary" id="btnPng">PNG</button>
-        <button type="button" class="btn accent" id="btnPrint">PDF (1/1)</button>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SS</div>
+      <div>Staff Studio <span class="badge b-purple" id="modeBadge">Moderator</span></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-view="report">التقرير</button>
+      <button class="tab-btn" data-view="roster">الأعضاء</button>
+      <button class="tab-btn" data-view="ocr">OCR</button>
+      <button class="tab-btn" data-view="templates">القوالب (16)</button>
+      <button class="tab-btn" data-view="export">التصدير</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero no-print">
+      <span class="pill">إدارة الطاقم • واجهة داكنة منظمة</span>
+      <h1>لوحة تقارير Staff Studio</h1>
+      <p>تنقل مباشر بين الخانات، ثبات اتجاه الأسماء LTR، وقراءة [Weekly] من صور Admin Panel.</p>
+    </section>
 
     <section class="view active" id="view-report">
-      <div class="card">
-        <h3>أدوات سريعة (بحث، فلترة، ومقارنة مع آخر مرجع)</h3>
+      <div class="card no-print" style="margin-bottom:14px;">
         <div class="grid-auto">
-          <label>بحث بالاسم / الرتبة <input id="v8Search" placeholder="مثال: Omer أو SN.Helper" /></label>
-          <label>فلترة الرتبة
-            <select id="v8RankFilter">
-              <option value="ALL">الكل</option>
-              <option value="Helper">Helper</option>
-              <option value="SN.Helper">SN.Helper</option>
-              <option value="Cm">Cm</option>
-              <option value="Moderator">Moderator</option>
-              <option value="Administrator">Administrator</option>
+          <label>السيرفر <input id="serverInp" value="Barry ME" /></label>
+          <label>التاريخ <input id="dateInp" value="27/12/2026" /></label>
+          <label>الوضع
+            <select id="modeSel">
+              <option value="moderator">Moderator</option>
+              <option value="administrator">Administrator</option>
+              <option value="responsible">Responsible Weekly</option>
             </select>
           </label>
-          <label>عنوان الفريق <input id="teamTitle" value="Helper Barry" /></label>
-          <label>المشرف <input id="modAuthor" value="Moderator Ayob" /></label>
-          <label>هدف التذاكر الأسبوعية <input id="targetWeekly" type="number" value="100" min="1" /></label>
-          <label>هدف الساعات الأسبوعية <input id="targetHours" type="number" value="10" min="1" /></label>
+          <label>هدف الأسبوعي <input id="targetInp" type="number" value="100" min="1" /></label>
+          <label>بحث بالاسم <input id="searchInp" placeholder="Omer / SN.Helper" /></label>
         </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
-          <button type="button" class="btn accent" id="v8Baseline">حفظ كمرجع مقارنة</button>
-          <button type="button" class="btn primary" id="v8CopyTop3">🏆 نسخ Top 3</button>
-          <button type="button" class="btn" id="v8SyncWeekly">🔄 مزامنة إلى Responsible</button>
-          <button type="button" class="btn" id="v8ExportHtml">تصدير HTML مستقل</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button class="btn primary" id="btnPng">حفظ PNG</button>
+          <button class="btn" id="btnPdf">طباعة PDF</button>
+          <button class="btn ghost" id="btnCopyDiscord">نسخ كليشة Discord</button>
         </div>
-        <div class="grid-auto" id="v8StatsGrid" style="margin-top:10px;"></div>
       </div>
 
-      <div class="stage">
+      <div class="sheet-box">
         <article class="sheet" id="sheet">
-          <div class="banner">
+          <div class="card-head" style="margin-bottom:12px;">
             <div>
-              <h2 id="sheetHeading">إحصائيات Helper Barry</h2>
-              <div id="sheetSub" style="font-size:12.5px;opacity:0.92">Server: Barry ME • Date: 27/12/2026</div>
+              <h2 id="sheetTitle" style="margin:0;font-size:20px;">Helper Barry</h2>
+              <div id="sheetMeta" style="font-size:12px;color:var(--muted);">Barry ME • 27/12/2026</div>
             </div>
-            <div class="kpi-row" id="kpiRow"></div>
+            <span class="badge b-green" id="sheetGoalBadge">Goal: 100</span>
           </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead id="thead"></thead>
-              <tbody id="tbody"></tbody>
-              <tfoot id="tfoot"></tfoot>
-            </table>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;opacity:0.85">
-            <span id="footAuthor">Moderator Ayob • BARRY ME</span>
-            <span>🟢 مكتمل • 🟡 متوسط • 🔴 بعيد</span>
-            <span>Page 1 of 1</span>
-          </div>
+          <table>
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
         </article>
       </div>
 
-      <div class="card">
-        <h3>معاينة الصورة المباشرة (Canvas — الأسماء LTR)</h3>
-        <canvas id="canvasOut" width="1380" height="460"></canvas>
+      <div class="card no-print" style="margin-top:14px;">
+        <div class="card-title">معاينة Canvas (LTR)</div>
+        <canvas id="canvasOut" width="1200" height="320" style="width:100%;border-radius:12px;"></canvas>
       </div>
     </section>
 
-    <section class="view" id="view-templates">
-      <div class="card">
-        <h3>الخطوط والألوان وتظليل الأسماء</h3>
-        <div class="grid-auto" style="margin-bottom:14px;">
-          <label>نوع الخط
-            <select id="fontSelect">
-              <option value='system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif'>System Clean</option>
-              <option value='"Cairo", "Tajawal", Tahoma, sans-serif'>Cairo / Tajawal</option>
-              <option value='Georgia, "Times New Roman", serif'>Editorial Serif</option>
-              <option value='ui-monospace, SFMono-Regular, Menlo, monospace'>Telemetry Mono</option>
-              <option value='"Trebuchet MS", "Segoe UI", sans-serif'>Modern Sans</option>
-            </select>
-          </label>
-          <label>تظليل خلفية الأسماء <input type="color" id="shadeColor" value="#0ea5e9" /></label>
-          <label>اللون الأساسي <input type="color" id="primaryColor" value="#0ea5e9" /></label>
-          <label>لون التمييز <input type="color" id="accentColor" value="#f59e0b" /></label>
+    <section class="view" id="view-roster">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">إضافة أو تحديث عضو</h3><span class="badge b-purple">LTR</span></div>
+          <div class="grid-auto">
+            <label>الرتبة
+              <select id="rankInp">
+                <option value="Helper">Helper</option>
+                <option value="SN.Helper">SN.Helper</option>
+                <option value="Moderator">Moderator</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </label>
+            <label>الاسم <input id="nameInp" placeholder="Omer" style="direction:ltr;text-align:left;" /></label>
+            <label>Rating <input id="ratingInp" type="number" step="0.01" value="4.85" /></label>
+            <label>Weekly <input id="weeklyInp" type="number" value="95" /></label>
+            <label>Flagged <input id="flagInp" type="number" value="12" /></label>
+            <label>Time <input id="timeInp" value="11h" /></label>
+          </div>
+          <button class="btn primary" id="btnAdd">حفظ العضو</button>
         </div>
-        <h3>معاينة شكل القوالب الـ 16</h3>
-        <div class="tpl-grid" id="tplGrid"></div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">بيانات Daily / Admin</h3><span class="badge b-green">Live</span></div>
+          <textarea id="dailyRaw"></textarea>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <div class="card-head"><h3 class="card-title">بيانات Responsible Weekly</h3><span class="badge b-purple">11 Columns</span></div>
+        <textarea id="weeklyRaw"></textarea>
       </div>
     </section>
 
     <section class="view" id="view-ocr">
       <div class="card">
-        <h3>استخراج دفعي من صور ADMIN PANEL (قراءة [Weekly] فقط)</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <label class="btn primary">اختيار صور <input type="file" id="ocrFiles" accept="image/*" multiple hidden /></label>
-          <button type="button" class="btn accent" id="btnOcrStart">بدء الاستخراج</button>
-          <button type="button" class="btn" id="btnOcrPause">إيقاف مؤقت</button>
-          <button type="button" class="btn" id="btnOcrClear">تفريغ</button>
-          <label style="flex-direction:row;align-items:center;gap:6px;"><input type="checkbox" id="cropRight" checked /> قصّ النصف الأيمن</label>
-          <label style="flex-direction:row;align-items:center;gap:6px;"><input type="checkbox" id="boostContrast" checked /> رفع التباين والتكبير</label>
-        </div>
-        <div class="progress"><div id="ocrBar"></div></div>
-        <div class="log" id="ocrLog">جاهز لسحب Weekly average rating: X.XX [Y] بدقة.</div>
-      </div>
-      <div class="card">
-        <h3>مختبر نص OCR وحارس الدقة</h3>
-        <textarea id="ocrDebug"></textarea>
-        <button type="button" class="btn primary" id="btnDebug" style="margin-top:8px;">اختبار التحليل</button>
-        <div class="log" id="ocrDebugOut" style="margin-top:8px;">النتيجة هنا.</div>
-        <div class="log" id="v8GuardLog" style="margin-top:8px;">لا توجد تنبيهات.</div>
-      </div>
-    </section>
-
-    <section class="view" id="view-roster">
-      <div class="card">
-        <h3>إضافة / تحديث عضو (خانات ذكية حسب الدور)</h3>
-        <div class="grid-auto">
-          <label>الدور / الرتبة
-            <select id="rankPick">
-              <option value="Helper">Helper</option>
-              <option value="SN.Helper">SN.Helper</option>
-              <option value="Cm">Cm</option>
-              <option value="Moderator">Moderator</option>
-              <option value="Administrator">Administrator</option>
-            </select>
-          </label>
-          <label>الاسم فقط <input id="nameOnly" placeholder="Omer" /></label>
-          <label>Rating / Total Avg <input id="inRating" type="number" step="0.01" value="4.85" /></label>
-          <label>Weekly Tickets [..] <input id="inWeekly" type="number" value="60" /></label>
-          <label>Flagged <input id="inFlagged" type="number" value="20" /></label>
-          <label>Time (hh:mm:ss أو h) <input id="inTime" value="08:27:26" /></label>
-        </div>
-
-        <div class="role-extra-box" id="adminExtraBox">
-          <div class="role-extra-title">خانات Administrator الإضافية</div>
-          <div class="grid-auto">
-            <label>Closed Today <input id="inToday" type="number" value="12" /></label>
-            <label>Closed Total <input id="inClosedTotal" type="number" value="349" /></label>
-            <label>Logins <input id="inLogins" type="number" value="8" /></label>
-            <label>Level Rights <input id="inLevel" value="AdminLevel1" /></label>
-          </div>
-        </div>
-
-        <div class="role-extra-box" id="respExtraBox">
-          <div class="role-extra-title">خانات Responsible Weekly الإضافية</div>
-          <div class="grid-auto">
-            <label>Weekly Avg Rating <input id="inWRating" type="number" step="0.01" value="4.90" /></label>
-            <label>TOTAL CALLS <input id="inTotalCalls" type="number" value="3809" /></label>
-            <label>Week CALLS <input id="inWeekCalls" type="number" value="159" /></label>
-            <label>Week FLAGS <input id="inWFlags" type="number" value="3" /></label>
-            <label>Meeting <select id="inMeeting"><option value="true">✓</option><option value="false">No</option></select></label>
-            <label>Discord Tickets <input id="inDiscordTix" type="number" value="46" /></label>
-            <label>Percentage <input id="inPct" value="Perfect" /></label>
-          </div>
-        </div>
-
-        <button type="button" class="btn primary" id="btnAddRow" style="margin-top:12px;">إضافة / تحديث للصفحة النشطة</button>
-      </div>
-
-      <div class="card">
-        <h3>لصق سريع (Excel / Sheets / Raw)</h3>
-        <textarea id="v8PasteBox" style="min-height:90px;" placeholder="الصق أسطر البيانات هنا..."></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn primary" id="v8ImportDaily">دمج في Moderator / Admin</button>
-          <button type="button" class="btn accent" id="v8ImportWeekly">دمج في Responsible Weekly</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>تعديل مباشر في الجدول</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>#</th><th>الاسم (LTR)</th><th>Rating</th><th>Weekly</th><th>Flagged</th><th>Time</th><th>حذف</th></tr>
-            </thead>
-            <tbody id="v8InlineBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>بيانات Moderator / Administrator</h3>
-        <textarea id="dailyRaw"></textarea>
-      </div>
-
-      <div class="card">
-        <h3>بيانات Responsible Weekly</h3>
-        <textarea id="weeklyRaw"></textarea>
-      </div>
-    </section>
-
-    <section class="view" id="view-discord">
-      <div class="card">
-        <h3>كليشة الديسكورد</h3>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-          <button type="button" class="btn" data-dpreset="full">الكاملة</button>
-          <button type="button" class="btn" data-dpreset="top3">Top 3</button>
-          <button type="button" class="btn" data-dpreset="low">المتأخرون</button>
-        </div>
-        <textarea id="discordRaw" readonly></textarea>
-        <button type="button" class="btn primary" id="btnCopyDiscord" style="margin-top:8px;">نسخ الكليشة</button>
-      </div>
-    </section>
-
-    <section class="view" id="view-backup">
-      <div class="card">
-        <h3>السيرفرات السريعة وJSON / CSV</h3>
+        <div class="card-head"><h3 class="card-title">استخراج [Weekly] من لقطات Admin Panel</h3><span class="badge b-green">OCR</span></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn" data-srv="Barry ME">Barry ME</button>
-          <button type="button" class="btn" data-srv="Laguna">Laguna</button>
-          <button type="button" class="btn" data-srv="Lomita">Lomita</button>
-          <button type="button" class="btn primary" id="btnExport">تصدير JSON</button>
-          <button type="button" class="btn accent" id="btnCsv">تصدير CSV</button>
-          <label class="btn">استيراد JSON <input type="file" id="inJson" accept=".json" hidden /></label>
+          <label class="btn primary">اختيار صور <input type="file" id="ocrFiles" accept="image/*" multiple hidden /></label>
+          <button class="btn" id="btnOcrRun">بدء الاستخراج</button>
+        </div>
+        <div class="log" id="ocrLog">جاهز لقراءة Weekly average rating: X.XX [Y].</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-templates">
+      <div class="card">
+        <h3 class="card-title">اختر قالباً من أصل 16</h3>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-export">
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">كليشة Discord</h3>
+          <textarea id="discordBox" readonly></textarea>
+          <button class="btn primary" id="btnCopy2">نسخ الكليشة</button>
+        </div>
+        <div class="card">
+          <h3 class="card-title">JSON / CSV</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn primary" id="btnJson">تصدير JSON</button>
+            <button class="btn" id="btnCsv">تصدير CSV</button>
+          </div>
         </div>
       </div>
     </section>
-  </div>
+
+    <div class="cta-banner no-print">
+      <h3 style="margin:0 0 6px;">جاهز لنشر التقرير الأسبوعي؟</h3>
+      <p style="margin:0 0 14px;opacity:0.9;">راجع الأسماء والـ [Weekly] ثم صدّر PNG أو انسخ الكليشة مباشرة.</p>
+      <button class="btn" style="background:#fff;color:#1e1b4b;" id="btnCtaCopy">نسخ ملخص السيرفر</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h4>Staff Studio</h4><div>واجهة تقارير طاقم مستوحاة من بطاقات EuizHost الداكنة.</div></div>
+      <div><h4>الأقسام</h4><div>التقرير • الأعضاء • OCR • القوالب • التصدير</div></div>
+      <div><h4>السيرفرات</h4><div>Barry ME • Laguna • Lomita</div></div>
+      <div><h4>المعايير</h4><div>LTR معزول • PDF صفحة واحدة</div></div>
+    </div>
+  </footer>
+
   <script>
-    const STORE_KEY = "staff_studio_v8_store";
-    const TIER = { "Helper": 1, "SN.Helper": 2, "Cm": 3, "Moderator": 4, "Administrator": 5, "Other": 99 };
-
+    const KEY = "staff_studio_clean_suite_v1";
     const TEMPLATES = [
-      { id: "t1",  name: "01. Emerald Gold",   desc: "رسمي زمردي ذهبي",   sheet: "#0b1815", banner: "linear-gradient(120deg,#064e3b,#b45309)", th: "#065f46", fg: "#ffffff", pad: "8px" },
-      { id: "t2",  name: "02. Royal Cobalt",   desc: "أزرق ملكي كلاسيكي",  sheet: "#0b1324", banner: "linear-gradient(120deg,#0f172a,#1d4ed8)", th: "#1e3a8a", fg: "#ffffff", pad: "8px" },
-      { id: "t3",  name: "03. Aurora Violet",  desc: "تدرج بنفسجي حديث",  sheet: "#150d26", banner: "linear-gradient(120deg,#4c1d95,#be185d)", th: "#581c87", fg: "#ffffff", pad: "9px" },
-      { id: "t4",  name: "04. Ivory Sheet",    desc: "ورقة فاتحة للطباعة", sheet: "#f8fafc", banner: "linear-gradient(120deg,#0f172a,#334155)", th: "#0f172a", fg: "#ffffff", pad: "8px", light: true },
-      { id: "t5",  name: "05. Crimson Ops",    desc: "قرمزي داكن للتدقيق", sheet: "#1b0d12", banner: "linear-gradient(120deg,#4c0519,#be123c)", th: "#881337", fg: "#ffffff", pad: "7px" },
-      { id: "t6",  name: "06. Cyan Telemetry", desc: "سماوي تقني واضح",   sheet: "#081822", banner: "linear-gradient(120deg,#0c4a6e,#0d9488)", th: "#0e7490", fg: "#ffffff", pad: "8px" },
-      { id: "t7",  name: "07. Compact Audit",  desc: "كثافة عالية لـ 30+ صف", sheet: "#0c1220", banner: "linear-gradient(120deg,#1e293b,#0f172a)", th: "#334155", fg: "#ffffff", pad: "4px" },
-      { id: "t8",  name: "08. Amber Ledger",   desc: "سجل ذهبي دافئ",     sheet: "#17130a", banner: "linear-gradient(120deg,#78350f,#d97706)", th: "#92400e", fg: "#ffffff", pad: "8px" },
-      { id: "t9",  name: "09. Mint Paper",     desc: "أبيض نعناعي هادئ",   sheet: "#f0fdf4", banner: "linear-gradient(120deg,#14532d,#0f766e)", th: "#166534", fg: "#ffffff", pad: "8px", light: true },
-      { id: "t10", name: "10. Slate Matrix",   desc: "رمادي فولاذي منظم",  sheet: "#111827", banner: "linear-gradient(120deg,#1f2937,#4b5563)", th: "#374151", fg: "#ffffff", pad: "7px" },
-      { id: "t11", name: "11. Sunset Command", desc: "غروب برتقالي/وردي", sheet: "#1d1016", banner: "linear-gradient(120deg,#9a3412,#db2777)", th: "#9d174d", fg: "#ffffff", pad: "8px" },
-      { id: "t12", name: "12. Indigo Glass",   desc: "نيلي عميق متوازن",   sheet: "#0d1026", banner: "linear-gradient(120deg,#312e81,#0284c7)", th: "#3730a3", fg: "#ffffff", pad: "8px" },
-      { id: "t13", name: "13. Sand Executive", desc: "رملي رسمي للـ PDF",  sheet: "#faf7f2", banner: "linear-gradient(120deg,#44403c,#92400e)", th: "#57534e", fg: "#ffffff", pad: "8px", light: true },
-      { id: "t14", name: "14. Neon Carbon",    desc: "كربوني بإطار أخضر",  sheet: "#090d0c", banner: "linear-gradient(120deg,#052e16,#15803d)", th: "#14532d", fg: "#bbf7d0", pad: "7px" },
-      { id: "t15", name: "15. Plum Royale",    desc: "أرجواني ملكي فخم",   sheet: "#190d1f", banner: "linear-gradient(120deg,#581c87,#9333ea)", th: "#6b21a8", fg: "#ffffff", pad: "8px" },
-      { id: "t16", name: "16. Arctic Minimal", desc: "حد أدنى ناصع",      sheet: "#ffffff", banner: "linear-gradient(120deg,#0369a1,#0f172a)", th: "#0284c7", fg: "#ffffff", pad: "7px", light: true }
+      ["Violet Dark", "#110f1d", "#1c1733", "rgba(124,58,237,0.22)"],
+      ["Obsidian Gold", "#12100c", "#261f12", "rgba(245,158,11,0.18)"],
+      ["Emerald Night", "#0c1613", "#132a23", "rgba(16,185,129,0.18)"],
+      ["Cobalt Slate", "#0d1320", "#18243b", "rgba(59,130,246,0.20)"],
+      ["Rose Noir", "#180d14", "#2e1624", "rgba(244,63,94,0.18)"],
+      ["Cyan Grid", "#0a151b", "#122a36", "rgba(6,182,212,0.18)"],
+      ["Compact 07", "#110f1d", "#1c1733", "rgba(139,92,246,0.22)"],
+      ["Amber Ops", "#14110b", "#292112", "rgba(217,119,6,0.20)"],
+      ["Indigo Glass", "#0e1024", "#1b1f47", "rgba(99,102,241,0.22)"],
+      ["Crimson Vault", "#170b0e", "#2d131a", "rgba(220,38,38,0.18)"],
+      ["Teal Pulse", "#0b1616", "#132c2c", "rgba(20,184,166,0.18)"],
+      ["Plum Royal", "#160c1f", "#2c153f", "rgba(168,85,247,0.22)"],
+      ["Ivory Print", "#f8fafc", "#0f172a", "rgba(79,70,229,0.12)"],
+      ["Sand Paper", "#faf7f2", "#3f3a34", "rgba(180,83,9,0.12)"],
+      ["Mint Sheet", "#f0fdf4", "#14532d", "rgba(22,163,74,0.12)"],
+      ["Arctic Clean", "#ffffff", "#1e293b", "rgba(14,165,233,0.12)"]
     ];
+    let activeTpl = 0;
+    let ocrQueue = [];
+    const $ = id => document.getElementById(id);
 
-    let activePage = "moderator";
-    let activeTpl = "t1";
-    let ocrQueue = [], ocrPaused = false, ocrRunning = false;
-    let baselineMap = {};
-    let historyStack = [], historyIndex = -1, lockHistory = false;
-
-    // Navigation & Sidebar
-    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      b.classList.add("active");
-      document.getElementById("view-" + b.dataset.view).classList.add("active");
-      sidebar.classList.remove("open");
+      btn.classList.add("active");
+      $("view-" + btn.dataset.view).classList.add("active");
     }));
-    btnMenu.addEventListener("click", () => sidebar.classList.toggle("open"));
 
-    function syncRoleFields() {
-      const isAdmin = activePage === "administrator" || rankPick.value === "Administrator";
-      const isResp = activePage === "responsible";
-      adminExtraBox.classList.toggle("visible", isAdmin && !isResp);
-      respExtraBox.classList.toggle("visible", isResp);
-    }
-
-    document.querySelectorAll(".page-pill").forEach(p => p.addEventListener("click", () => {
-      activePage = p.dataset.page;
-      document.querySelectorAll(".page-pill").forEach(x => x.classList.toggle("active", x === p));
-      syncRoleFields();
-      render();
-    }));
-    rankPick.addEventListener("change", syncRoleFields);
-
-    function buildTemplates() {
-      tplGrid.innerHTML = TEMPLATES.map(t => {
-        const cellBg = t.light ? "#e2e8f0" : "rgba(255,255,255,0.12)";
-        const textCol = t.light ? "#0f172a" : "#f8fafc";
-        return `
-          <button type="button" class="tpl-card ${t.id === activeTpl ? "active" : ""}" data-tpl="${t.id}">
-            <div class="tpl-mini" style="background:${t.sheet};color:${textCol}">
-              <div class="tpl-mini-head" style="background:${t.banner};color:#fff">
-                <span>${t.name.split(".")[0]}</span><span># | Date | Server</span>
-              </div>
-              <div class="tpl-mini-row">
-                <div class="tpl-mini-cell" style="background:${cellBg}"></div>
-                <div class="tpl-mini-cell" style="background:#22c55e"></div>
-                <div class="tpl-mini-cell" style="background:#eab308"></div>
-              </div>
-              <div class="tpl-mini-row">
-                <div class="tpl-mini-cell" style="background:${cellBg}"></div>
-                <div class="tpl-mini-cell" style="background:#0ea5e9"></div>
-                <div class="tpl-mini-cell" style="background:#ef4444"></div>
-              </div>
-            </div>
-            <strong>${t.name}</strong>
-            <span>${t.desc}</span>
-          </button>
-        `;
-      }).join("");
-      tplGrid.querySelectorAll(".tpl-card").forEach(el => el.addEventListener("click", () => {
-        activeTpl = el.dataset.tpl;
-        buildTemplates();
-        render();
+    function buildTpls() {
+      $("tplGrid").innerHTML = TEMPLATES.map((t, i) => `
+        <button type="button" class="tpl-item ${i === activeTpl ? "active" : ""}" data-i="${i}">
+          <div style="height:26px;border-radius:7px;background:${t[1]};border:1px solid ${t[2]};margin-bottom:6px;"></div>
+          <strong>${i + 1}. ${t[0]}</strong>
+        </button>
+      `).join("");
+      $("tplGrid").querySelectorAll(".tpl-item").forEach(el => el.addEventListener("click", () => {
+        activeTpl = Number(el.dataset.i);
+        buildTpls(); render();
       }));
     }
 
-    const composeName = (rank, raw) =>
-      `${rank} ${String(raw || "").replace(/^(SN\.?Helper|Helper|Cm|Moderator|Administrator)\s+/i, "").trim()}`.trim();
-
-    const detectRank = name => {
-      const n = String(name || "").toLowerCase();
-      if (n.startsWith("sn.helper") || n.startsWith("sn helper")) return "SN.Helper";
-      if (n.startsWith("helper")) return "Helper";
-      if (n.startsWith("cm ") || n === "cm") return "Cm";
-      if (n.startsWith("moderator")) return "Moderator";
-      if (n.startsWith("administrator")) return "Administrator";
-      return "Other";
-    };
-
-    const parseHours = raw => {
-      const s = String(raw || "").trim();
-      const dhm = s.match(/^(\d+)\.(\d{1,2}):(\d{2}):(\d{2})$/);
-      if (dhm) return (+dhm[1]) * 24 + (+dhm[2]) + (+dhm[3]) / 60;
-      const hms = s.match(/^(\d{1,3}):(\d{2}):(\d{2})$/);
-      if (hms) return (+hms[1]) + (+hms[2]) / 60;
-      const num = parseFloat(s.replace(",", "."));
-      return Number.isFinite(num) ? num : 0;
-    };
-
-    const tone = (val, target) => {
-      const r = val / Math.max(1, target);
-      if (r >= 1) return { cls: "c-ok", bar: "bg-ok", hex: "#22c55e" };
-      if (r >= 0.5) return { cls: "c-mid", bar: "bg-mid", hex: "#eab308" };
-      return { cls: "c-low", bar: "bg-low", hex: "#ef4444" };
-    };
-
-    // OCR Preprocessing & Parsing
-    function normalizeOcrText(raw) {
-      return String(raw || "")
-        .replace(/\r/g, "\n")
-        .replace(/[|]/g, "I")
-        .replace(/[—–]/g, "-")
-        .replace(/\bAdminLeve[l1]\b/gi, "AdminLevel1")
-        .replace(/\s*\n\s*/g, "\n")
-        .trim();
+    function parseDaily() {
+      const q = ($("searchInp").value || "").trim().toLowerCase();
+      return $("dailyRaw").value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const [name="", r="0", w="0", f="0", t="0h", tot="0"] = line.split("|").map(x => x.trim());
+        return { name, rating: parseFloat(r) || 0, weekly: parseInt(w, 10) || 0, flagged: parseInt(f, 10) || 0, time: t || "0h", total: parseInt(tot, 10) || 0 };
+      }).filter(x => !q || x.name.toLowerCase().includes(q));
     }
 
-    function parseAdminPanel(text) {
-      const clean = normalizeOcrText(text);
-      const flat = clean.replace(/\n+/g, " ");
-
-      let nick = (flat.match(/Player\s*nickname\s*[:\-]?\s*([A-Za-z0-9_.\- ]{3,45}?)(?=\s+(?:Flagged|Weekly|Monthly|Total|Closed|Last|Level|Player\s*uuid|$))/i)?.[1] || "").trim();
-      if (!nick) {
-        nick = (clean.match(/\b(?:SN\.?Helper|Helper|Cm|Moderator|Administrator)\s+[A-Za-z0-9_.-]+\b/i)?.[0] || "").trim();
-      }
-      if (!nick) return null;
-
-      const wMatch = flat.match(/Weekly\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*[\[\(]\s*(\d+)\s*[\]\)]/i);
-      const rating = wMatch ? parseFloat(wMatch[1].replace(",", ".")) : 0;
-      const weeklyTickets = wMatch ? parseInt(wMatch[2], 10) : 0;
-
-      const today = parseInt((flat.match(/Closed\s*today\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-      const flagged = parseInt((flat.match(/Flagged\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-      const time = (flat.match(/Last\s*week\s*time\s*[:\-]?\s*([\d.:]+)/i)?.[1] || "00:00:00").trim();
-      const total = parseInt((flat.match(/Closed\s*reports\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-      const logins = parseInt((flat.match(/Last\s*week\s*log\s*in\s*count\s*[:\-]?\s*(\d+)/i)?.[1]) || "0", 10);
-      const level = (flat.match(/Level\s*rights\s*[:\-]?\s*([A-Za-z0-9_]+)/i)?.[1] || "Helper").trim();
-
-      return {
-        name: composeName(detectRank(nick), nick),
-        rating, weeklyTickets, today, flagged, time, total, logins, level,
-        foundWeeklyBracket: Boolean(wMatch)
-      };
+    function parseWeekly() {
+      const q = ($("searchInp").value || "").trim().toLowerCase();
+      return $("weeklyRaw").value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const [admin="", tAvg="0", wAvg="0", tCalls="0", wCalls="0", flags="0", wFlags="0", timeH="0", meeting="true", dTix="0", pct="Good"] = line.split("|").map(x => x.trim());
+        const tc = parseInt(tCalls, 10) || 0, wf = parseInt(wFlags, 10) || 0;
+        return { admin, tAvg: parseFloat(tAvg) || 0, wAvg: parseFloat(wAvg) || 0, tCalls: tc, wCalls: parseInt(wCalls, 10) || 0, flags: parseInt(flags, 10) || 0, wFlags: wf, flagPct: tc ? (wf / tc * 100).toFixed(2) : "0.00", timeH: parseFloat(timeH) || 0, meeting: /^(1|true|yes|✓)$/i.test(meeting), dTix: parseInt(dTix, 10) || 0, pct };
+      }).filter(x => !q || x.admin.toLowerCase().includes(q));
     }
 
-    async function preprocessOcrImage(file, cropRatio = 0.42) {
-      const img = await createImageBitmap(file);
-      const sx = cropRight.checked ? Math.floor(img.width * cropRatio) : 0;
-      const sw = img.width - sx;
-      const sh = img.height;
-      const scale = boostContrast.checked ? 1.8 : 1;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.floor(sw * scale));
-      canvas.height = Math.max(1, Math.floor(sh * scale));
-      const ctx = canvas.getContext("2d");
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, sx, 0, sw, sh, 0, 0, canvas.width, canvas.height);
-
-      if (boostContrast.checked) {
-        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const d = frame.data;
-        const contrast = 1.45;
-        for (let i = 0; i < d.length; i += 4) {
-          const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-          let v = (gray - 128) * contrast + 128;
-          v = Math.max(0, Math.min(255, v));
-          d[i] = d[i + 1] = d[i + 2] = v;
-        }
-        ctx.putImageData(frame, 0, 0);
-      }
-      return new Promise(res => canvas.toBlob(b => res(b || file), "image/png"));
-    }
-
-    async function recognizeWithFallback(file) {
-      const primaryImg = await preprocessOcrImage(file, 0.42);
-      const res1 = await Tesseract.recognize(primaryImg, "eng");
-      const text1 = res1.data.text || "";
-      const rec1 = parseAdminPanel(text1);
-      if (rec1 && rec1.foundWeeklyBracket) return { rec: rec1, text: text1 };
-
-      const fullImg = await preprocessOcrImage(file, 0);
-      const res2 = await Tesseract.recognize(fullImg, "eng");
-      const text2 = res2.data.text || "";
-      const rec2 = parseAdminPanel(text2);
-      return { rec: rec2 || rec1, text: text2 || text1 };
-    }
-
-    // Parsers
-    function parseDailyRows() {
-      const q = (v8Search.value || "").trim().toLowerCase();
-      const rf = v8RankFilter.value;
-      return dailyRaw.value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const [name="", rating="0", weekly="0", today="0", flagged="0", time="0h", total="0", logins="0", level=""] =
-          line.split("|").map(x => x.trim());
-        const rank = detectRank(name);
-        return {
-          name, rank, tier: TIER[rank] ?? 99,
-          rating: parseFloat(rating) || 0,
-          weekly: parseInt(weekly, 10) || 0,
-          today: parseInt(today, 10) || 0,
-          flagged: parseInt(flagged, 10) || 0,
-          time: time || "0h",
-          hours: parseHours(time),
-          total: parseInt(total, 10) || 0,
-          logins: parseInt(logins, 10) || 0,
-          level: level || rank
-        };
-      })
-      .filter(r => (!q || r.name.toLowerCase().includes(q) || r.rank.toLowerCase().includes(q)) && (rf === "ALL" || r.rank === rf))
-      .sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
-    }
-
-    function parseWeeklyRows() {
-      const q = (v8Search.value || "").trim().toLowerCase();
-      return weeklyRaw.value.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const [admin="", tAvg="0", wAvg="0", tCalls="0", wCalls="0", flags="0", wFlags="0", timeH="0", meeting="true", dTix="0", pct="Good"] =
-          line.split("|").map(x => x.trim());
-        const tc = parseInt(tCalls, 10) || 0;
-        const wf = parseInt(wFlags, 10) || 0;
-        return {
-          admin,
-          tAvg: parseFloat(String(tAvg).replace(",", ".")) || 0,
-          wAvg: parseFloat(String(wAvg).replace(",", ".")) || 0,
-          tCalls: tc,
-          wCalls: parseInt(wCalls, 10) || 0,
-          flags: parseInt(flags, 10) || 0,
-          wFlags: wf,
-          flagPct: tc > 0 ? (wf / tc * 100).toFixed(2) : "0.00",
-          timeH: parseFloat(String(timeH).replace(",", ".")) || 0,
-          meeting: /^(1|true|yes|✓)$/i.test(meeting),
-          dTix: parseInt(dTix, 10) || 0,
-          pct: pct || "Good"
-        };
-      }).filter(r => !q || r.admin.toLowerCase().includes(q));
-    }
-
-    function pctClass(label) {
-      const s = String(label).toLowerCase();
-      if (s.includes("perfect")) return "pct-perfect";
-      if (s.includes("very") || s.includes("good") || s.includes("admin")) return "pct-good";
-      if (s.includes("vac")) return "pct-vac";
-      if (s.includes("dismiss")) return "pct-dismiss";
-      return "pct-warn";
-    }
-
-    function hexRgba(hex, a = 0.25) {
-      const n = parseInt(hex.replace("#", ""), 16);
-      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
-    }
-
-    function applyTplStyle() {
-      const t = TEMPLATES.find(x => x.id === activeTpl) || TEMPLATES[0];
-      document.documentElement.style.setProperty("--font-family", fontSelect.value);
-      document.documentElement.style.setProperty("--primary", primaryColor.value);
-      document.documentElement.style.setProperty("--accent", accentColor.value);
-      document.documentElement.style.setProperty("--shade", hexRgba(shadeColor.value, 0.26));
-      document.documentElement.style.setProperty("--sheet-bg", t.sheet);
-      document.documentElement.style.setProperty("--banner-bg", t.banner);
-      document.documentElement.style.setProperty("--th-bg", t.th);
-      document.documentElement.style.setProperty("--th-fg", t.fg);
-      document.documentElement.style.setProperty("--row-pad", t.pad);
-      sheet.style.color = t.light ? "#0f172a" : "#f8fafc";
-    }
-
-    function renderInlineEditor() {
-      const allLines = dailyRaw.value.split("\n").map(l => l.trim()).filter(Boolean);
-      v8InlineBody.innerHTML = allLines.map((line, i) => {
-        const p = line.split("|").map(x => x.trim());
-        const [name="", rating="0", weekly="0", today="0", flagged="0", time="0h", total="0", logins="0", level="Helper"] = p;
-        return `
-          <tr data-idx="${i}">
-            <td>${i + 1}</td>
-            <td><input data-k="name" value="${name.replace(/"/g, "&quot;")}" style="direction:ltr;text-align:left;min-width:190px;" /></td>
-            <td><input data-k="rating" value="${rating}" style="width:72px;text-align:center;" /></td>
-            <td><input data-k="weekly" value="${weekly}" style="width:76px;text-align:center;" /></td>
-            <td><input data-k="flagged" value="${flagged}" style="width:76px;text-align:center;" /></td>
-            <td><input data-k="time" value="${time}" style="width:98px;text-align:center;" /></td>
-            <td><button type="button" class="btn" data-del="${i}">🗑️</button></td>
-          </tr>
-        `;
-      }).join("");
-
-      v8InlineBody.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
-        const idx = Number(inp.closest("tr")?.dataset.idx);
-        const lines = dailyRaw.value.split("\n").map(l => l.trim()).filter(Boolean);
-        if (!lines[idx]) return;
-        const p = lines[idx].split("|").map(x => x.trim());
-        const map = { name: 0, rating: 1, weekly: 2, flagged: 4, time: 5 };
-        p[map[inp.dataset.k]] = inp.value.trim();
-        lines[idx] = p.join(" | ");
-        dailyRaw.value = lines.join("\n");
-        render();
-      }));
-
-      v8InlineBody.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.del);
-        const lines = dailyRaw.value.split("\n").map(l => l.trim()).filter(Boolean).filter((_, i) => i !== idx);
-        dailyRaw.value = lines.join("\n");
-        render();
-      }));
-    }
-
-    function renderGuardLog(rows) {
-      const notes = [];
-      const seen = new Set();
-      rows.forEach(r => {
-        const k = r.name.toLowerCase();
-        if (seen.has(k)) notes.push(`⚠️ تكرار اسم: ${r.name}`);
-        seen.add(k);
-        if (r.total > 0 && r.weekly > r.total) notes.push(`⚠️ ${r.name}: Weekly (${r.weekly}) أكبر من Total (${r.total})`);
-        const base = baselineMap[k];
-        if (base !== undefined) {
-          const diff = r.weekly - base;
-          if (Math.abs(diff) >= 40) notes.push(`🔔 فرق أسبوعي في ${r.name}: ${diff > 0 ? "+" : ""}${diff}`);
-        }
-      });
-      v8GuardLog.innerHTML = notes.length ? notes.map(n => `<div>${n}</div>`).join("") : "<div>✅ البيانات متسقة ولا توجد تنبيهات.</div>";
-    }
-
-    function render() {
-      applyTplStyle();
-      const srv = serverFixed.value.trim() || "Barry ME";
-      const dt = dateFixed.value.trim() || "27/12/2026";
-      const team = teamTitle.value.trim() || "Team";
-      const tW = Math.max(1, parseInt(targetWeekly.value, 10) || 100);
-      const tH = Math.max(1, parseFloat(targetHours.value) || 10);
-
-      sheetSub.textContent = `Server: ${srv} • Date: ${dt} • Mode: ${activePage.toUpperCase()}`;
-      footAuthor.textContent = `${modAuthor.value} • ${srv.toUpperCase()}`;
-      tfoot.innerHTML = "";
-
-      if (activePage === "responsible") {
-        const rows = parseWeeklyRows();
-        sheetHeading.textContent = `Performance Weekly — ${team}`;
-        const sumCalls = rows.reduce((s, r) => s + r.tCalls, 0);
-        const sumFlags = rows.reduce((s, r) => s + r.flags, 0);
-        const sumHours = rows.reduce((s, r) => s + r.timeH, 0);
-        const sumDTix = rows.reduce((s, r) => s + r.dTix, 0);
-
-        kpiRow.innerHTML = `<div class="kpi">Admins: ${rows.length}</div><div class="kpi">Calls: ${sumCalls}</div><div class="kpi">Flags: ${sumFlags}</div><div class="kpi">Hours: ${sumHours}h</div>`;
-        v8StatsGrid.innerHTML = `<div class="kpi">Admins: ${rows.length}</div><div class="kpi">Discord Tix: ${sumDTix}</div><div class="kpi">Total Hours: ${sumHours}h</div>`;
-
-        thead.innerHTML = `<tr>
-          <th>#</th><th>Date</th><th>Admin</th><th>Server</th><th>Total Avg</th><th>Weekly Avg</th>
-          <th>TOTAL CALLS</th><th>Week CALLS</th><th>FLAGS</th><th>Week FLAGS</th><th>flag %</th>
-          <th>LAST WEEK TIME (h)</th><th>Meeting</th><th>Discord Tickets</th><th>Percentage</th>
-        </tr>`;
-        tbody.innerHTML = rows.map((r, i) => `<tr>
-          <td>${i + 1}</td><td>${dt}</td><td class="ltr-cell name-shade">${r.admin}</td><td>${srv}</td>
-          <td>${r.tAvg.toFixed(2)}</td><td>${r.wAvg.toFixed(2)}</td><td>${r.tCalls}</td><td>${r.wCalls}</td>
-          <td>${r.flags}</td><td>${r.wFlags}</td><td>${r.flagPct}%</td><td>${r.timeH}</td>
-          <td>${r.meeting ? "✓" : "No"}</td><td>${r.dTix}</td>
-          <td><span class="pct-badge ${pctClass(r.pct)}">${r.pct}</span></td>
-        </tr>`).join("");
-        tfoot.innerHTML = `<tr class="total-row"><td colspan="6">TOTAL</td><td>${sumCalls}</td><td></td><td>${sumFlags}</td><td></td><td></td><td>${sumHours}</td><td></td><td>${sumDTix}</td><td></td></tr>`;
-        discordRaw.value = rows.map((r, i) => `${i + 1}. [${srv}] ${r.admin} | WAvg:${r.wAvg} | Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.pct}`).join("\n");
-        drawCanvas(rows, "responsible");
-        pushHistory();
-        saveState();
-        return;
-      }
-
-      const rows = parseDailyRows();
-      const maxW = Math.max(tW, ...rows.map(r => r.weekly), 1);
-      const maxH = Math.max(tH, ...rows.map(r => r.hours), 1);
-      const totalW = rows.reduce((s, r) => s + r.weekly, 0);
-      const avgR = rows.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(2) : "0.00";
-      const hitGoal = rows.filter(r => r.weekly >= tW).length;
-
-      v8StatsGrid.innerHTML = `<div class="kpi">الطاقم: ${rows.length}</div><div class="kpi">الأسبوعي: ${totalW}</div><div class="kpi">المتوسط: ${avgR}</div><div class="kpi">محققو الهدف: ${hitGoal}</div>`;
-
-      if (activePage === "administrator") {
-        sheetHeading.textContent = `Administrator Audit — ${team}`;
-        kpiRow.innerHTML = `<div class="kpi">Staff: ${rows.length}</div><div class="kpi">Weekly [..]: ${totalW}</div><div class="kpi">Closed Total: ${rows.reduce((s, r) => s + r.total, 0)}</div>`;
-        thead.innerHTML = `<tr>
-          <th>#</th><th>Date</th><th>Server</th><th>Admin / Rank</th><th>Rating</th>
-          <th>Weekly [..]</th><th>Closed Today</th><th>Flagged</th><th>Last Week Time</th><th>Logins</th><th>Closed Total</th><th>Level</th>
-        </tr>`;
-        tbody.innerHTML = rows.map((r, i) => {
-          const wT = tone(r.weekly, tW), hT = tone(r.hours, tH);
-          const tagCls = r.rank === "Administrator" ? "adm" : (r.rank === "SN.Helper" ? "sn" : "hlp");
-          return `<tr>
-            <td>${i + 1}</td><td>${dt}</td><td>${srv}</td>
-            <td class="ltr-cell name-shade"><span class="tag ${tagCls}">${r.rank}</span>${r.name}</td>
-            <td>${r.rating.toFixed(2)}</td>
-            <td class="${wT.cls}">${r.weekly}<div class="bar-bg"><div class="bar-fg ${wT.bar}" style="width:${Math.min(100,Math.round(r.weekly/maxW*100))}%"></div></div></td>
-            <td>${r.today}</td><td>${r.flagged}</td>
-            <td class="${hT.cls}">${r.time}<div class="bar-bg"><div class="bar-fg ${hT.bar}" style="width:${Math.min(100,Math.round(r.hours/maxH*100))}%"></div></div></td>
-            <td>${r.logins}</td><td><strong>${r.total}</strong></td><td>${r.level}</td>
-          </tr>`;
-        }).join("");
-        discordRaw.value = rows.map((r, i) => `${i + 1}. [${srv} | ${dt}] ${r.name} | W:${r.weekly} | Today:${r.today} | ★${r.rating.toFixed(2)} | ${r.time} | Total:${r.total}`).join("\n");
-      } else {
-        sheetHeading.textContent = `إحصائيات ${team}`;
-        kpiRow.innerHTML = `<div class="kpi">الأعضاء: ${rows.length}</div><div class="kpi">التذاكر: ${totalW}</div><div class="kpi">المتوسط: ${avgR}</div>`;
-        thead.innerHTML = `<tr>
-          <th>#</th><th>Date</th><th>Server</th><th>Admins (Nickname)</th>
-          <th>Rating</th><th>Tickets</th><th>Flagged</th><th>Last Week Time</th><th>مستوى الإداري</th>
-        </tr>`;
-        tbody.innerHTML = rows.map((r, i) => {
-          const wT = tone(r.weekly, tW), hT = tone(r.hours, tH);
-          const tagCls = r.rank === "SN.Helper" ? "sn" : "hlp";
-          const warn = r.hours > 0 && r.hours < 1 ? " ⚠️" : "";
-          const lvl = r.weekly >= tW ? "جيد" : (r.weekly >= tW * 0.5 ? "متوسط" : "ضعيف");
-          return `<tr>
-            <td>${i + 1}</td><td>${dt}</td><td>${srv}</td>
-            <td class="ltr-cell name-shade"><span class="tag ${tagCls}">${r.rank === "SN.Helper" ? "SN" : "HLP"}</span>${r.name}</td>
-            <td>${r.rating.toFixed(2)}</td>
-            <td class="${wT.cls}">${r.weekly}<div class="bar-bg"><div class="bar-fg ${wT.bar}" style="width:${Math.min(100,Math.round(r.weekly/maxW*100))}%"></div></div></td>
-            <td>${r.flagged}</td>
-            <td class="${hT.cls}">${r.time}${warn}<div class="bar-bg"><div class="bar-fg ${hT.bar}" style="width:${Math.min(100,Math.round(r.hours/maxH*100))}%"></div></div></td>
-            <td class="${wT.cls}">${lvl}</td>
-          </tr>`;
-        }).join("");
-        discordRaw.value = rows.map((r, i) => `${i + 1}. [${srv} | ${dt}] ${r.name} | ★${r.rating.toFixed(2)} | T:${r.weekly} | Flag:${r.flagged} | ${r.time}`).join("\n");
-      }
-
-      drawCanvas(rows, activePage);
-      renderInlineEditor();
-      renderGuardLog(rows);
-      pushHistory();
-      saveState();
+    function parseWeeklyFromOcr(text) {
+      const flat = String(text || "").replace(/\s+/g, " ");
+      const m = flat.match(/Weekly\s*average\s*rating\s*[:\-]?\s*([0-5](?:[.,]\d+)?)\s*[\[\(]\s*(\d+)\s*[\]\)]/i);
+      const nick = (flat.match(/\b(?:SN\.?Helper|Helper|Moderator|Administrator)\s+[A-Za-z0-9_.-]+\b/i)?.[0] || "Helper Member").trim();
+      return m ? { name: nick, rating: parseFloat(m[1].replace(",", ".")), weekly: parseInt(m[2], 10) } : null;
     }
 
     function drawCanvas(rows, mode) {
-      const ctx = canvasOut.getContext("2d");
-      const t = TEMPLATES.find(x => x.id === activeTpl) || TEMPLATES[0];
-      canvasOut.width = 1380;
-      canvasOut.height = Math.max(230, 92 + rows.length * 36);
-      ctx.fillStyle = t.sheet;
-      ctx.fillRect(0, 0, canvasOut.width, canvasOut.height);
-
-      ctx.fillStyle = t.light ? "#0f172a" : "#ffffff";
-      ctx.font = "bold 19px sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(`${serverFixed.value} • ${dateFixed.value} • ${mode.toUpperCase()}`, 1350, 38);
-
+      const c = $("canvasOut"), ctx = c.getContext("2d");
+      const t = TEMPLATES[activeTpl];
+      c.height = Math.max(150, 56 + rows.length * 36);
+      ctx.fillStyle = t[1]; ctx.fillRect(0, 0, c.width, c.height);
+      const isLight = t[1].startsWith("#f") || t[1] === "#ffffff";
       rows.forEach((r, i) => {
-        const y = 66 + i * 36;
-        ctx.fillStyle = hexRgba(shadeColor.value, 0.25);
-        ctx.fillRect(30, y, 560, 28);
-        ctx.fillStyle = t.light ? "#0f172a" : "#ffffff";
+        const y = 22 + i * 36;
+        ctx.fillStyle = t[3]; ctx.fillRect(24, y, 520, 28);
+        ctx.fillStyle = isLight ? "#0f172a" : "#f5f3ff";
         ctx.font = "bold 14px sans-serif";
-        ctx.direction = "ltr";
-        ctx.textAlign = "left";
-        const label = mode === "responsible" ? r.admin : r.name;
-        ctx.fillText(`${i + 1}. ${label}`, 44, y + 19);
+        ctx.direction = "ltr"; ctx.textAlign = "left";
+        ctx.fillText(`${i + 1}. ${mode === "responsible" ? r.admin : r.name}`, 36, y + 19);
+        ctx.direction = "rtl"; ctx.textAlign = "center";
+        ctx.fillText(mode === "responsible" ? `Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.pct}` : `★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`, 880, y + 19);
+      });
+    }
 
-        ctx.direction = "rtl";
-        ctx.textAlign = "center";
-        if (mode === "responsible") {
-          ctx.fillText(`Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.pct}`, 990, y + 19);
+    function render() {
+      const t = TEMPLATES[activeTpl];
+      const isLight = t[1].startsWith("#f") || t[1] === "#ffffff";
+      document.documentElement.style.setProperty("--sheet-bg", t[1]);
+      document.documentElement.style.setProperty("--th-bg", t[2]);
+      document.documentElement.style.setProperty("--shade", t[3]);
+      $("sheet").style.color = isLight ? "#0f172a" : "#f5f3ff";
+
+      const srv = $("serverInp").value.trim() || "Barry ME";
+      const dt = $("dateInp").value.trim() || "27/12/2026";
+      const mode = $("modeSel").value;
+      const goal = Math.max(1, parseInt($("targetInp").value, 10) || 100);
+
+      $("modeBadge").textContent = mode;
+      $("tServer").textContent = srv; $("tDate").textContent = dt;
+      $("sheetMeta").textContent = `${srv} • ${dt}`;
+      $("sheetGoalBadge").textContent = `Goal: ${goal}`;
+
+      if (mode === "responsible") {
+        const rows = parseWeekly();
+        $("tCount").textContent = rows.length;
+        $("tWeekly").textContent = rows.reduce((s, x) => s + x.wCalls, 0);
+        $("sheetTitle").textContent = `Performance Weekly — ${srv}`;
+        $("thead").innerHTML = "<tr><th>#</th><th>Admin (LTR)</th><th>Total Avg</th><th>Weekly Avg</th><th>TOTAL CALLS</th><th>Week CALLS</th><th>FLAGS</th><th>Week FLAGS</th><th>flag %</th><th>Time (h)</th><th>Meeting</th><th>Tickets</th><th>Status</th></tr>";
+        $("tbody").innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td class="ltr-cell name-shade">${r.admin}</td><td>${r.tAvg.toFixed(2)}</td><td>${r.wAvg.toFixed(2)}</td><td>${r.tCalls}</td><td>${r.wCalls}</td><td>${r.flags}</td><td>${r.wFlags}</td><td>${r.flagPct}%</td><td>${r.timeH}</td><td>${r.meeting ? "✓" : "No"}</td><td>${r.dTix}</td><td>${r.pct}</td></tr>`).join("");
+        $("discordBox").value = rows.map((r, i) => `${i + 1}. [${srv}] ${r.admin} | Calls:${r.tCalls} | Flags:${r.flags} | ${r.timeH}h | ${r.pct}`).join("\n");
+        drawCanvas(rows, mode);
+      } else {
+        const rows = parseDaily();
+        $("tCount").textContent = rows.length;
+        $("tWeekly").textContent = rows.reduce((s, x) => s + x.weekly, 0);
+        $("sheetTitle").textContent = mode === "administrator" ? `Administrator Audit — ${srv}` : `Helper ${srv}`;
+        $("thead").innerHTML = mode === "administrator"
+          ? "<tr><th>#</th><th>Date</th><th>Server</th><th>Admin (LTR)</th><th>Rating</th><th>Weekly</th><th>Flagged</th><th>Time</th><th>Total</th></tr>"
+          : "<tr><th>#</th><th>Date</th><th>Server</th><th>Nickname (LTR)</th><th>Rating</th><th>Tickets</th><th>Flagged</th><th>Time</th><th>Status</th></tr>";
+        $("tbody").innerHTML = rows.map((r, i) => {
+          const cls = r.weekly >= goal ? "ok" : (r.weekly >= goal * 0.5 ? "mid" : "low");
+          const st = r.weekly >= goal ? "مكتمل" : (r.weekly >= goal * 0.5 ? "متوسط" : "ضعيف");
+          return `<tr><td>${i + 1}</td><td>${dt}</td><td>${srv}</td><td class="ltr-cell name-shade">${r.name}</td><td>${r.rating.toFixed(2)}</td><td class="${cls}">${r.weekly}</td><td>${r.flagged}</td><td>${r.time}</td><td>${mode === "administrator" ? r.total : `<span class="${cls}">${st}</span>`}</td></tr>`;
+        }).join("");
+        $("discordBox").value = rows.map((r, i) => `${i + 1}. [${srv}] ${r.name} | ★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`).join("\n");
+        drawCanvas(rows, mode);
+      }
+      localStorage.setItem(KEY, JSON.stringify({ srv, dt, mode, goal, activeTpl, daily: $("dailyRaw").value, weekly: $("weeklyRaw").value }));
+    }
+
+    $("btnAdd").addEventListener("click", () => {
+      const n = $("nameInp").value.trim(); if (!n) return;
+      const full = `${$("rankInp").value} ${n.replace(/^(SN\.?Helper|Helper|Moderator|Administrator)\s+/i, "")}`.trim();
+      const line = `${full} | ${$("ratingInp").value} | ${$("weeklyInp").value} | ${$("flagInp").value} | ${$("timeInp").value} | 0`;
+      const lines = $("dailyRaw").value.split("\n").filter(Boolean);
+      const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
+      if (idx >= 0) lines[idx] = line; else lines.push(line);
+      $("dailyRaw").value = lines.join("\n");
+      $("nameInp").value = ""; render();
+    });
+
+    $("ocrFiles").addEventListener("change", e => {
+      ocrQueue.push(...Array.from(e.target.files || []));
+      $("ocrLog").textContent = `في الطابور: ${ocrQueue.length} صورة.`;
+    });
+
+    $("btnOcrRun").addEventListener("click", async () => {
+      if (!ocrQueue.length || typeof Tesseract === "undefined") return;
+      while (ocrQueue.length) {
+        const f = ocrQueue.shift();
+        const res = await Tesseract.recognize(f, "eng");
+        const rec = parseWeeklyFromOcr(res.data.text || "");
+        if (rec) {
+          $("dailyRaw").value += `\n${rec.name} | ${rec.rating.toFixed(2)} | ${rec.weekly} | 0 | 0h | 0`;
+          $("ocrLog").innerHTML += `<div>✅ ${f.name}: ${rec.name} [${rec.weekly}]</div>`;
         } else {
-          ctx.fillText(`★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`, 990, y + 19);
+          $("ocrLog").innerHTML += `<div>⚠️ ${f.name}: لم يُعثر على [Weekly]</div>`;
         }
-      });
-    }
-
-    // Undo / Redo
-    function pushHistory() {
-      if (lockHistory) return;
-      const snap = JSON.stringify({ d: dailyRaw.value, w: weeklyRaw.value, s: serverFixed.value, dt: dateFixed.value });
-      if (historyIndex >= 0 && historyStack[historyIndex] === snap) return;
-      historyStack.splice(historyIndex + 1);
-      historyStack.push(snap);
-      if (historyStack.length > 35) historyStack.shift();
-      historyIndex = historyStack.length - 1;
-    }
-    function stepHistory(dir) {
-      const n = historyIndex + dir;
-      if (n < 0 || n >= historyStack.length) return;
-      lockHistory = true;
-      historyIndex = n;
-      const d = JSON.parse(historyStack[n]);
-      dailyRaw.value = d.d; weeklyRaw.value = d.w; serverFixed.value = d.s; dateFixed.value = d.dt;
-      render();
-      lockHistory = false;
-    }
-    p8Undo.addEventListener("click", () => stepHistory(-1));
-    p8Redo.addEventListener("click", () => stepHistory(1));
-
-    // Add / Paste / Sync / Actions
-    btnAddRow.addEventListener("click", () => {
-      const rawN = nameOnly.value.trim();
-      if (!rawN) return;
-      const full = composeName(rankPick.value, rawN);
-      if (activePage === "responsible") {
-        const line = `${full} | ${inRating.value} | ${inWRating.value} | ${inTotalCalls.value} | ${inWeekCalls.value} | ${inFlagged.value} | ${inWFlags.value} | ${inTime.value} | ${inMeeting.value} | ${inDiscordTix.value} | ${inPct.value}`;
-        const lines = weeklyRaw.value.split("\n").map(x => x.trim()).filter(Boolean);
-        const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
-        if (idx >= 0) lines[idx] = line; else lines.push(line);
-        weeklyRaw.value = lines.join("\n");
-      } else {
-        const line = `${full} | ${inRating.value} | ${inWeekly.value} | ${inToday.value} | ${inFlagged.value} | ${inTime.value} | ${inClosedTotal.value} | ${inLogins.value} | ${inLevel.value}`;
-        const lines = dailyRaw.value.split("\n").map(x => x.trim()).filter(Boolean);
-        const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === full.toLowerCase());
-        if (idx >= 0) lines[idx] = line; else lines.push(line);
-        dailyRaw.value = lines.join("\n");
+        render();
       }
-      nameOnly.value = "";
-      render();
     });
 
-    function mergePasted(targetEl, isWeekly) {
-      const lines = (v8PasteBox.value || "").split("\n").map(l => l.replace(/\t+/g, " | ").trim()).filter(Boolean);
-      if (!lines.length) return;
-      const cur = targetEl.value.split("\n").map(x => x.trim()).filter(Boolean);
-      const map = new Map(cur.map(l => [l.split("|")[0].trim().toLowerCase(), l]));
-      lines.forEach(l => {
-        const p = l.split("|").map(x => x.trim());
-        const key = (p[0] || "").toLowerCase();
-        if (!key) return;
-        map.set(key, isWeekly ? l : `${p[0]} | ${(parseFloat(p[1])||0).toFixed(2)} | ${parseInt(p[2],10)||0} | ${parseInt(p[3],10)||0} | ${parseInt(p[4],10)||0} | ${p[5]||"0h"} | ${parseInt(p[6],10)||0} | ${parseInt(p[7],10)||0} | ${p[8]||"Helper"}`);
-      });
-      targetEl.value = Array.from(map.values()).join("\n");
-      v8PasteBox.value = "";
-      render();
-    }
-    v8ImportDaily.addEventListener("click", () => mergePasted(dailyRaw, false));
-    v8ImportWeekly.addEventListener("click", () => mergePasted(weeklyRaw, true));
-
-    v8Baseline.addEventListener("click", () => {
-      baselineMap = {};
-      parseDailyRows().forEach(r => { baselineMap[r.name.toLowerCase()] = r.weekly; });
-      saveState();
-      render();
-    });
-
-    v8CopyTop3.addEventListener("click", () => {
-      const top3 = [...parseDailyRows()].sort((a, b) => b.weekly - a.weekly).slice(0, 3);
-      navigator.clipboard?.writeText(top3.map((r, i) => `${i + 1}. [${serverFixed.value}] ${r.name} — W:${r.weekly} | ★${r.rating.toFixed(2)}`).join("\n"));
-    });
-
-    v8SyncWeekly.addEventListener("click", () => {
-      const mapped = parseDailyRows().map(r => {
-        const pct = r.weekly >= 100 ? "Perfect" : (r.weekly >= 60 ? "Good" : "Warning");
-        return `${r.name} | ${r.rating.toFixed(2)} | ${r.rating.toFixed(2)} | ${r.total} | ${r.weekly} | ${r.flagged} | ${Math.min(r.flagged, 10)} | ${r.hours.toFixed(1)} | true | ${r.logins} | ${pct}`;
-      });
-      weeklyRaw.value = mapped.join("\n");
-      activePage = "responsible";
-      document.querySelectorAll(".page-pill").forEach(x => x.classList.toggle("active", x.dataset.page === activePage));
-      syncRoleFields();
-      render();
-    });
-
-    v8ExportHtml.addEventListener("click", () => {
-      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>Report</title><style>body{font-family:system-ui,sans-serif;background:#070b14;color:#f8fafc;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #334155;padding:8px;text-align:center}.ltr-cell{direction:ltr;text-align:left}</style></head><body>${sheet.outerHTML}</body></html>`;
+    $("btnPng").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
-      a.download = `${serverFixed.value}_${activePage}.html`;
-      a.click();
+      a.href = $("canvasOut").toDataURL("image/png");
+      a.download = `${$("serverInp").value}_report.png`; a.click();
     });
-
-    document.querySelectorAll("[data-dpreset]").forEach(btn => btn.addEventListener("click", () => {
-      const mode = btn.dataset.dpreset;
-      const rows = parseDailyRows();
-      const tW = Math.max(1, parseInt(targetWeekly.value, 10) || 100);
-      if (mode === "top3") {
-        discordRaw.value = [...rows].sort((a, b) => b.weekly - a.weekly).slice(0, 3)
-          .map((r, i) => `🏆 ${i + 1}. ${r.name} | W:${r.weekly} | ★${r.rating.toFixed(2)}`).join("\n");
-      } else if (mode === "low") {
-        discordRaw.value = rows.filter(r => r.weekly < tW * 0.5)
-          .map((r, i) => `⚠️ ${i + 1}. ${r.name} | W:${r.weekly}/${tW} | Flag:${r.flagged} | ${r.time}`).join("\n");
-      } else {
-        discordRaw.value = rows.map((r, i) => `${i + 1}. [${serverFixed.value} | ${dateFixed.value}] ${r.name} | ★${r.rating.toFixed(2)} | W:${r.weekly} | Flag:${r.flagged} | ${r.time}`).join("\n");
-      }
-    }));
-
-    btnDebug.addEventListener("click", () => {
-      const r = parseAdminPanel(ocrDebug.value);
-      ocrDebugOut.innerHTML = r
-        ? `✅ ${r.name} | Rating: ${r.rating} | Weekly [..]: <b>${r.weeklyTickets}</b> | Today: ${r.today} | Flagged: ${r.flagged} | Time: ${r.time} | Closed Total: ${r.total}`
-        : `⚠️ تعذر استخراج بيانات ADMIN PANEL من النص.`;
-    });
-
-    ocrFiles.addEventListener("change", e => {
-      const files = Array.from(e.target.files || []);
-      ocrQueue.push(...files);
-      ocrLog.innerHTML += `<div>+${files.length} صورة (الطابور: ${ocrQueue.length})</div>`;
-    });
-    btnOcrPause.addEventListener("click", () => { ocrPaused = !ocrPaused; btnOcrPause.textContent = ocrPaused ? "استئناف" : "إيقاف مؤقت"; });
-    btnOcrClear.addEventListener("click", () => { ocrQueue = []; ocrBar.style.width = "0%"; ocrLog.innerHTML = "تم التفريغ."; });
-
-    btnOcrStart.addEventListener("click", async () => {
-      if (ocrRunning || !ocrQueue.length || typeof Tesseract === "undefined") return;
-      ocrRunning = true; ocrPaused = false;
-      const total = ocrQueue.length; let done = 0;
-
-      async function worker() {
-        while (ocrQueue.length) {
-          while (ocrPaused) await new Promise(r => setTimeout(r, 250));
-          const file = ocrQueue.shift(); if (!file) break;
-          try {
-            const { rec, text } = await recognizeWithFallback(file);
-            ocrDebug.value = text;
-            if (rec) {
-              const line = `${rec.name} | ${rec.rating.toFixed(2)} | ${rec.weeklyTickets} | ${rec.today} | ${rec.flagged} | ${rec.time} | ${rec.total} | ${rec.logins} | ${rec.level}`;
-              const lines = dailyRaw.value.split("\n").map(x => x.trim()).filter(Boolean);
-              const idx = lines.findIndex(x => x.split("|")[0].trim().toLowerCase() === rec.name.toLowerCase());
-              if (idx >= 0) lines[idx] = line; else lines.push(line);
-              dailyRaw.value = lines.join("\n");
-              render();
-            }
-            done++; ocrBar.style.width = `${Math.round(done / total * 100)}%`;
-            ocrLog.innerHTML += `<div>${rec ? "✅" : "⚠️"} ${file.name} (${rec ? rec.weeklyTickets + " [Weekly]" : "فشل"})</div>`;
-          } catch { done++; ocrLog.innerHTML += `<div>❌ ${file.name}</div>`; }
-          ocrLog.scrollTop = ocrLog.scrollHeight;
-        }
-      }
-      await Promise.all(Array.from({ length: Math.min(3, total) }, worker));
-      ocrRunning = false;
-    });
-
-    document.querySelectorAll("[data-srv]").forEach(b => b.addEventListener("click", () => {
-      serverFixed.value = b.dataset.srv;
-      teamTitle.value = `Helper ${b.dataset.srv.split(" ")[0]}`;
-      render();
-    }));
-
-    btnMobile.addEventListener("click", () => document.body.classList.toggle("mobile-sheet"));
-    btnPrint.addEventListener("click", () => window.print());
-    btnPng.addEventListener("click", () => {
+    $("btnPdf").addEventListener("click", () => window.print());
+    const copyTxt = () => navigator.clipboard?.writeText($("discordBox").value);
+    $("btnCopyDiscord").addEventListener("click", copyTxt);
+    $("btnCopy2").addEventListener("click", copyTxt);
+    $("btnCtaCopy").addEventListener("click", copyTxt);
+    $("btnJson").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = canvasOut.toDataURL("image/png");
-      a.download = `${serverFixed.value}_${activePage}.png`;
-      a.click();
+      a.href = URL.createObjectURL(new Blob([localStorage.getItem(KEY) || "{}"], { type: "application/json" }));
+      a.download = "staff-studio.json"; a.click();
     });
-    btnCopyDiscord.addEventListener("click", () => navigator.clipboard?.writeText(discordRaw.value));
-    btnExport.addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([localStorage.getItem(STORE_KEY) || "{}"], { type: "application/json" }));
-      a.download = "staff-studio-v8.json";
-      a.click();
-    });
-    btnCsv.addEventListener("click", () => {
-      const raw = activePage === "responsible" ? weeklyRaw.value : dailyRaw.value;
-      const csv = raw.split("\n").map(l => l.split("|").map(c => `"${c.trim().replace(/"/g, '""')}"`).join(",")).join("\n");
+    $("btnCsv").addEventListener("click", () => {
+      const raw = $("modeSel").value === "responsible" ? $("weeklyRaw").value : $("dailyRaw").value;
+      const csv = raw.split("\n").map(l => l.split("|").map(c => `"${c.trim()}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = `${serverFixed.value}_${activePage}.csv`;
-      a.click();
-    });
-    inJson.addEventListener("change", e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { loadState(JSON.parse(r.result)); syncRoleFields(); buildTemplates(); render(); };
-      r.readAsText(f);
+      a.download = "staff-studio.csv"; a.click();
     });
 
-    [serverFixed, dateFixed, teamTitle, modAuthor, targetWeekly, targetHours, fontSelect, shadeColor, primaryColor, accentColor, dailyRaw, weeklyRaw, v8Search, v8RankFilter]
-      .forEach(el => el.addEventListener("input", render));
+    ["serverInp", "dateInp", "modeSel", "targetInp", "searchInp", "dailyRaw", "weeklyRaw"].forEach(id => $(id).addEventListener("input", render));
 
-    function saveState() {
-      localStorage.setItem(STORE_KEY, JSON.stringify({
-        srv: serverFixed.value, dt: dateFixed.value, team: teamTitle.value, mod: modAuthor.value,
-        activePage, activeTpl, font: fontSelect.value, shade: shadeColor.value, primary: primaryColor.value,
-        accent: accentColor.value, tW: targetWeekly.value, tH: targetHours.value,
-        dailyRaw: dailyRaw.value, weeklyRaw: weeklyRaw.value, baselineMap
-      }));
-    }
-
-    function loadState(s) {
-      if (!s) return;
-      serverFixed.value = s.srv || serverFixed.value;
-      dateFixed.value = s.dt || dateFixed.value;
-      teamTitle.value = s.team || teamTitle.value;
-      modAuthor.value = s.mod || modAuthor.value;
-      activePage = s.activePage || activePage;
-      activeTpl = s.activeTpl || activeTpl;
-      fontSelect.value = s.font || fontSelect.value;
-      shadeColor.value = s.shade || shadeColor.value;
-      primaryColor.value = s.primary || primaryColor.value;
-      accentColor.value = s.accent || accentColor.value;
-      targetWeekly.value = s.tW || targetWeekly.value;
-      targetHours.value = s.tH || targetHours.value;
-      dailyRaw.value = s.dailyRaw || dailyRaw.value;
-      weeklyRaw.value = s.weeklyRaw || weeklyRaw.value;
-      baselineMap = s.baselineMap || {};
-      document.querySelectorAll(".page-pill").forEach(x => x.classList.toggle("active", x.dataset.page === activePage));
-    }
-
-    dailyRaw.value = [
-      "Helper Aboood | 5.00 | 5 | 2 | 0 | 2h | 120 | 4 | Helper",
-      "SN.Helper Adam | 4.82 | 212 | 45 | 110 | 17h | 640 | 12 | SN.Helper",
-      "Helper Abuha | 4.75 | 60 | 14 | 20 | 08:27:26 | 349 | 8 | AdminLevel1",
-      "Administrator Razan | 4.89 | 75 | 18 | 7 | 13h | 1200 | 19 | AdminLevel2"
+    $("dailyRaw").value = [
+      "Helper Aboood | 5.00 | 5 | 0 | 2h | 120",
+      "SN.Helper Adam | 4.82 | 212 | 110 | 17h | 640",
+      "Administrator Razan | 4.89 | 75 | 7 | 13h | 1200"
     ].join("\n");
-
-    weeklyRaw.value = [
-      "Kiko | 4.82 | 5.00 | 1300 | 1 | 58 | 0 | 3 | true | 46 | Admin",
+    $("weeklyRaw").value = [
       "Ayob | 4.86 | 4.91 | 3809 | 159 | 128 | 3 | 21 | true | 38 | Perfect",
-      "Razan | 4.89 | 4.81 | 247 | 86 | 7 | 5 | 13 | true | 75 | Admin",
       "Omer | 4.81 | 4.75 | 2905 | 223 | 137 | 14 | 15 | false | 15 | Warning"
     ].join("\n");
 
-    loadState(JSON.parse(localStorage.getItem(STORE_KEY) || "null"));
-    syncRoleFields();
-    buildTemplates();
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved) {
+      $("serverInp").value = saved.srv || "Barry ME";
+      $("dateInp").value = saved.dt || "27/12/2026";
+      $("modeSel").value = saved.mode || "moderator";
+      $("targetInp").value = saved.goal || 100;
+      activeTpl = saved.activeTpl || 0;
+      if (saved.daily) $("dailyRaw").value = saved.daily;
+      if (saved.weekly) $("weeklyRaw").value = saved.weekly;
+    }
+    buildTpls();
     render();
-  </script>
-</body>
-</html>
-  <script id="staff-studio-v9-engine">
-    (() => {
-      const V9_KEY = "staff_studio_v9_meta";
-      const V8_KEY = "staff_studio_v8_store";
-
-      const byId = (id) => document.getElementById(id);
-      const reportView = byId("view-report");
-      const ocrView = byId("view-ocr");
-      const rosterView = byId("view-roster");
-      const backupView = byId("view-backup");
-      if (!reportView || !ocrView || !rosterView || !backupView) return;
-
-      // 1) شريط حالة حديث + أدوات توحيد متقدمة أعلى التقرير
-      const v9Bar = document.createElement("div");
-      v9Bar.className = "card";
-      v9Bar.style.cssText = "border-color:rgba(14,165,233,0.45);background:linear-gradient(135deg,rgba(14,165,233,0.10),rgba(245,158,11,0.06));";
-      v9Bar.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">⚡ محرك التطوير الثالث (Staff Studio v9 Engine)</h3>
-          <span id="v9StatusBadge" style="font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,0.18);color:#86efac;font-weight:800;">متصل ومتزامن</span>
-        </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="btn primary" id="v9NormalizeNames">✨ توحيد الأسماء والرتب (LTR)</button>
-          <button type="button" class="btn accent" id="v9AutoSortWeekly">📊 ترتيب حسب الأسبوعي</button>
-          <button type="button" class="btn" id="v9CopyCompact">📋 نسخ ملخص مختصر</button>
-          <button type="button" class="btn" id="v9PdfCanvas">📄 PDF من الـ Canvas</button>
-          <button type="button" class="btn" id="v9ResetFilters">🔄 تفريغ البحث والفلتر</button>
-        </div>
-        <div class="grid-auto" id="v9Metrics" style="margin-top:10px;"></div>
-      `;
-      reportView.insertBefore(v9Bar, reportView.firstElementChild);
-
-      // 2) شريط إعدادات OCR التكيفي داخل تبويب OCR
-      const v9OcrPanel = document.createElement("div");
-      v9OcrPanel.className = "card";
-      v9OcrPanel.innerHTML = `
-        <h3>🎛️ ضبط القصّ التكيفي لـ OCR</h3>
-        <div class="grid-auto">
-          <label>نسبة القصّ الأيمن: <strong id="v9CropVal">42%</strong>
-            <input type="range" id="v9CropSlider" min="25" max="60" value="42" />
-          </label>
-          <label>قوة التباين: <strong id="v9ContrastVal">1.45</strong>
-            <input type="range" id="v9ContrastSlider" min="1.0" max="2.2" step="0.05" value="1.45" />
-          </label>
-          <label>دمج تلقائي مع Responsible
-            <select id="v9AutoWeeklySync">
-              <option value="off">إيقاف</option>
-              <option value="on">تفعيل بعد كل صورة</option>
-            </select>
-          </label>
-        </div>
-        <div class="log" id="v9OcrReport" style="margin-top:10px;">سجل دقة الاستخراج التكيفي جاهز.</div>
-      `;
-      ocrView.appendChild(v9OcrPanel);
-
-      // 3) أدوات تدقيق سريعة في تبويب النسخ الاحتياطي
-      const v9BundleCard = document.createElement("div");
-      v9BundleCard.className = "card";
-      v9BundleCard.innerHTML = `
-        <h3>📦 حزمة التصدير الموحدة (v9)</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="v9BundleAll">تحميل حزمة (JSON + CSV + TXT)</button>
-          <button type="button" class="btn" id="v9RepairStorage">🛠️ فحص وإصلاح التخزين المحلي</button>
-        </div>
-        <div class="log" id="v9StorageLog" style="margin-top:10px;">حالة التخزين سليمة.</div>
-      `;
-      backupView.appendChild(v9BundleCard);
-
-      // Helpers
-      const getDailyLines = () => (byId("dailyRaw")?.value || "").split("\n").map(l => l.trim()).filter(Boolean);
-      const setDailyLines = (lines) => {
-        const el = byId("dailyRaw");
-        if (!el) return;
-        el.value = lines.join("\n");
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-      };
-
-      const detectRankSafe = (name) => {
-        if (typeof detectRank === "function") return detectRank(name);
-        const s = String(name || "").toLowerCase();
-        if (s.startsWith("sn.helper") || s.startsWith("sn helper")) return "SN.Helper";
-        if (s.startsWith("helper")) return "Helper";
-        if (s.startsWith("cm ") || s === "cm") return "Cm";
-        if (s.startsWith("moderator")) return "Moderator";
-        if (s.startsWith("administrator")) return "Administrator";
-        return "Other";
-      };
-
-      const composeNameSafe = (rank, raw) => {
-        if (typeof composeName === "function") return composeName(rank, raw);
-        const clean = String(raw || "").replace(/^(SN\.?Helper|Helper|Cm|Moderator|Administrator)\s+/i, "").trim();
-        return `${rank} ${clean}`.trim();
-      };
-
-      // 4) فرض LTR ومنع انعكاس الأسماء في الجداول (خاصة Moderator)
-      function enforceTableLtr() {
-        const tbl = byId("sheet")?.querySelector("table");
-        if (!tbl) return;
-        tbl.querySelectorAll("tbody tr").forEach((tr) => {
-          const nameCell = tr.querySelector("td.ltr-cell");
-          if (nameCell) {
-            nameCell.setAttribute("dir", "ltr");
-            nameCell.style.direction = "ltr";
-            nameCell.style.unicodeBidi = "isolate";
-            nameCell.style.textAlign = "left";
-          }
-        });
-      }
-
-      // 5) تحديث لوحة المقاييس الذكية
-      function updateV9Metrics() {
-        const lines = getDailyLines();
-        const rows = lines.map((l) => {
-          const p = l.split("|").map(x => x.trim());
-          return {
-            name: p[0] || "",
-            rating: parseFloat(p[1]) || 0,
-            weekly: parseInt(p[2], 10) || 0,
-            flagged: parseInt(p[4], 10) || 0,
-            total: parseInt(p[6], 10) || 0
-          };
-        });
-        const totalRows = rows.length;
-        const zeroWeekly = rows.filter(r => r.weekly === 0).length;
-        const highFlag = rows.filter(r => r.flagged >= 80).length;
-        const avgRating = totalRows ? (rows.reduce((a, b) => a + b.rating, 0) / totalRows).toFixed(2) : "0.00";
-        const top = [...rows].sort((a, b) => b.weekly - a.weekly)[0];
-
-        const box = byId("v9Metrics");
-        if (box) {
-          box.innerHTML = `
-            <div class="kpi">الأعضاء: ${totalRows}</div>
-            <div class="kpi">متوسط التقييم: ${avgRating}</div>
-            <div class="kpi">الأعلى أسبوعياً: ${top ? `${top.name} (${top.weekly})` : "-"}</div>
-            <div class="kpi">أسبوعي = 0: ${zeroWeekly}</div>
-            <div class="kpi">Flag مرتفع (≥80): ${highFlag}</div>
-          `;
-        }
-      }
-
-      // 6) ترقية معالجة OCR التكيفية بدون كسر recognizeWithFallback
-      if (typeof window.preprocessOcrImage === "function" || typeof preprocessOcrImage === "function") {
-        const origPre = window.preprocessOcrImage || preprocessOcrImage;
-        const wrappedPre = async (file, cropRatio = 0.42) => {
-          const sliderRatio = (Number(byId("v9CropSlider")?.value) || 42) / 100;
-          const ratioToUse = cropRatio === 0 ? 0 : sliderRatio;
-          const blob = await origPre(file, ratioToUse);
-          const contrast = Number(byId("v9ContrastSlider")?.value) || 1.45;
-          if (!blob || Math.abs(contrast - 1.45) < 0.02) return blob;
-
-          const bmp = await createImageBitmap(blob);
-          const c = document.createElement("canvas");
-          c.width = bmp.width;
-          c.height = bmp.height;
-          const ctx = c.getContext("2d");
-          ctx.drawImage(bmp, 0, 0);
-          const imgData = ctx.getImageData(0, 0, c.width, c.height);
-          const d = imgData.data;
-          for (let i = 0; i < d.length; i += 4) {
-            const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-            const v = Math.max(0, Math.min(255, (g - 128) * contrast + 128));
-            d[i] = d[i + 1] = d[i + 2] = v;
-          }
-          ctx.putImageData(imgData, 0, 0);
-          return new Promise(res => c.toBlob(b => res(b || blob), "image/png"));
-        };
-        window.preprocessOcrImage = wrappedPre;
-      }
-
-      // أزرار v9
-      byId("v9CropSlider")?.addEventListener("input", (e) => {
-        byId("v9CropVal").textContent = `${e.target.value}%`;
-      });
-      byId("v9ContrastSlider")?.addEventListener("input", (e) => {
-        byId("v9ContrastVal").textContent = Number(e.target.value).toFixed(2);
-      });
-
-      byId("v9NormalizeNames")?.addEventListener("click", () => {
-        const fixed = getDailyLines().map((line) => {
-          const p = line.split("|").map(x => x.trim());
-          const rank = detectRankSafe(p[0]);
-          p[0] = rank !== "Other" ? composeNameSafe(rank, p[0]) : p[0];
-          p[1] = (parseFloat(p[1]) || 0).toFixed(2);
-          return p.join(" | ");
-        });
-        setDailyLines(fixed);
-        if (typeof render === "function") render();
-      });
-
-      byId("v9AutoSortWeekly")?.addEventListener("click", () => {
-        const sorted = getDailyLines().sort((a, b) => {
-          const wa = parseInt(a.split("|")[2], 10) || 0;
-          const wb = parseInt(b.split("|")[2], 10) || 0;
-          return wb - wa;
-        });
-        setDailyLines(sorted);
-        if (typeof render === "function") render();
-      });
-
-      byId("v9CopyCompact")?.addEventListener("click", () => {
-        const srv = byId("serverFixed")?.value || "Barry ME";
-        const dt = byId("dateFixed")?.value || "";
-        const txt = getDailyLines().map((line, i) => {
-          const p = line.split("|").map(x => x.trim());
-          return `${i + 1}. ${p[0]} | W:${p[2] || 0} | ★${p[1] || "0.00"} | T:${p[5] || "0h"}`;
-        }).join("\n");
-        navigator.clipboard?.writeText(`[${srv} • ${dt}]\n${txt}`);
-        byId("v9StatusBadge").textContent = "تم نسخ الملخص";
-      });
-
-      byId("v9ResetFilters")?.addEventListener("click", () => {
-        if (byId("v8Search")) byId("v8Search").value = "";
-        if (byId("v8RankFilter")) byId("v8RankFilter").value = "ALL";
-        if (typeof render === "function") render();
-      });
-
-      byId("v9PdfCanvas")?.addEventListener("click", () => {
-        const canvas = byId("canvasOut");
-        if (!canvas) return window.print();
-        const dataUrl = canvas.toDataURL("image/png");
-        const w = window.open("", "_blank");
-        if (!w) return window.print();
-        w.document.write(`
-          <!DOCTYPE html><html><head><title>Report PDF</title>
-          <style>@page{size:A4 landscape;margin:6mm}body{margin:0;background:#070b14;display:flex;justify-content:center;align-items:center}img{max-width:100%;height:auto}</style>
-          </head><body><img src="${dataUrl}" onload="window.print()" /></body></html>
-        `);
-        w.document.close();
-      });
-
-      byId("v9BundleAll")?.addEventListener("click", () => {
-        const rawJson = localStorage.getItem(V8_KEY) || "{}";
-        const daily = byId("dailyRaw")?.value || "";
-        const discord = byId("discordRaw")?.value || "";
-        const csv = daily.split("\n").filter(Boolean).map(l => l.split("|").map(c => `"${c.trim().replace(/"/g, '""')}"`).join(",")).join("\n");
-
-        const downloadBlob = (name, content, type) => {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([content], { type }));
-          a.download = name;
-          a.click();
-        };
-        const srv = (byId("serverFixed")?.value || "report").replace(/\s+/g, "_");
-        downloadBlob(`${srv}_v9.json`, rawJson, "application/json");
-        downloadBlob(`${srv}_v9.csv`, "\uFEFF" + csv, "text/csv;charset=utf-8;");
-        downloadBlob(`${srv}_discord.txt`, discord, "text/plain;charset=utf-8;");
-      });
-
-      byId("v9RepairStorage")?.addEventListener("click", () => {
-        const log = byId("v9StorageLog");
-        try {
-          const parsed = JSON.parse(localStorage.getItem(V8_KEY) || "null");
-          if (!parsed) {
-            localStorage.setItem(V8_KEY, JSON.stringify({ repairedAt: Date.now() }));
-            log.innerHTML = "⚠️ لم يكن هناك سجل سابق؛ تم تهيئة سجل جديد.";
-          } else {
-            localStorage.setItem(V9_KEY, JSON.stringify({ checkedAt: new Date().toISOString(), keys: Object.keys(parsed).length }));
-            log.innerHTML = `✅ التخزين المحلي سليم (${Object.keys(parsed).length} حقول محفوظة).`;
-          }
-        } catch (err) {
-          log.innerHTML = `❌ خطأ في التخزين: ${err.message}`;
-        }
-      });
-
-      // ربط v9 مع render الأصلي
-      if (typeof window.render === "function") {
-        const prevRender = window.render;
-        window.render = function v9UnifiedRender(...args) {
-          const out = prevRender.apply(this, args);
-          enforceTableLtr();
-          updateV9Metrics();
-          return out;
-        };
-        window.render();
-      } else {
-        enforceTableLtr();
-        updateV9Metrics();
-      }
-    })();
-  </script>
-</body>
-</html>
-  <script id="staff-studio-v10-master">
-    (() => {
-      const V10_KEY = "staff_studio_v10_snapshots_v1";
-      const V8_KEY = "staff_studio_v8_store";
-
-      const $ = (id) => document.getElementById(id);
-      const reportView = $("view-report");
-      const ocrView = $("view-ocr");
-      const rosterView = $("view-roster");
-      const backupView = $("view-backup");
-      const discordView = $("view-discord");
-      if (!reportView || !ocrView || !rosterView || !backupView) return;
-
-      // 1) شريط التحكم الرئيسي v10 أعلى لوحة التقرير
-      const v10Card = document.createElement("div");
-      v10Card.className = "card";
-      v10Card.style.cssText = "border-color:rgba(245,158,11,0.5);background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(14,165,233,0.08));";
-      v10Card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🏛️ التحديث الرابع الأكبر (Staff Studio v10 Master)</h3>
-          <span id="v10Pulse" style="font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(14,165,233,0.2);color:#7dd3fc;font-weight:800;">جاهز للتشغيل</span>
-        </div>
-        <div class="grid-auto" style="margin-bottom:10px;">
-          <label>ترتيب متقدم
-            <select id="v10SortMode">
-              <option value="default">الرتبة ثم الاسم (LTR)</option>
-              <option value="weekly_desc">الأسبوعي (الأعلى → الأقل)</option>
-              <option value="rating_desc">التقييم (الأعلى → الأقل)</option>
-              <option value="flagged_desc">Flagged (الأعلى → الأقل)</option>
-              <option value="hours_desc">الساعات (الأعلى → الأقل)</option>
-            </select>
-          </label>
-          <label>فلترة الحالة
-            <select id="v10StatusFilter">
-              <option value="ALL">الكل</option>
-              <option value="OK">🟢 مكتمل / جيد</option>
-              <option value="MID">🟡 متوسط</option>
-              <option value="LOW">🔴 ضعيف / بعيد</option>
-              <option value="WARN">⚠️ تحذير وقت / Flag</option>
-            </select>
-          </label>
-          <label>اسم اللقطة السريعة
-            <input id="v10SnapLabel" placeholder="مثال: Barry - الأحد" />
-          </label>
-          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn accent" id="v10SaveSnap">💾 حفظ لقطة</button>
-            <button type="button" class="btn primary" id="v10FixAll">🧹 تنظيف شامل</button>
-          </div>
-        </div>
-        <div class="grid-auto" id="v10KpiGrid"></div>
-      `;
-      reportView.insertBefore(v10Card, reportView.firstElementChild);
-
-      // 2) لوحة مراقبة OCR والدفعات داخل تبويب OCR
-      const v10OcrCard = document.createElement("div");
-      v10OcrCard.className = "card";
-      v10OcrCard.innerHTML = `
-        <h3>🧠 مراقب جودة OCR وتدقيق [Weekly]</h3>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-          <button type="button" class="btn" id="v10ZeroWeeklyBtn">🔍 تحديد أصحاب الأسبوعي = 0</button>
-          <button type="button" class="btn" id="v10ExportOcrReport">📥 تصدير تقرير الفحص</button>
-        </div>
-        <div class="log" id="v10OcrAudit">لا توجد فحوصات إضافية بعد.</div>
-      `;
-      ocrView.appendChild(v10OcrCard);
-
-      // 3) مدير اللقطات المتعددة داخل تبويب النسخ الاحتياطي
-      const v10SnapCard = document.createElement("div");
-      v10SnapCard.className = "card";
-      v10SnapCard.innerHTML = `
-        <h3>🗂️ سجل اللقطات المحفوظة (استعادة فورية)</h3>
-        <div class="log" id="v10SnapList">لا توجد لقطات محفوظة.</div>
-      `;
-      backupView.appendChild(v10SnapCard);
-
-      // Helpers
-      const getDailyLines = () => ($("dailyRaw")?.value || "").split("\n").map(l => l.trim()).filter(Boolean);
-      const setDailyLines = (lines) => {
-        const el = $("dailyRaw");
-        if (!el) return;
-        el.value = lines.join("\n");
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-      };
-
-      const parseTimeToHours = (raw) => {
-        const s = String(raw || "").trim();
-        const dhm = s.match(/^(\d+)\.(\d{1,2}):(\d{2}):(\d{2})$/);
-        if (dhm) return (+dhm[1]) * 24 + (+dhm[2]) + (+dhm[3]) / 60;
-        const hms = s.match(/^(\d{1,3}):(\d{2}):(\d{2})$/);
-        if (hms) return (+hms[1]) + (+hms[2]) / 60;
-        const n = parseFloat(s.replace(",", "."));
-        return Number.isFinite(n) ? n : 0;
-      };
-
-      const parseDailyObjects = () => getDailyLines().map((line, idx) => {
-        const p = line.split("|").map(x => x.trim());
-        const time = p[5] || "0h";
-        return {
-          idx,
-          raw: line,
-          name: p[0] || "",
-          rating: parseFloat(p[1]) || 0,
-          weekly: parseInt(p[2], 10) || 0,
-          today: parseInt(p[3], 10) || 0,
-          flagged: parseInt(p[4], 10) || 0,
-          time,
-          hours: parseTimeToHours(time),
-          total: parseInt(p[6], 10) || 0,
-          logins: parseInt(p[7], 10) || 0,
-          level: p[8] || "Helper"
-        };
-      });
-
-      // 4) قفل LTR على جميع خلايا الأسماء في الجداول (بما فيها Moderator)
-      function lockAllNameCellsLtr() {
-        const sheet = $("sheet");
-        if (!sheet) return;
-        sheet.querySelectorAll("tbody tr").forEach((tr) => {
-          const cell = tr.querySelector("td.ltr-cell");
-          if (!cell) return;
-          cell.setAttribute("dir", "ltr");
-          cell.style.direction = "ltr";
-          cell.style.unicodeBidi = "isolate";
-          cell.style.textAlign = "left";
-          cell.style.minWidth = "240px";
-        });
-      }
-
-      // 5) تطبيق فلترة الحالة (OK / MID / LOW / WARN)
-      function applyStatusFilter() {
-        const filter = $("v10StatusFilter")?.value || "ALL";
-        const tW = Math.max(1, parseInt($("targetWeekly")?.value, 10) || 100);
-        const rows = parseDailyObjects();
-        const tbody = $("tbody");
-        if (!tbody) return;
-
-        const trs = Array.from(tbody.querySelectorAll("tr"));
-        trs.forEach((tr) => {
-          const txt = tr.textContent || "";
-          const matched = rows.find(r => r.name && txt.includes(r.name));
-          if (!matched) { tr.style.display = ""; return; }
-
-          const ratio = matched.weekly / tW;
-          const isWarn = (matched.hours > 0 && matched.hours < 1) || matched.flagged >= 80;
-          let pass = true;
-          if (filter === "OK") pass = ratio >= 1;
-          else if (filter === "MID") pass = ratio >= 0.5 && ratio < 1;
-          else if (filter === "LOW") pass = ratio < 0.5;
-          else if (filter === "WARN") pass = isWarn;
-          tr.style.display = pass ? "" : "none";
-        });
-      }
-
-      // 6) تحديث مؤشرات v10 وتدقيق OCR
-      function updateV10Dashboard() {
-        const rows = parseDailyObjects();
-        const tW = Math.max(1, parseInt($("targetWeekly")?.value, 10) || 100);
-        const count = rows.length;
-        const okCount = rows.filter(r => r.weekly >= tW).length;
-        const warnCount = rows.filter(r => (r.hours > 0 && r.hours < 1) || r.flagged >= 80).length;
-        const zeroCount = rows.filter(r => r.weekly === 0).length;
-        const totalHours = rows.reduce((s, r) => s + r.hours, 0).toFixed(1);
-
-        const grid = $("v10KpiGrid");
-        if (grid) {
-          grid.innerHTML = `
-            <div class="kpi">الأعضاء: ${count}</div>
-            <div class="kpi">مكتمل: ${okCount}</div>
-            <div class="kpi">تحذيرات: ${warnCount}</div>
-            <div class="kpi">أسبوعي = 0: ${zeroCount}</div>
-            <div class="kpi">إجمالي الساعات: ${totalHours}h</div>
-          `;
-        }
-
-        const audit = $("v10OcrAudit");
-        if (audit) {
-          const issues = rows.filter(r => r.weekly === 0 || (r.total > 0 && r.weekly > r.total));
-          audit.innerHTML = issues.length
-            ? issues.map(r => `<div>⚠️ <b>${r.name}</b> — Weekly: ${r.weekly} | Total: ${r.total} | Time: ${r.time}</div>`).join("")
-            : "<div>✅ جميع سجلات OCR متسقة مع بنية [Weekly].</div>";
-        }
-      }
-
-      // 7) إدارة اللقطات المتعددة
-      const loadSnaps = () => JSON.parse(localStorage.getItem(V10_KEY) || "[]");
-      const saveSnaps = (arr) => localStorage.setItem(V10_KEY, JSON.stringify(arr.slice(0, 25)));
-
-      function renderSnapList() {
-        const box = $("v10SnapList");
-        if (!box) return;
-        const snaps = loadSnaps();
-        if (!snaps.length) {
-          box.innerHTML = "لا توجد لقطات محفوظة.";
-          return;
-        }
-        box.innerHTML = snaps.map((s, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.14);">
-            <span>• <b>${s.label}</b> (${s.server} • ${s.date} • ${s.count} عضو)</span>
-            <span style="display:flex;gap:5px;">
-              <button type="button" class="btn" data-restore="${i}">استعادة</button>
-              <button type="button" class="btn" data-rm="${i}">حذف</button>
-            </span>
-          </div>
-        `).join("");
-
-        box.querySelectorAll("[data-restore]").forEach(b => b.addEventListener("click", () => {
-          const s = loadSnaps()[Number(b.dataset.restore)];
-          if (!s) return;
-          if ($("serverFixed")) $("serverFixed").value = s.server;
-          if ($("dateFixed")) $("dateFixed").value = s.date;
-          if ($("dailyRaw")) $("dailyRaw").value = s.daily;
-          if ($("weeklyRaw")) $("weeklyRaw").value = s.weekly;
-          if (typeof render === "function") render();
-          $("v10Pulse").textContent = `تمت استعادة: ${s.label}`;
-        }));
-
-        box.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
-          const next = loadSnaps().filter((_, i) => i !== Number(b.dataset.rm));
-          saveSnaps(next);
-          renderSnapList();
-        }));
-      }
-
-      // أحداث الأزرار
-      $("v10SaveSnap")?.addEventListener("click", () => {
-        const snaps = loadSnaps();
-        const label = ($("v10SnapLabel")?.value || "").trim() || new Date().toLocaleString("ar");
-        snaps.unshift({
-          label,
-          server: $("serverFixed")?.value || "Barry ME",
-          date: $("dateFixed")?.value || "",
-          count: getDailyLines().length,
-          daily: $("dailyRaw")?.value || "",
-          weekly: $("weeklyRaw")?.value || ""
-        });
-        saveSnaps(snaps);
-        if ($("v10SnapLabel")) $("v10SnapLabel").value = "";
-        renderSnapList();
-        $("v10Pulse").textContent = "تم حفظ اللقطة";
-      });
-
-      $("v10FixAll")?.addEventListener("click", () => {
-        const fixed = parseDailyObjects().map(r => {
-          const cleanName = r.name.replace(/\s{2,}/g, " ").trim();
-          return `${cleanName} | ${r.rating.toFixed(2)} | ${r.weekly} | ${r.today} | ${r.flagged} | ${r.time} | ${r.total} | ${r.logins} | ${r.level}`;
-        });
-        setDailyLines(fixed);
-        if (typeof render === "function") render();
-        $("v10Pulse").textContent = "تم التنظيف الشامل";
-      });
-
-      $("v10ZeroWeeklyBtn")?.addEventListener("click", () => {
-        const zeros = parseDailyObjects().filter(r => r.weekly === 0);
-        $("v10OcrAudit").innerHTML = zeros.length
-          ? zeros.map(r => `<div>• ${r.name} (Total: ${r.total})</div>`).join("")
-          : "<div>✅ لا يوجد أعضاء بقيمة أسبوعية صفر.</div>";
-      });
-
-      $("v10ExportOcrReport")?.addEventListener("click", () => {
-        const txt = $("v10OcrAudit")?.innerText || "";
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
-        a.download = `ocr_audit_${Date.now()}.txt`;
-        a.click();
-      });
-
-      $("v10SortMode")?.addEventListener("change", (e) => {
-        const mode = e.target.value;
-        if (mode === "default") return;
-        const rows = parseDailyObjects();
-        rows.sort((a, b) => {
-          if (mode === "weekly_desc") return b.weekly - a.weekly;
-          if (mode === "rating_desc") return b.rating - a.rating;
-          if (mode === "flagged_desc") return b.flagged - a.flagged;
-          if (mode === "hours_desc") return b.hours - a.hours;
-          return 0;
-        });
-        setDailyLines(rows.map(r => r.raw));
-        if (typeof render === "function") render();
-      });
-
-      $("v10StatusFilter")?.addEventListener("change", applyStatusFilter);
-
-      // ربط v10 مع render الأصلي
-      if (typeof window.render === "function") {
-        const prev = window.render;
-        window.render = function v10MasterRender(...args) {
-          const out = prev.apply(this, args);
-          lockAllNameCellsLtr();
-          applyStatusFilter();
-          updateV10Dashboard();
-          try {
-            localStorage.setItem(V8_KEY, localStorage.getItem(V8_KEY) || "{}");
-          } catch {}
-          return out;
-        };
-        window.render();
-      } else {
-        lockAllNameCellsLtr();
-        updateV10Dashboard();
-      }
-
-      renderSnapList();
-    })();
-  </script>
-</body>
-</html>
-  <script id="staff-studio-v11-nexus">
-    (() => {
-      const V11_KEY = "staff_studio_v11_config_v1";
-      const V10_KEY = "staff_studio_v10_snapshots_v1";
-
-      const $ = (id) => document.getElementById(id);
-      const reportView = $("view-report");
-      const backupView = $("view-backup");
-      const discordView = $("view-discord");
-      if (!reportView || !backupView) return;
-
-      // 1) بطاقة المقارنة المباشرة بين لقطتين (Diff Engine) داخل لوحة التقرير
-      const v11DiffCard = document.createElement("div");
-      v11DiffCard.className = "card";
-      v11DiffCard.style.cssText = "border-color:rgba(34,197,94,0.45);background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(14,165,233,0.06));";
-      v11DiffCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🧬 محرك المقارنة المباشرة v11 (Diff Matrix)</h3>
-          <span id="v11HealthBadge" style="font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,0.18);color:#86efac;font-weight:800;">فحص الجاهزية: OK</span>
-        </div>
-        <div class="grid-auto" style="margin-bottom:10px;">
-          <label>اللقطة الأقدم (Base)
-            <select id="v11BaseSnap"></select>
-          </label>
-          <label>اللقطة الأحدث (Current)
-            <select id="v11CurrSnap"></select>
-          </label>
-          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn primary" id="v11RunDiff">📊 مقارنة الآن</button>
-            <button type="button" class="btn" id="v11CopyDiff">📋 نسخ الفروقات</button>
-          </div>
-        </div>
-        <div class="table-wrap" id="v11DiffWrap">
-          <div class="log">احفظ لقطتين أو أكثر من مدير اللقطات لمقارنة التغير الأسبوعي.</div>
-        </div>
-      `;
-      reportView.insertBefore(v11DiffCard, reportView.children[1] || null);
-
-      // 2) إرسال مباشر عبر Discord Webhook داخل تبويب الديسكورد
-      if (discordView) {
-        const v11HookCard = document.createElement("div");
-        v11HookCard.className = "card";
-        v11HookCard.innerHTML = `
-          <h3>🚀 إرسال مباشر إلى Discord Webhook (v11)</h3>
-          <div class="grid-auto">
-            <label>Webhook URL (يُحفظ محلياً فقط)
-              <input id="v11WebhookUrl" type="password" placeholder="https://discord.com/api/webhooks/..." />
-            </label>
-            <label>اسم المرسل
-              <input id="v11WebhookUser" value="Staff Studio v11" />
-            </label>
-            <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-              <button type="button" class="btn accent" id="v11SendWebhook">إرسال الكليشة</button>
-              <button type="button" class="btn" id="v11SaveWebhook">حفظ الرابط</button>
-            </div>
-          </div>
-          <div class="log" id="v11WebhookLog" style="margin-top:8px;">جاهز للإرسال.</div>
-        `;
-        discordView.appendChild(v11HookCard);
-      }
-
-      // 3) فحص جاهزية GitHub Pages داخل تبويب النسخ الاحتياطي
-      const v11DiagCard = document.createElement("div");
-      v11DiagCard.className = "card";
-      v11DiagCard.innerHTML = `
-        <h3>🩺 فحص جاهزية الموقع (v11 Diagnostics)</h3>
-        <button type="button" class="btn primary" id="v11RunDiag">تشغيل الفحص الشامل</button>
-        <div class="log" id="v11DiagLog" style="margin-top:8px;">اضغط لتشغيل الفحص.</div>
-      `;
-      backupView.appendChild(v11DiagCard);
-
-      const loadCfg = () => JSON.parse(localStorage.getItem(V11_KEY) || "{}");
-      const saveCfg = (obj) => localStorage.setItem(V11_KEY, JSON.stringify({ ...loadCfg(), ...obj }));
-
-      const getSnaps = () => {
-        try { return JSON.parse(localStorage.getItem(V10_KEY) || "[]"); }
-        catch { return []; }
-      };
-
-      const parseLinesToMap = (rawText) => {
-        const map = new Map();
-        String(rawText || "").split("\n").map(l => l.trim()).filter(Boolean).forEach((line) => {
-          const p = line.split("|").map(x => x.trim());
-          const name = p[0] || "";
-          if (!name) return;
-          map.set(name.toLowerCase(), {
-            name,
-            rating: parseFloat(p[1]) || 0,
-            weekly: parseInt(p[2], 10) || 0,
-            flagged: parseInt(p[4], 10) || 0,
-            time: p[5] || "0h"
-          });
-        });
-        return map;
-      };
-
-      function populateSnapSelects() {
-        const baseSel = $("v11BaseSnap");
-        const currSel = $("v11CurrSnap");
-        if (!baseSel || !currSel) return;
-        const snaps = getSnaps();
-        const opts = snaps.map((s, i) => `<option value="${i}">${s.label || `Snap #${i + 1}`} (${s.server || ""})</option>`).join("");
-        baseSel.innerHTML = opts || `<option value="">لا توجد لقطات</option>`;
-        currSel.innerHTML = opts || `<option value="">لا توجد لقطات</option>`;
-        if (snaps.length >= 2) {
-          baseSel.value = String(snaps.length - 1);
-          currSel.value = "0";
-        }
-      }
-
-      let lastDiffText = "";
-
-      function runDiff() {
-        const snaps = getSnaps();
-        const wrap = $("v11DiffWrap");
-        if (!wrap) return;
-        if (snaps.length < 2) {
-          wrap.innerHTML = `<div class="log">احفظ لقطتين على الأقل من زر "حفظ لقطة" لعرض المقارنة.</div>`;
-          return;
-        }
-        const bIdx = Number($("v11BaseSnap")?.value ?? 1);
-        const cIdx = Number($("v11CurrSnap")?.value ?? 0);
-        const baseSnap = snaps[bIdx] || snaps[1];
-        const currSnap = snaps[cIdx] || snaps[0];
-
-        const baseMap = parseLinesToMap(baseSnap.daily);
-        const currMap = parseLinesToMap(currSnap.daily);
-        const keys = Array.from(new Set([...baseMap.keys(), ...currMap.keys()]));
-
-        const rows = keys.map((k) => {
-          const b = baseMap.get(k) || { name: k, rating: 0, weekly: 0, flagged: 0 };
-          const c = currMap.get(k) || { name: k, rating: 0, weekly: 0, flagged: 0 };
-          return {
-            name: c.name || b.name,
-            bW: b.weekly,
-            cW: c.weekly,
-            dW: c.weekly - b.weekly,
-            dR: (c.rating - b.rating).toFixed(2),
-            dF: c.flagged - b.flagged
-          };
-        }).sort((a, b) => Math.abs(b.dW) - Math.abs(a.dW));
-
-        lastDiffText = rows.map(r =>
-          `${r.name} | W: ${r.bW} → ${r.cW} (${r.dW >= 0 ? "+" : ""}${r.dW}) | ΔRating: ${r.dR} | ΔFlag: ${r.dF >= 0 ? "+" : ""}${r.dF}`
-        ).join("\n");
-
-        wrap.innerHTML = `
-          <table>
-            <thead>
-              <tr><th>#</th><th>العضو (LTR)</th><th>Base W</th><th>Curr W</th><th>Δ Weekly</th><th>Δ Rating</th><th>Δ Flag</th></tr>
-            </thead>
-            <tbody>
-              ${rows.map((r, i) => `
-                <tr>
-                  <td>${i + 1}</td>
-                  <td class="ltr-cell name-shade">${r.name}</td>
-                  <td>${r.bW}</td>
-                  <td>${r.cW}</td>
-                  <td class="${r.dW >= 0 ? "c-ok" : "c-low"}">${r.dW >= 0 ? "+" : ""}${r.dW}</td>
-                  <td>${r.dR}</td>
-                  <td class="${r.dF <= 0 ? "c-ok" : "c-mid"}">${r.dF >= 0 ? "+" : ""}${r.dF}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
-      }
-
-      $("v11RunDiff")?.addEventListener("click", runDiff);
-      $("v11CopyDiff")?.addEventListener("click", () => {
-        if (!lastDiffText) runDiff();
-        if (lastDiffText) navigator.clipboard?.writeText(lastDiffText);
-      });
-
-      const cfg = loadCfg();
-      if ($("v11WebhookUrl") && cfg.webhookUrl) $("v11WebhookUrl").value = cfg.webhookUrl;
-      if ($("v11WebhookUser") && cfg.webhookUser) $("v11WebhookUser").value = cfg.webhookUser;
-
-      $("v11SaveWebhook")?.addEventListener("click", () => {
-        saveCfg({
-          webhookUrl: ($("v11WebhookUrl")?.value || "").trim(),
-          webhookUser: ($("v11WebhookUser")?.value || "Staff Studio v11").trim()
-        });
-        const log = $("v11WebhookLog");
-        if (log) log.innerHTML = "✅ تم حفظ إعدادات Webhook محلياً.";
-      });
-
-      $("v11SendWebhook")?.addEventListener("click", async () => {
-        const url = ($("v11WebhookUrl")?.value || "").trim();
-        const username = ($("v11WebhookUser")?.value || "Staff Studio v11").trim();
-        const content = ($("discordRaw")?.value || "").slice(0, 1900);
-        const log = $("v11WebhookLog");
-        if (!url) {
-          if (log) log.innerHTML = "⚠️ أدخل رابط Webhook أولاً.";
-          return;
-        }
-        try {
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, content: content || "Empty report" })
-          });
-          if (log) log.innerHTML = res.ok ? "✅ تم الإرسال إلى الديسكورد." : `⚠️ فشل الإرسال (${res.status}).`;
-        } catch (err) {
-          if (log) log.innerHTML = `❌ خطأ شبكة: ${err.message}`;
-        }
-      });
-
-      $("v11RunDiag")?.addEventListener("click", () => {
-        const checks = [
-          ["sheet", Boolean($("sheet"))],
-          ["canvasOut", Boolean($("canvasOut"))],
-          ["dailyRaw", Boolean($("dailyRaw"))],
-          ["weeklyRaw", Boolean($("weeklyRaw"))],
-          ["Tesseract", typeof Tesseract !== "undefined"],
-          ["localStorage", (() => { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); return true; } catch { return false; } })()]
-        ];
-        const log = $("v11DiagLog");
-        if (log) {
-          log.innerHTML = checks.map(([k, ok]) => `<div>${ok ? "✅" : "❌"} ${k}</div>`).join("");
-        }
-        const badge = $("v11HealthBadge");
-        if (badge) {
-          const allOk = checks.every(([, ok]) => ok);
-          badge.textContent = allOk ? "فحص الجاهزية: OK" : "فحص الجاهزية: تنبيه";
-        }
-      });
-
-      if (typeof window.render === "function") {
-        const prev = window.render;
-        window.render = function v11NexusRender(...args) {
-          const out = prev.apply(this, args);
-          populateSnapSelects();
-          return out;
-        };
-      }
-
-      populateSnapSelects();
-    })();
-  </script>
-</body>
-</html>
-  <script id="staff-studio-v12-omni">
-    (() => {
-      const V12_KEY = "staff_studio_v12_omni_v1";
-      const V10_KEY = "staff_studio_v10_snapshots_v1";
-      const V8_KEY = "staff_studio_v8_store";
-
-      const $ = (id) => document.getElementById(id);
-      const reportView = $("view-report");
-      const ocrView = $("view-ocr");
-      const rosterView = $("view-roster");
-      const backupView = $("view-backup");
-      const discordView = $("view-discord");
-      if (!reportView || !backupView) return;
-
-      const DEFAULT_SERVER_GOALS = {
-        "Barry ME": { weeklyTarget: 100, hoursTarget: 10, teamTitle: "Helper Barry" },
-        "Laguna":   { weeklyTarget: 90,  hoursTarget: 9,  teamTitle: "Helper Laguna" },
-        "Lomita":   { weeklyTarget: 85,  hoursTarget: 8,  teamTitle: "Helper Lomita" }
-      };
-
-      const loadV12 = () => {
-        try {
-          return JSON.parse(localStorage.getItem(V12_KEY) || "{}");
-        } catch {
-          return {};
-        }
-      };
-
-      const saveV12 = (patch) => {
-        const next = { ...loadV12(), ...patch };
-        try {
-          localStorage.setItem(V12_KEY, JSON.stringify(next));
-        } catch {}
-        return next;
-      };
-
-      const getServerGoals = () => ({
-        ...DEFAULT_SERVER_GOALS,
-        ...(loadV12().serverGoals || {})
-      });
-
-      const parseDurationHours = (raw) => {
-        const s = String(raw || "").trim();
-        if (!s) return 0;
-        const dhm = s.match(/^(\d+)\.(\d{1,2}):(\d{2}):(\d{2})$/);
-        if (dhm) return (+dhm[1]) * 24 + (+dhm[2]) + (+dhm[3]) / 60 + (+dhm[4]) / 3600;
-        const hms = s.match(/^(\d{1,4}):(\d{2}):(\d{2})$/);
-        if (hms) return (+hms[1]) + (+hms[2]) / 60 + (+hms[3]) / 3600;
-        const hm = s.match(/(\d+(?:\.\d+)?)\s*h(?:\s*(\d+)\s*m)?/i);
-        if (hm) return parseFloat(hm[1]) + (parseInt(hm[2] || "0", 10) / 60);
-        const mOnly = s.match(/^(\d+(?:\.\d+)?)\s*m$/i);
-        if (mOnly) return parseFloat(mOnly[1]) / 60;
-        const n = parseFloat(s.replace(",", "."));
-        return Number.isFinite(n) ? n : 0;
-      };
-
-      const getDailyRecords = () => {
-        const raw = $("dailyRaw")?.value || "";
-        return raw
-          .split("\n")
-          .map((l) => l.trim())
-          .filter(Boolean)
-          .map((line, idx) => {
-            const p = line.split("|").map((x) => x.trim());
-            const time = p[5] || "0h";
-            return {
-              idx,
-              raw: line,
-              name: p[0] || `Member ${idx + 1}`,
-              rating: parseFloat(p[1]) || 0,
-              weekly: parseInt(p[2], 10) || 0,
-              today: parseInt(p[3], 10) || 0,
-              flagged: parseInt(p[4], 10) || 0,
-              time,
-              hours: parseDurationHours(time),
-              total: parseInt(p[6], 10) || 0,
-              logins: parseInt(p[7], 10) || 0,
-              level: p[8] || "Helper"
-            };
-          });
-      };
-
-      const setDailyRecords = (records) => {
-        const el = $("dailyRaw");
-        if (!el) return;
-        el.value = records
-          .map((r) => `${r.name} | ${Number(r.rating).toFixed(2)} | ${r.weekly} | ${r.today} | ${r.flagged} | ${r.time} | ${r.total} | ${r.logins} | ${r.level}`)
-          .join("\n");
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-      };
-
-      // 1) بطاقة الأهداف والرادار داخل لوحة التقرير
-      const v12RadarCard = document.createElement("div");
-      v12RadarCard.className = "card";
-      v12RadarCard.style.cssText = "border-color:rgba(168,85,247,0.48);background:linear-gradient(135deg,rgba(168,85,247,0.10),rgba(14,165,233,0.06));";
-      v12RadarCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🛰️ رادار الأداء وأهداف السيرفرات (Staff Studio v12 Omni)</h3>
-          <span id="v12ActiveServerTag" style="font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(168,85,247,0.22);color:#e9d5ff;font-weight:800;">Server: Barry ME</span>
-        </div>
-        <div class="grid-auto" style="margin-bottom:10px;">
-          <label>سيرفر الأهداف
-            <select id="v12GoalServer">
-              <option value="Barry ME">Barry ME</option>
-              <option value="Laguna">Laguna</option>
-              <option value="Lomita">Lomita</option>
-            </select>
-          </label>
-          <label>هدف الأسبوعي للسيرفر <input id="v12GoalWeekly" type="number" min="1" value="100" /></label>
-          <label>هدف الساعات للسيرفر <input id="v12GoalHours" type="number" min="0.5" step="0.5" value="10" /></label>
-          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn primary" id="v12SaveGoal">حفظ هدف السيرفر</button>
-            <button type="button" class="btn accent" id="v12ApplyGoal">تطبيق على التقرير</button>
-          </div>
-        </div>
-        <div class="grid-auto" id="v12RiskSummary" style="margin-bottom:10px;"></div>
-        <div class="table-wrap" id="v12RiskTableWrap"></div>
-      `;
-      reportView.insertBefore(v12RadarCard, reportView.children[1] || null);
-
-      // 2) أدوات تنظيف متقدمة داخل تبويب الأعضاء
-      if (rosterView) {
-        const v12RosterCard = document.createElement("div");
-        v12RosterCard.className = "card";
-        v12RosterCard.innerHTML = `
-          <h3>🧹 أدوات صيانة القائمة (v12)</h3>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-            <button type="button" class="btn primary" id="v12Dedupe">إزالة التكرار (الإبقاء على الأعلى أسبوعياً)</button>
-            <button type="button" class="btn accent" id="v12RoundRatings">توحيد التقييم (0.00)</button>
-            <button type="button" class="btn" id="v12SortRisk">ترتيب حسب الخطورة</button>
-          </div>
-          <div class="log" id="v12RosterLog">جاهز لصيانة السجلات.</div>
-        `;
-        rosterView.appendChild(v12RosterCard);
-      }
-
-      // 3) مولّد Discord Embed JSON وMarkdown داخل تبويب الديسكورد
-      if (discordView) {
-        const v12DiscordCard = document.createElement("div");
-        v12DiscordCard.className = "card";
-        v12DiscordCard.innerHTML = `
-          <h3>🧩 مولّد Markdown وEmbed JSON (v12)</h3>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-            <button type="button" class="btn primary" id="v12GenMd">توليد Markdown</button>
-            <button type="button" class="btn accent" id="v12GenEmbed">توليد Webhook Embed JSON</button>
-            <button type="button" class="btn" id="v12CopyEmbed">نسخ الناتج</button>
-          </div>
-          <textarea id="v12EmbedBox" readonly style="min-height:130px;"></textarea>
-        `;
-        discordView.appendChild(v12DiscordCard);
-      }
-
-      // 4) سجل تدقيق OCR إضافي داخل تبويب OCR
-      if (ocrView) {
-        const v12OcrCard = document.createElement("div");
-        v12OcrCard.className = "card";
-        v12OcrCard.innerHTML = `
-          <h3>🔬 فحص ثبات حقول OCR (v12)</h3>
-          <button type="button" class="btn" id="v12AuditOcr">فحص القيم الشاذة الآن</button>
-          <div class="log" id="v12OcrBox" style="margin-top:8px;">لم يتم الفحص بعد.</div>
-        `;
-        ocrView.appendChild(v12OcrCard);
-      }
-
-      // 5) أرشيف النسخ الكاملة داخل تبويب النسخ الاحتياطي
-      const v12ArchiveCard = document.createElement("div");
-      v12ArchiveCard.className = "card";
-      v12ArchiveCard.innerHTML = `
-        <h3>🗄️ أرشيف التصدير الشامل (v12)</h3>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="v12ExportBundleJson">تصدير ملف حالة كامل (.json)</button>
-          <button type="button" class="btn accent" id="v12ExportMarkdown">تصدير تقرير Markdown (.md)</button>
-        </div>
-        <div class="log" id="v12ArchiveLog" style="margin-top:8px;">جاهز للتصدير.</div>
-      `;
-      backupView.appendChild(v12ArchiveCard);
-
-      const classifyRisk = (r, tW, tH) => {
-        const wRatio = r.weekly / Math.max(1, tW);
-        const hRatio = r.hours / Math.max(0.5, tH);
-        if (wRatio >= 1 && hRatio >= 0.8 && r.flagged < 80) return { label: "ممتاز", cls: "c-ok", score: 0 };
-        if (wRatio >= 0.5 && r.flagged < 120) return { label: "مستقر", cls: "c-mid", score: 1 };
-        if (r.weekly === 0 || (r.hours > 0 && r.hours < 1)) return { label: "خطر", cls: "c-low", score: 3 };
-        return { label: "مراقبة", cls: "c-mid", score: 2 };
-      };
-
-      function syncGoalInputsFromServer() {
-        const srv = $("serverFixed")?.value || "Barry ME";
-        const goals = getServerGoals();
-        const g = goals[srv] || DEFAULT_SERVER_GOALS["Barry ME"];
-        if ($("v12GoalServer")) $("v12GoalServer").value = goals[srv] ? srv : "Barry ME";
-        if ($("v12GoalWeekly")) $("v12GoalWeekly").value = g.weeklyTarget;
-        if ($("v12GoalHours")) $("v12GoalHours").value = g.hoursTarget;
-        if ($("v12ActiveServerTag")) $("v12ActiveServerTag").textContent = `Server: ${srv}`;
-      }
-
-      function renderRiskRadar() {
-        const tW = Math.max(1, parseInt($("targetWeekly")?.value, 10) || 100);
-        const tH = Math.max(0.5, parseFloat($("targetHours")?.value) || 10);
-        const rows = getDailyRecords();
-
-        const buckets = { ممتاز: 0, مستقر: 0, مراقبة: 0, خطر: 0 };
-        const enriched = rows.map((r) => {
-          const risk = classifyRisk(r, tW, tH);
-          buckets[risk.label] = (buckets[risk.label] || 0) + 1;
-          return { ...r, risk };
-        });
-
-        const summary = $("v12RiskSummary");
-        if (summary) {
-          summary.innerHTML = `
-            <div class="kpi">🟢 ممتاز: ${buckets["ممتاز"]}</div>
-            <div class="kpi">🟡 مستقر: ${buckets["مستقر"]}</div>
-            <div class="kpi">🟠 مراقبة: ${buckets["مراقبة"]}</div>
-            <div class="kpi">🔴 خطر: ${buckets["خطر"]}</div>
-          `;
-        }
-
-        const wrap = $("v12RiskTableWrap");
-        if (wrap) {
-          const focusRows = enriched.filter((x) => x.risk.score >= 2).slice(0, 12);
-          wrap.innerHTML = focusRows.length
-            ? `<table><thead><tr><th>#</th><th>العضو (LTR)</th><th>Weekly</th><th>Hours</th><th>Flagged</th><th>الحالة</th></tr></thead><tbody>${
-                focusRows.map((x, i) => `<tr><td>${i + 1}</td><td class="ltr-cell name-shade">${x.name}</td><td>${x.weekly}</td><td>${x.hours.toFixed(1)}h</td><td>${x.flagged}</td><td class="${x.risk.cls}">${x.risk.label}</td></tr>`).join("")
-              }</tbody></table>`
-            : `<div class="log">✅ لا توجد حالات مراقبة أو خطر حالياً.</div>`;
-        }
-      }
-
-      function buildMarkdownReport() {
-        const srv = $("serverFixed")?.value || "Barry ME";
-        const dt = $("dateFixed")?.value || "";
-        const team = $("teamTitle")?.value || "Staff";
-        const rows = getDailyRecords();
-        const header = `# ${team} — ${srv} (${dt})\n\n| # | Member | Rating | Weekly | Flagged | Time | Total |\n|---:|---|---:|---:|---:|---:|---:|`;
-        const body = rows.map((r, i) => `| ${i + 1} | ${r.name} | ${r.rating.toFixed(2)} | ${r.weekly} | ${r.flagged} | ${r.time} | ${r.total} |`).join("\n");
-        return `${header}\n${body}`;
-      }
-
-      function buildEmbedJson() {
-        const srv = $("serverFixed")?.value || "Barry ME";
-        const dt = $("dateFixed")?.value || "";
-        const rows = getDailyRecords();
-        const top3 = [...rows].sort((a, b) => b.weekly - a.weekly).slice(0, 3);
-        const totalW = rows.reduce((s, r) => s + r.weekly, 0);
-        return JSON.stringify({
-          username: "Staff Studio v12",
-          embeds: [{
-            title: `${srv} — Performance Report (${dt})`,
-            color: 0x0ea5e9,
-            fields: [
-              { name: "Staff Count", value: String(rows.length), inline: true },
-              { name: "Weekly Total", value: String(totalW), inline: true },
-              { name: "Top 3", value: top3.map((r, i) => `${i + 1}. ${r.name} (${r.weekly})`).join("\n") || "N/A", inline: false }
-            ]
-          }]
-        }, null, 2);
-      }
-
-      $("v12SaveGoal")?.addEventListener("click", () => {
-        const key = $("v12GoalServer")?.value || ($("serverFixed")?.value || "Barry ME");
-        const goals = getServerGoals();
-        goals[key] = {
-          weeklyTarget: Math.max(1, parseInt($("v12GoalWeekly")?.value, 10) || 100),
-          hoursTarget: Math.max(0.5, parseFloat($("v12GoalHours")?.value) || 10),
-          teamTitle: $("teamTitle")?.value || `Helper ${key}`
-        };
-        saveV12({ serverGoals: goals });
-        if ($("v12ArchiveLog")) $("v12ArchiveLog").innerHTML = `✅ تم حفظ هدف السيرفر: ${key}`;
-      });
-
-      $("v12ApplyGoal")?.addEventListener("click", () => {
-        const key = $("v12GoalServer")?.value || ($("serverFixed")?.value || "Barry ME");
-        const g = getServerGoals()[key];
-        if (!g) return;
-        if ($("serverFixed")) $("serverFixed").value = key;
-        if ($("targetWeekly")) $("targetWeekly").value = String(g.weeklyTarget);
-        if ($("targetHours")) $("targetHours").value = String(g.hoursTarget);
-        if (typeof window.render === "function") window.render();
-      });
-
-      $("v12Dedupe")?.addEventListener("click", () => {
-        const map = new Map();
-        getDailyRecords().forEach((r) => {
-          const k = r.name.toLowerCase();
-          const prev = map.get(k);
-          if (!prev || r.weekly > prev.weekly) map.set(k, r);
-        });
-        const next = Array.from(map.values());
-        setDailyRecords(next);
-        if ($("v12RosterLog")) $("v12RosterLog").innerHTML = `✅ تم توحيد القائمة إلى ${next.length} عضو.`;
-      });
-
-      $("v12RoundRatings")?.addEventListener("click", () => {
-        setDailyRecords(getDailyRecords());
-        if ($("v12RosterLog")) $("v12RosterLog").innerHTML = "✅ تم توحيد خانات التقييم.";
-      });
-
-      $("v12SortRisk")?.addEventListener("click", () => {
-        const tW = Math.max(1, parseInt($("targetWeekly")?.value, 10) || 100);
-        const tH = Math.max(0.5, parseFloat($("targetHours")?.value) || 10);
-        const sorted = [...getDailyRecords()].sort((a, b) => classifyRisk(b, tW, tH).score - classifyRisk(a, tW, tH).score);
-        setDailyRecords(sorted);
-      });
-
-      $("v12GenMd")?.addEventListener("click", () => {
-        if ($("v12EmbedBox")) $("v12EmbedBox").value = buildMarkdownReport();
-      });
-
-      $("v12GenEmbed")?.addEventListener("click", () => {
-        if ($("v12EmbedBox")) $("v12EmbedBox").value = buildEmbedJson();
-      });
-
-      $("v12CopyEmbed")?.addEventListener("click", () => {
-        const v = $("v12EmbedBox")?.value || "";
-        if (v) navigator.clipboard?.writeText(v);
-      });
-
-      $("v12AuditOcr")?.addEventListener("click", () => {
-        const rows = getDailyRecords();
-        const anomalies = rows.filter((r) => r.weekly === 0 || (r.total > 0 && r.weekly > r.total) || r.rating > 5);
-        if ($("v12OcrBox")) {
-          $("v12OcrBox").innerHTML = anomalies.length
-            ? anomalies.map((r) => `<div>⚠️ <b>${r.name}</b> — Rating: ${r.rating} | Weekly: ${r.weekly} | Total: ${r.total}</div>`).join("")
-            : "<div>✅ جميع سجلات OCR ضمن الحدود الطبيعية.</div>";
-        }
-      });
-
-      $("v12ExportBundleJson")?.addEventListener("click", () => {
-        const payload = {
-          version: "v12-omni",
-          exportedAt: new Date().toISOString(),
-          v8: JSON.parse(localStorage.getItem(V8_KEY) || "{}"),
-          v10Snapshots: JSON.parse(localStorage.getItem(V10_KEY) || "[]"),
-          v12: loadV12()
-        };
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
-        a.download = `staff_studio_v12_bundle_${Date.now()}.json`;
-        a.click();
-      });
-
-      $("v12ExportMarkdown")?.addEventListener("click", () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([buildMarkdownReport()], { type: "text/markdown;charset=utf-8" }));
-        a.download = `staff_report_${Date.now()}.md`;
-        a.click();
-      });
-
-      if (typeof window.render === "function") {
-        const prev = window.render;
-        window.render = function v12OmniRender(...args) {
-          const out = prev.apply(this, args);
-          syncGoalInputsFromServer();
-          renderRiskRadar();
-          return out;
-        };
-      }
-
-      syncGoalInputsFromServer();
-      renderRiskRadar();
-    })();
-  </script>
-</body>
-</html>
-  <script id="staff-studio-v13-telemetry">
-    (() => {
-      const V13_KEY = "staff_studio_v13_telemetry_v1";
-      const V10_KEY = "staff_studio_v10_snapshots_v1";
-
-      const $ = (id) => document.getElementById(id);
-      const reportView = $("view-report");
-      const rosterView = $("view-roster");
-      const discordView = $("view-discord");
-      const backupView = $("view-backup");
-      if (!reportView || !backupView) return;
-
-      const loadV13 = () => {
-        try { return JSON.parse(localStorage.getItem(V13_KEY) || "{}"); }
-        catch { return {}; }
-      };
-
-      const saveV13 = (patch) => {
-        const next = { ...loadV13(), ...patch };
-        try { localStorage.setItem(V13_KEY, JSON.stringify(next)); }
-        catch {}
-        return next;
-      };
-
-      const getSnapsV13 = () => {
-        try { return JSON.parse(localStorage.getItem(V10_KEY) || "[]"); }
-        catch { return []; }
-      };
-
-      const parseDailyV13 = () => {
-        const raw = $("dailyRaw")?.value || "";
-        return raw.split("\n").map((l) => l.trim()).filter(Boolean).map((line, idx) => {
-          const p = line.split("|").map((x) => x.trim());
-          return {
-            idx,
-            name: p[0] || `Member ${idx + 1}`,
-            rating: parseFloat(p[1]) || 0,
-            weekly: parseInt(p[2], 10) || 0,
-            today: parseInt(p[3], 10) || 0,
-            flagged: parseInt(p[4], 10) || 0,
-            time: p[5] || "0h",
-            total: parseInt(p[6], 10) || 0,
-            logins: parseInt(p[7], 10) || 0,
-            level: p[8] || "Helper"
-          };
-        });
-      };
-
-      const isValidTimeFormat = (t) => {
-        const s = String(t || "").trim();
-        return /^(\d+\.)?\d{1,3}:\d{2}:\d{2}$/.test(s) || /^\d+(\.\d+)?\s*h(\s*\d+\s*m)?$/i.test(s) || /^\d+(\.\d+)?\s*m$/i.test(s);
-      };
-
-      // 1) بطاقة المقارنة البيانية بين السيرفرات داخل لوحة التقرير
-      const v13ChartCard = document.createElement("div");
-      v13ChartCard.className = "card";
-      v13ChartCard.style.cssText = "border-color:rgba(56,189,248,0.5);background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(34,197,94,0.06));";
-      v13ChartCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">📈 مقارنة السيرفرات البيانية (Staff Studio v13 Telemetry)</h3>
-          <button type="button" class="btn primary" id="v13RefreshChart">تحديث الرسم</button>
-        </div>
-        <canvas id="v13ServerChart" width="1200" height="240" style="width:100%;border-radius:12px;border:1px solid var(--line);background:#070d19;"></canvas>
-        <div class="log" id="v13TimeAudit" style="margin-top:10px;">فحص صيغ الأوقات جاهز.</div>
-      `;
-      reportView.insertBefore(v13ChartCard, reportView.children[1] || null);
-
-      // 2) لوحة الشفتات والمناوبات داخل تبويب الأعضاء
-      if (rosterView) {
-        const v13ShiftCard = document.createElement("div");
-        v13ShiftCard.className = "card";
-        v13ShiftCard.innerHTML = `
-          <h3>🕒 سجل الشفتات والمناوبات (v13)</h3>
-          <div class="grid-auto" style="margin-bottom:8px;">
-            <label>اسم المشرف (LTR) <input id="v13ShiftStaff" placeholder="SN.Helper Adam" style="direction:ltr;text-align:left;" /></label>
-            <label>السيرفر
-              <select id="v13ShiftServer">
-                <option value="Barry ME">Barry ME</option>
-                <option value="Laguna">Laguna</option>
-                <option value="Lomita">Lomita</option>
-              </select>
-            </label>
-            <label>الفترة <input id="v13ShiftSlot" placeholder="00:00 - 06:00" /></label>
-            <label>الحالة
-              <select id="v13ShiftStatus">
-                <option value="Active">Active</option>
-                <option value="Completed">Completed</option>
-                <option value="Backup">Backup</option>
-              </select>
-            </label>
-          </div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-            <button type="button" class="btn accent" id="v13AddShift">إضافة مناوبة</button>
-            <button type="button" class="btn primary" id="v13CopyShifts">نسخ جدول الشفتات</button>
-          </div>
-          <div class="table-wrap" id="v13ShiftTable"></div>
-        `;
-        rosterView.appendChild(v13ShiftCard);
-      }
-
-      // 3) تصدير تقرير شفتات وفحص أوقات في تبويب النسخ الاحتياطي
-      const v13ExportCard = document.createElement("div");
-      v13ExportCard.className = "card";
-      v13ExportCard.innerHTML = `
-        <h3>🧾 تصدير سجل الشفتات وفحص الأوقات (v13)</h3>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="v13DownloadShiftsJson">تصدير الشفتات (.json)</button>
-          <button type="button" class="btn" id="v13ClearShifts">مسح الشفتات</button>
-        </div>
-      `;
-      backupView.appendChild(v13ExportCard);
-
-      function drawServerChart() {
-        const canvas = $("v13ServerChart");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const snaps = getSnapsV13();
-        const servers = ["Barry ME", "Laguna", "Lomita"];
-
-        const metrics = servers.map((srv) => {
-          const match = snaps.find((s) => s.server === srv);
-          if (match && match.daily) {
-            const lines = match.daily.split("\n").map((l) => l.trim()).filter(Boolean);
-            const sumW = lines.reduce((acc, l) => acc + (parseInt(l.split("|")[2], 10) || 0), 0);
-            return { server: srv, totalWeekly: sumW, count: lines.length, fromSnap: true };
-          }
-          if (($("serverFixed")?.value || "Barry ME") === srv) {
-            const rows = parseDailyV13();
-            return { server: srv, totalWeekly: rows.reduce((a, b) => a + b.weekly, 0), count: rows.length, fromSnap: false };
-          }
-          return { server: srv, totalWeekly: 0, count: 0, fromSnap: false };
-        });
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#070d19";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "bold 18px sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText("مجموع التذاكر الأسبوعية حسب السيرفر (v13)", canvas.width - 28, 34);
-
-        const maxVal = Math.max(100, ...metrics.map((m) => m.totalWeekly));
-        const colors = ["#0ea5e9", "#f59e0b", "#22c55e"];
-
-        metrics.forEach((m, i) => {
-          const x = 90 + i * 360;
-          const barMaxH = 130;
-          const h = Math.max(8, Math.round((m.totalWeekly / maxVal) * barMaxH));
-          const y = 195 - h;
-
-          ctx.fillStyle = colors[i];
-          ctx.fillRect(x, y, 160, h);
-
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "bold 15px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(`${m.totalWeekly} (${m.count})`, x + 80, y - 10);
-          ctx.fillText(m.server, x + 80, 222);
-        });
-      }
-
-      function auditTimes() {
-        const rows = parseDailyV13();
-        const bad = rows.filter((r) => !isValidTimeFormat(r.time) || r.time === "0h");
-        const box = $("v13TimeAudit");
-        if (!box) return;
-        box.innerHTML = bad.length
-          ? bad.map((r) => `<div>⚠️ صيغة وقت تحتاج مراجعة: <b>${r.name}</b> → <code>${r.time}</code></div>`).join("")
-          : "<div>✅ جميع صيغ الأوقات مطابقة للمعايير.</div>";
-      }
-
-      const getShifts = () => Array.isArray(loadV13().shifts) ? loadV13().shifts : [];
-      const setShifts = (shifts) => saveV13({ shifts });
-
-      function renderShifts() {
-        const wrap = $("v13ShiftTable");
-        if (!wrap) return;
-        const shifts = getShifts();
-        if (!shifts.length) {
-          wrap.innerHTML = `<div class="log">لا توجد مناوبات مسجلة بعد.</div>`;
-          return;
-        }
-        wrap.innerHTML = `
-          <table>
-            <thead><tr><th>#</th><th>المشرف (LTR)</th><th>السيرفر</th><th>الفترة</th><th>الحالة</th><th>حذف</th></tr></thead>
-            <tbody>
-              ${shifts.map((s, i) => `
-                <tr>
-                  <td>${i + 1}</td>
-                  <td class="ltr-cell name-shade">${s.staff}</td>
-                  <td>${s.server}</td>
-                  <td>${s.slot}</td>
-                  <td>${s.status}</td>
-                  <td><button type="button" class="btn" data-sdel="${i}">🗑️</button></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
-        wrap.querySelectorAll("[data-sdel]").forEach((btn) => btn.addEventListener("click", () => {
-          const next = getShifts().filter((_, idx) => idx !== Number(btn.dataset.sdel));
-          setShifts(next);
-          renderShifts();
-        }));
-      }
-
-      $("v13RefreshChart")?.addEventListener("click", () => {
-        drawServerChart();
-        auditTimes();
-      });
-
-      $("v13AddShift")?.addEventListener("click", () => {
-        const staff = ($("v13ShiftStaff")?.value || "").trim();
-        if (!staff) return;
-        const next = [
-          ...getShifts(),
-          {
-            staff,
-            server: $("v13ShiftServer")?.value || "Barry ME",
-            slot: ($("v13ShiftSlot")?.value || "00:00 - 06:00").trim(),
-            status: $("v13ShiftStatus")?.value || "Active"
-          }
-        ];
-        setShifts(next);
-        if ($("v13ShiftStaff")) $("v13ShiftStaff").value = "";
-        renderShifts();
-      });
-
-      $("v13CopyShifts")?.addEventListener("click", () => {
-        const txt = getShifts().map((s, i) => `${i + 1}. [${s.server}] ${s.staff} | ${s.slot} | ${s.status}`).join("\n");
-        if (txt) navigator.clipboard?.writeText(txt);
-        if ($("discordRaw")) $("discordRaw").value = txt || $("discordRaw").value;
-      });
-
-      $("v13DownloadShiftsJson")?.addEventListener("click", () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(getShifts(), null, 2)], { type: "application/json" }));
-        a.download = `shifts_v13_${Date.now()}.json`;
-        a.click();
-      });
-
-      $("v13ClearShifts")?.addEventListener("click", () => {
-        setShifts([]);
-        renderShifts();
-      });
-
-      if (typeof window.render === "function") {
-        const prev = window.render;
-        window.render = function v13TelemetryRender(...args) {
-          const out = prev.apply(this, args);
-          drawServerChart();
-          auditTimes();
-          return out;
-        };
-      }
-
-      drawServerChart();
-      auditTimes();
-      renderShifts();
-    })();
-  </script>
-</body>
-</html>
-  <style id="staff-studio-v14-polish">
-    .v14-shell-glow .sheet {
-      box-shadow: 0 28px 75px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.16);
-    }
-    .v14-note-banner {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 11px;
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      background: rgba(15, 23, 42, 0.55);
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .v14-note-banner:empty { display: none; }
-    .v14-pill-ok {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
-      background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-    .v14-pill-warn {
-      background: rgba(245, 158, 11, 0.18); color: #fde68a; border-color: rgba(245, 158, 11, 0.45);
-    }
-    .sheet tbody tr:hover {
-      filter: brightness(1.06);
-    }
-    @media print {
-      .v14-no-print { display: none !important; }
-    }
-  </style>
-
-  <script id="staff-studio-v14-final-audit">
-    (() => {
-      const V14_KEY = "staff_studio_v14_final_v1";
-      const $ = (id) => document.getElementById(id);
-
-      const reportView = $("view-report");
-      const backupView = $("view-backup");
-      const sheet = $("sheet");
-      if (!reportView || !backupView || !sheet) return;
-
-      document.body.classList.add("v14-shell-glow");
-
-      const loadV14 = () => {
-        try { return JSON.parse(localStorage.getItem(V14_KEY) || "{}"); }
-        catch { return {}; }
-      };
-      const saveV14 = (patch) => {
-        const next = { ...loadV14(), ...patch };
-        try { localStorage.setItem(V14_KEY, JSON.stringify(next)); }
-        catch {}
-        return next;
-      };
-
-      // 1) شريط المراجعة النهائية والملاحظات أعلى التقرير
-      const auditCard = document.createElement("div");
-      auditCard.className = "card v14-no-print";
-      auditCard.style.cssText = "border-color:rgba(251,191,36,0.5);background:linear-gradient(135deg,rgba(251,191,36,0.09),rgba(14,165,233,0.07));";
-      auditCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🏁 المراجعة النهائية والجماليات (Staff Studio v14 Final)</h3>
-          <span id="v14AuditBadge" class="v14-pill-ok">فحص الطبقات: جاري...</span>
-        </div>
-        <div class="grid-auto" style="margin-bottom:10px;">
-          <label>ملاحظة ختامية للتقرير
-            <input id="v14ReportNote" placeholder="مثال: مراجعة أسبوعية معتمدة — Barry ME" />
-          </label>
-          <label>إبراز الصفوف
-            <select id="v14RowDensity">
-              <option value="default">افتراضي (حسب القالب)</option>
-              <option value="spacious">مريح للقراءة</option>
-              <option value="ultra">مضغوط للطباعة</option>
-            </select>
-          </label>
-          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn primary" id="v14RunAudit">تدقيق شامل</button>
-            <button type="button" class="btn accent" id="v14ExportMaster">تصدير النسخة الكاملة (.json)</button>
-          </div>
-        </div>
-        <div class="log" id="v14AuditReport">سجل التدقيق النهائي جاهز.</div>
-      `;
-      reportView.insertBefore(auditCard, reportView.firstElementChild);
-
-      // 2) خانة الملاحظات داخل اللوحة المطبوعة
-      const noteBanner = document.createElement("div");
-      noteBanner.className = "v14-note-banner";
-      noteBanner.id = "v14SheetNoteBanner";
-      sheet.appendChild(noteBanner);
-
-      // 3) بطاقة الأرشيف النهائي في تبويب النسخ الاحتياطي
-      const finalArchive = document.createElement("div");
-      finalArchive.className = "card";
-      finalArchive.innerHTML = `
-        <h3>🛡️ الحزمة النهائية الموحدة (v8 → v14)</h3>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="v14BackupAll">تنزيل أرشيف كل الطبقات</button>
-          <button type="button" class="btn" id="v14ResetUi">إعادة ضبط الكثافة والفلترة</button>
-        </div>
-      `;
-      backupView.appendChild(finalArchive);
-
-      // استعادة الملاحظة والكثافة المحفوظة
-      const saved = loadV14();
-      if ($("v14ReportNote") && saved.note) $("v14ReportNote").value = saved.note;
-      if ($("v14RowDensity") && saved.density) $("v14RowDensity").value = saved.density;
-
-      function applyDensity() {
-        const mode = $("v14RowDensity")?.value || "default";
-        const padMap = { default: "", spacious: "11px", ultra: "4px" };
-        const val = padMap[mode];
-        if (val) {
-          document.documentElement.style.setProperty("--row-pad", val);
-        }
-      }
-
-      function lockNameDirection() {
-        sheet.querySelectorAll("tbody tr").forEach((tr) => {
-          const cells = tr.querySelectorAll("td.ltr-cell");
-          cells.forEach((td) => {
-            td.setAttribute("dir", "ltr");
-            td.style.direction = "ltr";
-            td.style.unicodeBidi = "isolate";
-            td.style.textAlign = "left";
-            td.style.minWidth = "235px";
-          });
-        });
-      }
-
-      function syncNoteBanner() {
-        const note = ($("v14ReportNote")?.value || "").trim();
-        const srv = ($("serverFixed")?.value || "Barry ME").trim();
-        const dt = ($("dateFixed")?.value || "").trim();
-        noteBanner.innerHTML = note
-          ? `<span>📌 <strong>ملاحظة:</strong> ${note}</span><span>v14 • ${srv} • ${dt}</span>`
-          : "";
-      }
-
-      function runFinalAudit() {
-        const layers = [
-          "staff-studio-v9-engine",
-          "staff-studio-v10-master",
-          "staff-studio-v11-nexus",
-          "staff-studio-v12-omni",
-          "staff-studio-v13-telemetry",
-          "staff-studio-v14-final-audit"
-        ];
-        const present = layers.filter((id) => Boolean($(id)));
-        const missing = layers.filter((id) => !$(id));
-
-        const rows = ($("dailyRaw")?.value || "").split("\n").map((l) => l.trim()).filter(Boolean);
-        const dupNames = new Set();
-        const seen = new Set();
-        rows.forEach((line) => {
-          const name = (line.split("|")[0] || "").trim().toLowerCase();
-          if (!name) return;
-          if (seen.has(name)) dupNames.add(name);
-          seen.add(name);
-        });
-
-        const badge = $("v14AuditBadge");
-        const report = $("v14AuditReport");
-        const ok = missing.length === 0 && dupNames.size === 0;
-
-        if (badge) {
-          badge.textContent = ok ? "جاهز للنشر (v14 Verified)" : "يحتاج مراجعة";
-          badge.classList.toggle("v14-pill-warn", !ok);
-        }
-
-        if (report) {
-          report.innerHTML = [
-            `<div>• الطبقات المكتشفة: <b>${present.length}</b> / ${layers.length}</div>`,
-            missing.length ? `<div>⚠️ طبقات ناقصة: ${missing.join(", ")}</div>` : `<div>✅ جميع محركات v9–v14 متصلة.</div>`,
-            dupNames.size ? `<div>⚠️ أسماء مكررة: ${Array.from(dupNames).join(", ")}</div>` : `<div>✅ لا توجد أسماء مكررة في القائمة النشطة.</div>`,
-            `<div>• إجمالي السجلات النشطة: <b>${rows.length}</b></div>`
-          ].join("");
-        }
-      }
-
-      function exportMasterArchive() {
-        const dump = {
-          suite: "Staff Studio v8-v14 Final",
-          exportedAt: new Date().toISOString(),
-          storage: {}
-        };
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith("staff_studio_")) {
-            dump.storage[k] = localStorage.getItem(k);
-          }
-        }
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" }));
-        a.download = `staff_studio_v14_master_${Date.now()}.json`;
-        a.click();
-      }
-
-      $("v14RunAudit")?.addEventListener("click", () => {
-        lockNameDirection();
-        applyDensity();
-        syncNoteBanner();
-        runFinalAudit();
-      });
-
-      $("v14ExportMaster")?.addEventListener("click", exportMasterArchive);
-      $("v14BackupAll")?.addEventListener("click", exportMasterArchive);
-
-      $("v14ResetUi")?.addEventListener("click", () => {
-        if ($("v8Search")) $("v8Search").value = "";
-        if ($("v8RankFilter")) $("v8RankFilter").value = "ALL";
-        if ($("v10StatusFilter")) $("v10StatusFilter").value = "ALL";
-        if ($("v14RowDensity")) $("v14RowDensity").value = "default";
-        saveV14({ density: "default" });
-        if (typeof window.render === "function") window.render();
-      });
-
-      $("v14ReportNote")?.addEventListener("input", (e) => {
-        saveV14({ note: e.target.value });
-        syncNoteBanner();
-      });
-
-      $("v14RowDensity")?.addEventListener("change", (e) => {
-        saveV14({ density: e.target.value });
-        applyDensity();
-        if (typeof window.render === "function") window.render();
-      });
-
-      if (typeof window.render === "function") {
-        const prevRender = window.render;
-        window.render = function v14GuardedRender(...args) {
-          let out;
-          try {
-            out = prevRender.apply(this, args);
-          } catch (err) {
-            const report = $("v14AuditReport");
-            if (report) report.innerHTML = `<div>❌ تم التقاط خطأ أثناء الرسم: ${err.message}</div>`;
-          }
-          lockNameDirection();
-          applyDensity();
-          syncNoteBanner();
-          runFinalAudit();
-          return out;
-        };
-      }
-
-      lockNameDirection();
-      applyDensity();
-      syncNoteBanner();
-      runFinalAudit();
-    })();
   </script>
 </body>
 </html>
